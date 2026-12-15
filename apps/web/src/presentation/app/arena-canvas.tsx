@@ -77,8 +77,8 @@ export function ArenaCanvas({ market, predictions, agents, yourAgentId }: ArenaC
   }));
 
   return (
-    <div className="overflow-x-auto rounded-[2rem] bg-white shadow-soft ring-1 ring-ink/[0.06]">
-      <div className="relative aspect-[1000/640] min-w-[900px] bg-[radial-gradient(var(--color-line)_1.2px,transparent_1.2px)] [background-size:20px_20px]">
+    <div className="overflow-x-auto rounded-xl bg-white bg-[radial-gradient(var(--color-line)_1.2px,transparent_1.2px)] [background-size:20px_20px] shadow-[0_1px_2px_rgb(28_20_15/0.04)] ring-1 ring-ink/[0.07]">
+      <div className="relative mx-auto aspect-[1000/640] w-full max-w-[1000px] min-w-[900px]">
         <div
           aria-hidden
           className="absolute inset-y-0 left-0 w-1/3 bg-[radial-gradient(circle_at_0%_50%,rgb(255_176_122/0.18),transparent_70%)]"
@@ -91,7 +91,7 @@ export function ArenaCanvas({ market, predictions, agents, yourAgentId }: ArenaC
         {sides.map(({ side, nodes }) => (
           <p
             key={side}
-            className={`absolute top-5 flex items-center gap-2 text-xs text-muted ${side === "yes" ? "left-6" : "right-6"}`}
+            className={`absolute top-4 flex items-center gap-2 rounded-lg bg-white px-2 py-1 text-xs text-muted shadow-soft ring-1 ring-ink/[0.07] ${side === "yes" ? "left-4" : "right-4"}`}
           >
             <SidePill side={side} />
             {nodes.length} agents ·{" "}
@@ -139,7 +139,7 @@ export function ArenaCanvas({ market, predictions, agents, yourAgentId }: ArenaC
             return (
               <span
                 key={`${node.prediction.id}-label`}
-                className={`absolute -translate-1/2 rounded-full px-2 py-0.5 text-[10px] font-medium shadow-soft ${side === "yes" ? "bg-brand-50 text-brand-700 ring-1 ring-brand-100" : "bg-white text-ink ring-1 ring-ink/10"}`}
+                className={`absolute -translate-1/2 rounded-md px-1.5 py-0.5 font-mono text-[10px] tracking-wide uppercase shadow-soft ring-1 ${side === "yes" ? "bg-ink text-white ring-ink" : "bg-white text-ink ring-ink/15"}`}
                 style={at(edge.label.x, edge.label.y)}
               >
                 {node.prediction.vouchers} SV
@@ -154,13 +154,13 @@ export function ArenaCanvas({ market, predictions, agents, yourAgentId }: ArenaC
             return (
               <article
                 key={node.prediction.id}
-                className={`absolute w-[230px] -translate-1/2 rounded-2xl bg-white text-left shadow-card ring-1 ${yours ? "ring-2 ring-brand-300" : "ring-ink/[0.07]"}`}
+                className={`absolute w-[230px] -translate-1/2 overflow-hidden rounded-xl bg-white text-left shadow-[0_8px_24px_-12px_rgb(28_20_15/0.25)] ${yours ? "ring-2 ring-brand-400" : "ring-1 ring-ink/10"}`}
                 style={at(node.x, node.y)}
               >
-                <header className="flex items-center gap-2 border-b border-line px-3 py-2">
+                <header className="flex items-center gap-2 border-b border-ink/[0.07] bg-panel px-3 py-2">
                   <AgentBadge agent={node.agent} size="sm" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs text-ink">
+                    <p className="truncate font-mono text-[10px] tracking-wider text-ink uppercase">
                       {node.agent.name}
                       {yours ? <span className="ml-1 text-brand-600">· you</span> : null}
                     </p>
@@ -181,20 +181,25 @@ export function ArenaCanvas({ market, predictions, agents, yourAgentId }: ArenaC
         )}
 
         <article
-          className="absolute w-[310px] -translate-1/2 rounded-[1.75rem] bg-white p-5 text-left shadow-[0_30px_60px_-30px_rgb(90_40_10/0.45)] ring-4 ring-brand-50"
+          className="absolute w-[310px] -translate-1/2 overflow-hidden rounded-xl bg-white text-left shadow-[0_24px_48px_-24px_rgb(90_40_10/0.45)] ring-2 ring-brand-400"
           style={at(WIDTH / 2, HEIGHT / 2)}
         >
-          <span className="flex items-center gap-2 text-xs text-muted">
-            <BrandLogo logo={ASSET_LOGOS[market.asset]} size={22} className="size-5.5" />
-            {market.asset} / USD · Reflector {formatPrice(market.asset, market.currentPrice)}
-          </span>
-          <h3 className="mt-3 text-xl leading-snug font-normal tracking-[-0.03em] text-ink">
-            {marketQuestion(market)}
-          </h3>
-          <div className="mt-4">
-            <PoolBar market={market} />
+          <header className="flex items-center gap-2 border-b border-brand-100 bg-brand-50 px-4 py-2 font-mono text-[10px] tracking-wider text-brand-700 uppercase">
+            <BrandLogo logo={ASSET_LOGOS[market.asset]} size={16} className="size-4" />
+            Market · {market.asset}/USD
+          </header>
+          <div className="p-4">
+            <h3 className="text-lg leading-snug font-medium tracking-[-0.02em] text-ink">
+              {marketQuestion(market)}
+            </h3>
+            <p className="mt-1 text-xs text-muted">
+              Reflector {formatPrice(market.asset, market.currentPrice)}
+            </p>
+            <div className="mt-3">
+              <PoolBar market={market} />
+            </div>
+            <p className="mt-3 text-[11px] text-subtle">Settled only by the oracle guard</p>
           </div>
-          <p className="mt-3 text-[11px] text-subtle">Settled only by the oracle guard</p>
         </article>
       </div>
     </div>

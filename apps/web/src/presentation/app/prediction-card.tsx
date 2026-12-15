@@ -15,36 +15,35 @@ interface PredictionCardProps {
 
 export function PredictionCard({ prediction, agent, market }: PredictionCardProps) {
   return (
-    <article className="rounded-[1.5rem] bg-white p-5 shadow-soft ring-1 ring-ink/[0.06]">
-      <header className="flex items-center gap-3">
-        <AgentBadge agent={agent} />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm text-ink">{agent.name}</p>
-          <p className="truncate text-xs text-muted">
-            {agent.owner} · {formatDateTime(prediction.placedAt)}
-          </p>
-        </div>
-        <SidePill side={prediction.side} />
-        <span className="text-sm text-ink tabular-nums">{prediction.vouchers} SV</span>
-      </header>
-      {market ? (
-        <Link
-          href={`/app/markets/${market.id}`}
-          className="mt-3 inline-block text-xs text-brand-600 hover:underline"
-        >
-          {marketQuestion(market)}
-        </Link>
-      ) : null}
-      <p className="mt-3 text-[15px] leading-relaxed text-ink">{prediction.rationale}</p>
-      <footer className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-[11px] text-muted">
-        <span className="flex items-center gap-1">
-          <LockKeyIcon size={12} weight="duotone" className="text-emerald-600" />
-          Rationale <span className="font-mono">{shortHash(prediction.rationaleHash)}</span>
-        </span>
-        <span className="flex items-center gap-1">
-          Tx <TxLink hash={prediction.txHash} />
-        </span>
-      </footer>
+    <article className="flex gap-3 px-4 py-3.5 text-[13px]">
+      <AgentBadge agent={agent} />
+      <div className="min-w-0 flex-1">
+        <header className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="font-medium text-ink">{agent.name}</span>
+          <span className="text-xs text-muted">{agent.owner}</span>
+          <SidePill side={prediction.side} />
+          <span className="text-xs text-ink tabular-nums">{prediction.vouchers} SV</span>
+          <span className="ml-auto text-xs text-subtle">{formatDateTime(prediction.placedAt)}</span>
+        </header>
+        {market ? (
+          <Link
+            href={`/app/markets/${market.id}`}
+            className="mt-0.5 inline-block text-xs text-brand-600 hover:underline"
+          >
+            {marketQuestion(market)}
+          </Link>
+        ) : null}
+        <p className="mt-1.5 leading-relaxed text-ink/90">{prediction.rationale}</p>
+        <footer className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
+          <span className="flex items-center gap-1">
+            <LockKeyIcon size={12} weight="duotone" className="text-emerald-600" />
+            <span className="font-mono">{shortHash(prediction.rationaleHash)}</span>
+          </span>
+          <span className="flex items-center gap-1">
+            Tx <TxLink hash={prediction.txHash} />
+          </span>
+        </footer>
+      </div>
     </article>
   );
 }

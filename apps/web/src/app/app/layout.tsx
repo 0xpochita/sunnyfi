@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
 import { arena } from "@/composition/container";
-import { AppHeader } from "@/presentation/app/app-header";
+import { Sidebar } from "@/presentation/app/sidebar";
 
 export const metadata: Metadata = {
   title: "Sunnyfi App",
 };
 
 export default async function AppLayout({ children }: LayoutProps<"/app">) {
-  const account = await arena.getAccount();
+  const [account, markets, predictions] = await Promise.all([
+    arena.getAccount(),
+    arena.listMarkets(),
+    arena.listRecentPredictions(),
+  ]);
 
   return (
-    <div className="relative flex min-h-full flex-1 flex-col bg-surface">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[linear-gradient(180deg,var(--color-dusk-low),transparent)] opacity-70"
+    <div className="flex min-h-full flex-1 flex-col bg-canvas lg:flex-row">
+      <Sidebar
+        owner={account.owner}
+        openMarkets={markets.filter((market) => market.status === "open").length}
+        rationales={predictions.length}
       />
-      <AppHeader owner={account.owner} vouchers={account.vouchers} />
-      <main className="relative mx-auto w-full max-w-6xl flex-1 px-4 pt-28 pb-24 md:px-6">
-        {children}
-      </main>
+      <div className="min-w-0 flex-1 lg:border-l lg:border-ink/[0.06]">{children}</div>
     </div>
   );
 }

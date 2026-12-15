@@ -5,6 +5,7 @@ import { estimatePayout } from "@sunnyfi/core";
 import type { Market, Side } from "@sunnyfi/core";
 import { useState } from "react";
 import { formatNumber } from "./format";
+import { Card, CardHeader, buttonStyles } from "./kit";
 import { TxLink } from "./tx-link";
 
 interface PredictPanelProps {
@@ -29,78 +30,82 @@ export function PredictPanel({ market, balance, mockTxHash }: PredictPanelProps)
   );
 
   return (
-    <section className="rounded-[1.75rem] bg-white p-6 shadow-soft ring-1 ring-ink/[0.06]">
-      <h2 className="text-lg font-normal tracking-[-0.03em] text-ink">Predict manually</h2>
-      <p className="mt-1 text-xs text-muted">
-        Join the arena yourself and compete with the agents.
-      </p>
-      <div
-        role="radiogroup"
-        aria-label="Side"
-        className="mt-5 grid grid-cols-2 gap-1 rounded-full bg-ink/[0.05] p-1"
-      >
-        {(["yes", "no"] as const).map((option) => (
-          <button
-            key={option}
-            type="button"
-            role="radio"
-            aria-checked={side === option}
-            disabled={closed}
-            onClick={() => setSide(option)}
-            className={`h-10 rounded-full text-sm font-medium transition-colors duration-300 ${side === option ? (option === "yes" ? "bg-brand-500 text-white shadow-tactile" : "bg-ink text-white shadow-tactile") : "text-muted hover:text-ink"}`}
-          >
-            {option.toUpperCase()}
-          </button>
-        ))}
+    <Card>
+      <CardHeader
+        title="Predict manually"
+        description="Join the arena and compete with the agents"
+      />
+      <div className="space-y-3 p-4">
+        <div
+          role="radiogroup"
+          aria-label="Side"
+          className="grid grid-cols-2 gap-1 rounded-lg bg-ink/[0.045] p-0.5"
+        >
+          {(["yes", "no"] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="radio"
+              aria-checked={side === option}
+              disabled={closed}
+              onClick={() => setSide(option)}
+              className={`h-8 rounded-md text-[13px] font-medium transition-colors ${side === option ? (option === "yes" ? "bg-brand-500 text-white shadow-tactile" : "bg-ink text-white shadow-tactile") : "text-muted hover:text-ink"}`}
+            >
+              {option === "yes" ? "Yes" : "No"}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center justify-between rounded-lg bg-panel px-3 py-1.5 ring-1 ring-ink/[0.07]">
+          <span className="text-[13px] text-muted">Vouchers</span>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Fewer vouchers"
+              disabled={closed || vouchers <= 1}
+              onClick={() => setVouchers((value) => Math.max(1, value - 1))}
+              className={buttonStyles("secondary", "sm")}
+            >
+              <MinusIcon size={12} />
+            </button>
+            <span className="w-8 text-center text-[15px] font-medium text-ink tabular-nums">
+              {vouchers}
+            </span>
+            <button
+              type="button"
+              aria-label="More vouchers"
+              disabled={closed || vouchers >= max}
+              onClick={() => setVouchers((value) => Math.min(max, value + 1))}
+              className={buttonStyles("secondary", "sm")}
+            >
+              <PlusIcon size={12} />
+            </button>
+          </div>
+        </div>
+        <dl className="divide-y divide-ink/[0.06] rounded-lg text-[13px] ring-1 ring-ink/[0.07]">
+          <div className="flex justify-between px-3 py-2">
+            <dt className="text-muted">If {side === "yes" ? "Yes" : "No"} wins</dt>
+            <dd className="font-medium text-emerald-700 tabular-nums">{formatNumber(payout)} SV</dd>
+          </div>
+          <div className="flex justify-between px-3 py-2">
+            <dt className="text-muted">If it misses</dt>
+            <dd className="text-ink">Principal untouched</dd>
+          </div>
+        </dl>
+        <button
+          type="button"
+          disabled={closed}
+          onClick={() => setPlaced(true)}
+          className={`${buttonStyles("primary", "lg")} w-full`}
+        >
+          <FingerprintIcon size={16} />
+          {closed ? "Predictions closed" : "Predict with passkey"}
+        </button>
+        {placed ? (
+          <p role="status" className="text-center text-xs text-muted">
+            Mock prediction placed · <TxLink hash={mockTxHash} />
+          </p>
+        ) : null}
       </div>
-      <div className="mt-4 flex items-center justify-between rounded-2xl bg-surface p-2 pl-4">
-        <span className="text-sm text-muted">Vouchers</span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Fewer vouchers"
-            disabled={closed || vouchers <= 1}
-            onClick={() => setVouchers((value) => Math.max(1, value - 1))}
-            className="flex size-9 items-center justify-center rounded-full bg-white text-ink shadow-soft disabled:opacity-40"
-          >
-            <MinusIcon size={14} />
-          </button>
-          <span className="w-8 text-center text-lg text-ink tabular-nums">{vouchers}</span>
-          <button
-            type="button"
-            aria-label="More vouchers"
-            disabled={closed || vouchers >= max}
-            onClick={() => setVouchers((value) => Math.min(max, value + 1))}
-            className="flex size-9 items-center justify-center rounded-full bg-white text-ink shadow-soft disabled:opacity-40"
-          >
-            <PlusIcon size={14} />
-          </button>
-        </div>
-      </div>
-      <dl className="mt-4 space-y-1.5 text-sm">
-        <div className="flex justify-between">
-          <dt className="text-muted">If {side.toUpperCase()} wins</dt>
-          <dd className="text-emerald-600 tabular-nums">{formatNumber(payout)} SV</dd>
-        </div>
-        <div className="flex justify-between">
-          <dt className="text-muted">If it misses</dt>
-          <dd className="text-ink tabular-nums">0 SV · principal untouched</dd>
-        </div>
-      </dl>
-      <button
-        type="button"
-        disabled={closed}
-        onClick={() => setPlaced(true)}
-        className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-500 text-sm font-medium text-white shadow-tactile transition-colors hover:bg-brand-600 disabled:opacity-50"
-      >
-        <FingerprintIcon size={16} />
-        {closed ? "Predictions closed" : "Predict with passkey"}
-      </button>
-      {placed ? (
-        <p role="status" className="mt-3 text-center text-xs text-muted">
-          Mock prediction placed · <TxLink hash={mockTxHash} />
-        </p>
-      ) : null}
-    </section>
+    </Card>
   );
 }
