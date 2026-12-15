@@ -15,14 +15,14 @@ fn saver_agent_market_and_maturity_end_to_end() {
         .set(&saver, &autopilot, &w.mandate(2 * USDC, 5 * USDC));
 
     let market_id = w.propose_xlm(12_100_000_000_000, 2 * 3_600);
-    w.rationale.commit(&autopilot, &w.hash(42));
+    let reason = w.reason(&autopilot, 42);
     w.market.predict_for(
         &autopilot,
         &saver,
         &market_id,
         &Side::Yes,
         &(2 * USDC),
-        &w.hash(42),
+        &reason,
     );
     w.market.predict(&rival, &market_id, &Side::No, &(2 * USDC));
 

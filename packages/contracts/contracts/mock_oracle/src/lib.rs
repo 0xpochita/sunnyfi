@@ -33,6 +33,40 @@ fn slot(env: &Env, timestamp: u64) -> u64 {
     timestamp - timestamp % resolution(env)
 }
 
+fn require_admin(env: &Env) {
+    env.storage()
+        .instance()
+        .get::<_, Address>(&Key::Admin)
+        .unwrap()
+        .require_auth();
+}
+
+fn write(env: &Env, asset: Asset, price: i128, timestamp: u64) {
+    let at = slot(env, timestamp);
+    let key = Key::Slot(asset.clone(), at);
+    env.storage().persistent().set(&key, &price);
+    bump_persistent(env, &key);
+    let last_key = Key::Last(asset.clone());
+    let last: Option<PriceData> = env.storage().persistent().get(&last_key);
+    if last.is_none_or(|current| current.timestamp <= at) {
+        env.storage().persistent().set(
+            &last_key,
+            &PriceData {
+                price,
+                timestamp: at,
+            },
+        );
+        bump_persistent(env, &last_key);
+    }
+    bump_instance(env);
+    PriceSet {
+        asset,
+        price,
+        timestamp: at,
+    }
+    .publish(env);
+}
+
 #[contract]
 pub struct MockOracle;
 
@@ -57,34 +91,15 @@ impl MockOracle {
     }
 
     pub fn set_price(env: &Env, asset: Asset, price: i128, timestamp: u64) {
-        env.storage()
-            .instance()
-            .get::<_, Address>(&Key::Admin)
-            .unwrap()
-            .require_auth();
-        let at = slot(env, timestamp);
-        let key = Key::Slot(asset.clone(), at);
-        env.storage().persistent().set(&key, &price);
-        bump_persistent(env, &key);
-        let last_key = Key::Last(asset.clone());
-        let last: Option<PriceData> = env.storage().persistent().get(&last_key);
-        if last.is_none_or(|current| current.timestamp <= at) {
-            env.storage().persistent().set(
-                &last_key,
-                &PriceData {
-                    price,
-                    timestamp: at,
-                },
-            );
-            bump_persistent(env, &last_key);
+        require_admin(env);
+        write(env, asset, price, timestamp);
+    }
+
+    pub fn set_prices(env: &Env, assets: Vec<Symbol>, prices: Vec<i128>, timestamp: u64) {
+        require_admin(env);
+        for (symbol, price) in assets.iter().zip(prices.iter()) {
+            write(env, Asset::Other(symbol), price, timestamp);
         }
-        bump_instance(env);
-        PriceSet {
-            asset,
-            price,
-            timestamp: at,
-        }
-        .publish(env);
     }
 
     pub fn base(env: &Env) -> Asset {

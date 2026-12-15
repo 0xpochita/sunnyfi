@@ -214,7 +214,9 @@ impl World {
         }
     }
 
-    pub fn hash(&self, seed: u8) -> BytesN<32> {
-        BytesN::from_array(&self.env, &[seed; 32])
+    pub fn reason(&self, agent: &Address, seed: u8) -> BytesN<32> {
+        let text = std::format!("Reasoning number {seed} for this prediction.");
+        self.rationale
+            .commit(agent, &soroban_sdk::String::from_str(&self.env, &text))
     }
 }

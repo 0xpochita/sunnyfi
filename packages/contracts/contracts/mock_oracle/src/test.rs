@@ -50,3 +50,13 @@ fn lastprice_keeps_newest_slot() {
     );
     assert_eq!(oracle.decimals(), 14);
 }
+
+#[test]
+fn set_prices_writes_a_batch() {
+    let (env, oracle, xlm) = setup();
+    let assets = vec![&env, Symbol::new(&env, "XLM"), Symbol::new(&env, "BTC")];
+    oracle.set_prices(&assets, &vec![&env, 120, 450], &3_000);
+    assert_eq!(oracle.lastprice(&xlm).map(|data| data.price), Some(120));
+    let btc = Asset::Other(Symbol::new(&env, "BTC"));
+    assert_eq!(oracle.price(&btc, &3_100).map(|data| data.price), Some(450));
+}

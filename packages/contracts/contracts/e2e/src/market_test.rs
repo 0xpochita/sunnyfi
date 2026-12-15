@@ -68,13 +68,13 @@ fn agent_needs_a_fresh_committed_rationale() {
     w.mandate
         .set(&owner, &agent, &w.mandate(2 * USDC, 5 * USDC));
     let id = w.propose_xlm(STRIKE, 3_600);
-    let hash = w.hash(9);
+    let unknown = soroban_sdk::BytesN::from_array(&w.env, &[9; 32]);
     assert_eq!(
         w.market
-            .try_predict_for(&agent, &owner, &id, &Side::No, &USDC, &hash),
+            .try_predict_for(&agent, &owner, &id, &Side::No, &USDC, &unknown),
         Err(Ok(Error::MissingRationale))
     );
-    w.rationale.commit(&agent, &hash);
+    let hash = w.reason(&agent, 9);
     w.market
         .predict_for(&agent, &owner, &id, &Side::No, &USDC, &hash);
     assert_eq!(w.market.stake(&id, &owner).no, USDC);
@@ -93,7 +93,7 @@ fn agent_stays_inside_its_mandate() {
     w.mandate
         .set(&owner, &agent, &w.mandate(2 * USDC, 5 * USDC));
     let xlm_market = w.propose_xlm(STRIKE, 3_600);
-    w.rationale.commit(&agent, &w.hash(1));
+    let hash_1 = w.reason(&agent, 1);
     assert_eq!(
         w.market.try_predict_for(
             &agent,
@@ -101,7 +101,7 @@ fn agent_stays_inside_its_mandate() {
             &xlm_market,
             &Side::Yes,
             &(3 * USDC),
-            &w.hash(1)
+            &hash_1
         ),
         Err(Ok(Error::MandateExceeded))
     );
@@ -114,18 +114,18 @@ fn agent_stays_inside_its_mandate() {
         &4_500_000_000_000_000_000,
         &(w.now() + 3_600),
     );
-    w.rationale.commit(&agent, &w.hash(2));
+    let hash_2 = w.reason(&agent, 2);
     assert_eq!(
         w.market
-            .try_predict_for(&agent, &owner, &btc_market, &Side::Yes, &USDC, &w.hash(2)),
+            .try_predict_for(&agent, &owner, &btc_market, &Side::Yes, &USDC, &hash_2),
         Err(Ok(Error::AssetNotInMandate))
     );
 
     w.mandate.revoke(&owner, &agent);
-    w.rationale.commit(&agent, &w.hash(3));
+    let hash_3 = w.reason(&agent, 3);
     assert_eq!(
         w.market
-            .try_predict_for(&agent, &owner, &xlm_market, &Side::Yes, &USDC, &w.hash(3)),
+            .try_predict_for(&agent, &owner, &xlm_market, &Side::Yes, &USDC, &hash_3),
         Err(Ok(Error::MandateRevoked))
     );
 }

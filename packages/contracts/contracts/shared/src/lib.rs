@@ -33,6 +33,7 @@ pub enum Error {
     InvalidMandate = 111,
     NotLinked = 112,
     AlreadyClosed = 113,
+    InvalidRationale = 114,
 }
 
 pub const DAY_IN_LEDGERS: u32 = 17_280;
