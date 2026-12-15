@@ -1,14 +1,14 @@
 "use client";
 
+import type { ComponentType } from "react";
 import {
-  HouseSimpleIcon,
-  PlusIcon,
-  ScrollIcon,
-  ShieldCheckIcon,
-  SwordIcon,
-  TrophyIcon,
-} from "@phosphor-icons/react";
-import type { Icon } from "@phosphor-icons/react";
+  ArenasTile,
+  FeedTile,
+  HomeTile,
+  LeaderboardTile,
+  NewStakeTile,
+  SolvencyTile,
+} from "../ui/app-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "../ui/brand-logo";
@@ -24,15 +24,15 @@ export interface SidebarArena {
 interface NavItem {
   readonly label: string;
   readonly href: string;
-  readonly icon: Icon;
+  readonly icon: ComponentType<{ readonly className?: string }>;
 }
 
 const NAV: readonly NavItem[] = [
-  { label: "Home", href: "/app", icon: HouseSimpleIcon },
-  { label: "Arenas", href: "/app/markets", icon: SwordIcon },
-  { label: "Feed", href: "/app/feed", icon: ScrollIcon },
-  { label: "Leaderboard", href: "/app/leaderboard", icon: TrophyIcon },
-  { label: "Solvency", href: "/app/solvency", icon: ShieldCheckIcon },
+  { label: "Home", href: "/app", icon: HomeTile },
+  { label: "Arenas", href: "/app/markets", icon: ArenasTile },
+  { label: "Feed", href: "/app/feed", icon: FeedTile },
+  { label: "Leaderboard", href: "/app/leaderboard", icon: LeaderboardTile },
+  { label: "Solvency", href: "/app/solvency", icon: SolvencyTile },
 ];
 
 const isActive = (pathname: string, href: string) =>
@@ -64,7 +64,7 @@ export function Sidebar({ owner, arenas }: SidebarProps) {
           href="/app/stake"
           className="flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm text-ink shadow-soft ring-1 ring-ink/[0.06] transition-colors hover:bg-white/70"
         >
-          <PlusIcon size={16} />
+          <NewStakeTile className="size-6" />
           New stake
         </Link>
 
@@ -79,7 +79,7 @@ export function Sidebar({ owner, arenas }: SidebarProps) {
                 aria-current={active ? "page" : undefined}
                 className={rowStyle(active)}
               >
-                <NavIcon size={17} weight={active ? "fill" : "regular"} />
+                <NavIcon className="size-6" />
                 {item.label}
               </Link>
             );
@@ -126,7 +126,7 @@ export function Sidebar({ owner, arenas }: SidebarProps) {
         <Link href="/" className="mr-1 shrink-0">
           <SunnyMascot rays className="size-8" />
         </Link>
-        {[...NAV, { label: "Sunny", href: "/app/agent", icon: HouseSimpleIcon }].map((item) => (
+        {[...NAV, { label: "Sunny", href: "/app/agent", icon: HomeTile }].map((item) => (
           <Link
             key={item.href}
             href={item.href}
