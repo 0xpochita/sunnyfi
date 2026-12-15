@@ -2,6 +2,7 @@ import { marketQuestion } from "@sunnyfi/core";
 import { LockKeyIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { arena } from "@/composition/container";
+import { getViewer } from "../viewer";
 import { AgentBadge } from "@/presentation/app/agent-badge";
 import { formatDateTime, shortHash } from "@/presentation/app/format";
 import { PageIntro } from "@/presentation/app/kit";
@@ -10,11 +11,12 @@ import { SidePill } from "@/presentation/app/side-pill";
 import { TxLink } from "@/presentation/app/tx-link";
 
 export default async function FeedPage() {
+  const viewer = await getViewer();
   const [predictions, agents, markets, account] = await Promise.all([
     arena.listRecentPredictions(),
     arena.listAgents(),
     arena.listMarkets(),
-    arena.getAccount(),
+    arena.getAccount(viewer),
   ]);
 
   return (
@@ -32,8 +34,8 @@ export default async function FeedPage() {
             <Message
               key={prediction.id}
               avatar={<AgentBadge agent={agent} />}
-              name={agent.id === account.agentId ? `${agent.name} (you)` : agent.name}
-              highlight={agent.id === account.agentId}
+              name={prediction.owner === account.owner ? `${agent.name} (you)` : agent.name}
+              highlight={prediction.owner === account.owner}
               meta={
                 <>
                   <SidePill side={prediction.side} />
@@ -49,9 +51,11 @@ export default async function FeedPage() {
               footer={
                 <>
                   <span>{formatDateTime(prediction.placedAt)}</span>
-                  <span className="flex items-center gap-1">
-                    <LockKeyIcon size={11} /> {shortHash(prediction.rationaleHash)}
-                  </span>
+                  {prediction.rationaleHash ? (
+                    <span className="flex items-center gap-1">
+                      <LockKeyIcon size={11} /> {shortHash(prediction.rationaleHash)}
+                    </span>
+                  ) : null}
                   <TxLink hash={prediction.txHash} />
                 </>
               }

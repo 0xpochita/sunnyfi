@@ -21,6 +21,7 @@ apps/web/src/
   presentation/     React components; pure UI, data through props
   composition/      dependency wiring; the only place infrastructure meets use cases
   infrastructure/   adapters implementing core ports (db, http, clock, sdk clients)
+  wallet/           client-side signing: burner wallet provider, chain action hook, task builders
 packages/core/src/
   domain/           entities, value objects, pure business rules
   application/      use cases and the ports they need
@@ -30,14 +31,15 @@ packages/core/src/
 
 Dependencies point inward only. ESLint enforces it; never disable the rule.
 
-| Layer                | May import                            | Must not import                  |
-| -------------------- | ------------------------------------- | -------------------------------- |
-| `core/domain`        | nothing outside domain                | application, react, next, apps   |
-| `core/application`   | domain                                | react, next, apps                |
-| `web/infrastructure` | `@sunnyfi/core`, third-party SDKs     | app, presentation                |
-| `web/composition`    | core, infrastructure                  | app, presentation                |
-| `web/app`            | core types, composition, presentation | infrastructure                   |
-| `web/presentation`   | core types, other presentation        | infrastructure, composition, app |
+| Layer                | May import                             | Must not import                                |
+| -------------------- | -------------------------------------- | ---------------------------------------------- |
+| `core/domain`        | nothing outside domain                 | application, react, next, apps                 |
+| `core/application`   | domain                                 | react, next, apps                              |
+| `web/infrastructure` | `@sunnyfi/core`, third-party SDKs      | app, presentation                              |
+| `web/composition`    | core, infrastructure                   | app, presentation                              |
+| `web/app`            | core types, composition, presentation  | infrastructure                                 |
+| `web/presentation`   | core types, other presentation, wallet | infrastructure, composition, app               |
+| `web/wallet`         | `@sunnyfi/sdk`, core types             | infrastructure, composition, app, presentation |
 
 ## Adding a feature
 

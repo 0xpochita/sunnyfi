@@ -8,6 +8,7 @@ export async function GET() {
     ...solvency,
     coverageRatio: ratio,
     minCoverage: MIN_COVERAGE,
-    mock: true,
+    network: "testnet",
+    simulated: ["usdc", "yield", "oracle"],
   });
 }

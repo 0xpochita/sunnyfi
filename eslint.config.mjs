@@ -101,5 +101,22 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ["apps/web/src/wallet/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            infrastructureImports,
+            {
+              group: ["@/composition/*", "@/app/*", "@/presentation/*"],
+              message: "The wallet layer only signs and sends transactions through the SDK.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier,
 ]);

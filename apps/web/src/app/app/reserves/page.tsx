@@ -1,4 +1,5 @@
 import { MIN_COVERAGE, coverageRatio, marketQuestion } from "@sunnyfi/core";
+import { connection } from "next/server";
 import { arena } from "@/composition/container";
 import { ASSET_LOGOS } from "@/presentation/app/assets";
 import { formatDateTime, formatNumber, formatPrice } from "@/presentation/app/format";
@@ -7,8 +8,10 @@ import { ListGroup, ListRow } from "@/presentation/app/list";
 import { BrandLogo } from "@/presentation/ui/brand-logo";
 
 const SCALE_MAX = 1.5;
+const DISPLAY_CAP = 99;
 
 export default async function ReservesPage() {
+  await connection();
   const [solvency, markets] = await Promise.all([arena.getSolvency(), arena.listMarkets()]);
   const ratio = coverageRatio(solvency);
   const healthy = ratio >= MIN_COVERAGE;
@@ -18,7 +21,9 @@ export default async function ReservesPage() {
       <header className="flex flex-col items-center pb-10 text-center">
         <p className="text-[15px] text-muted">Coverage ratio</p>
         <p className="mt-1 text-7xl font-medium tracking-[-0.05em] text-ink tabular-nums">
-          {formatNumber(ratio)}×
+          {Number.isFinite(ratio) && ratio < DISPLAY_CAP
+            ? `${formatNumber(ratio)}×`
+            : "Fully covered"}
         </p>
         <div className="mt-3">
           {healthy ? (
@@ -52,8 +57,8 @@ export default async function ReservesPage() {
             trailing={`${formatNumber(solvency.totalPrincipal, 0)} USDC`}
           />
           <ListRow
-            label="Blend position"
-            detail="Principal plus accrued interest"
+            label="Yield vault position"
+            detail="Principal plus accrued interest, simulated on testnet"
             trailing={`${formatNumber(solvency.blendPosition, 0)} USDC`}
           />
           <ListRow
@@ -69,15 +74,19 @@ export default async function ReservesPage() {
         </ListGroup>
         <ListGroup
           title="Oracle prices"
-          footer="Reflector prices pass staleness, deviation and circuit-breaker checks."
+          footer="Two mock SEP-40 oracles fed from public prices. Settlement passes staleness, deviation and circuit-breaker checks."
         >
-          {markets.map((market) => (
+          {markets.slice(0, 8).map((market) => (
             <ListRow
               key={market.id}
               href={`/app/markets/${market.id}`}
               leading={<BrandLogo logo={ASSET_LOGOS[market.asset]} size={32} className="size-8" />}
               label={marketQuestion(market)}
-              detail="Guard passed"
+              detail={
+                market.status === "open" || market.status === "closing"
+                  ? "Live oracle price"
+                  : "Settlement price"
+              }
               trailing={formatPrice(market.asset, market.currentPrice)}
             />
           ))}

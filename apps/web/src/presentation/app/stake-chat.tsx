@@ -8,6 +8,9 @@ import { BrandLogo } from "../ui/brand-logo";
 import type { Logo } from "../ui/brand-logo";
 import { SunVoucher } from "../ui/sun-voucher";
 import { SunnyMascot } from "../ui/sunny-mascot";
+import { depositTask } from "@/wallet/tasks";
+import { useChainAction } from "@/wallet/use-chain-action";
+import { ActionStatus } from "./action-status";
 import { formatNumber, formatPercent } from "./format";
 import { InfoTip } from "./info-tip";
 import { TxLink } from "./tx-link";
@@ -27,18 +30,17 @@ interface StakeChatProps {
   readonly request: string;
   readonly steps: readonly string[];
   readonly usdcLogo: Logo;
-  readonly mockTxHash: string;
+  readonly walletUsdc: number;
 }
 
 const STEP_DELAY_MS = 800;
-const PRESETS = [100, 500, 1000, 5000] as const;
-const DAY_MS = 86_400_000;
-const START = Date.UTC(2026, 11, 15);
+const PRESETS = [100, 250, 500, 1000] as const;
+const TESTNET_DAY_MS = 60_000;
 
 const MATURITY = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
   timeZone: "UTC",
 });
 
@@ -46,7 +48,8 @@ const toAmount = (value: string) => Number(value.replaceAll(",", ""));
 
 const formatAmount = (value: number) => formatNumber(value, Number.isInteger(value) ? 0 : 2);
 
-const maturityOf = (termDays: number) => MATURITY.format(new Date(START + termDays * DAY_MS));
+const maturityOf = (termDays: number) =>
+  `${MATURITY.format(new Date(Date.now() + termDays * TESTNET_DAY_MS))} UTC`;
 
 const groupStyle = "divide-y divide-ink/[0.06] rounded-3xl bg-ink/[0.04]";
 const rowStyle = "flex items-center justify-between gap-4 px-4 py-3 text-[15px]";
@@ -59,8 +62,9 @@ export function StakeChat({
   request,
   steps,
   usdcLogo,
-  mockTxHash,
+  walletUsdc,
 }: StakeChatProps) {
+  const { run, state, ready } = useChainAction();
   const [amount, setAmount] = useState("1000");
   const [term, setTerm] = useState(terms[terms.length - 1] ?? 90);
   const [optionsOpen, setOptionsOpen] = useState(false);
@@ -75,8 +79,10 @@ export function StakeChat({
   const principal = toAmount(amount);
   const valid = Number.isFinite(principal) && principal > 0;
   const quote = quoteVouchers({ principal: valid ? principal : 0, apy, termDays: term });
-  const running = staked !== null && progress < steps.length;
-  const done = staked !== null && progress >= steps.length;
+  const running = staked !== null && (progress < steps.length || state.status === "pending");
+  const done = staked !== null && progress >= steps.length && state.status === "done";
+  const failed = staked !== null && state.status === "error";
+  const fundable = valid && principal <= walletUsdc + 1_000;
   const stakedQuote = quoteVouchers({
     principal: staked?.principal ?? 0,
     apy,
@@ -105,10 +111,11 @@ export function StakeChat({
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!valid || running) return;
+    if (!fundable || running || !ready) return;
     setStaked({ principal, term });
     setProgress(0);
     setOptionsOpen(false);
+    void run(depositTask(principal, term));
   };
 
   return (
@@ -273,9 +280,7 @@ export function StakeChat({
                     </div>
                     <div className={rowStyle}>
                       <dt className="text-ink">Transaction</dt>
-                      <dd>
-                        <TxLink hash={mockTxHash} />
-                      </dd>
+                      <dd>{state.status === "done" ? <TxLink hash={state.hash} /> : null}</dd>
                     </div>
                   </dl>
                   <button
@@ -286,6 +291,18 @@ export function StakeChat({
                     Stake again
                   </button>
                 </div>
+              </div>
+            ) : null}
+            {failed ? (
+              <div className="flex flex-col items-center gap-3 text-[13px]">
+                <ActionStatus state={state} />
+                <button
+                  type="button"
+                  onClick={() => setStaked(null)}
+                  className="rounded-full bg-ink/[0.05] px-3.5 py-1.5 text-[13px] text-ink transition-colors hover:bg-ink/[0.09]"
+                >
+                  Try again
+                </button>
               </div>
             ) : null}
           </div>
@@ -361,7 +378,7 @@ export function StakeChat({
             <button
               type="submit"
               aria-label="Stake"
-              disabled={!valid || running}
+              disabled={!fundable || running || !ready}
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-opacity disabled:opacity-40"
             >
               <ArrowUpRightIcon size={18} weight="bold" />
@@ -369,7 +386,9 @@ export function StakeChat({
           </div>
         </div>
         <p className="text-center text-xs text-subtle">
-          Passkey signs it. No seed phrase, fees sponsored.
+          {ready
+            ? `Your testnet burner wallet signs it. ${formatNumber(walletUsdc, 0)} USDC in wallet, the faucet tops up 1,000 per hour.`
+            : "Creating your testnet wallet…"}
         </p>
       </form>
     </div>

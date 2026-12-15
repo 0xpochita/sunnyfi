@@ -44,9 +44,15 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@sunnyfi/agents':
+        specifier: workspace:*
+        version: link:../../packages/agents
       '@sunnyfi/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@sunnyfi/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.19)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

@@ -32,6 +32,7 @@ const STATUS: Record<
   open: { label: "Open", tone: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
   closing: { label: "Closing soon", tone: "bg-amber-50 text-amber-700", dot: "bg-amber-500" },
   resolved: { label: "Resolved", tone: "bg-ink/[0.05] text-muted", dot: "bg-subtle" },
+  void: { label: "Refunded", tone: "bg-ink/[0.05] text-muted", dot: "bg-subtle" },
 };
 
 interface ArenaListProps {

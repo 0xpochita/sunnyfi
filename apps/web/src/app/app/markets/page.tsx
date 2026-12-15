@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import { arena } from "@/composition/container";
 import { ArenaList } from "@/presentation/app/arena-list";
 import { PageIntro } from "@/presentation/app/kit";
 
 export default async function ArenasPage() {
+  await connection();
   const [markets, agents, predictions] = await Promise.all([
     arena.listMarkets(),
     arena.listAgents(),

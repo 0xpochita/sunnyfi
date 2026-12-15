@@ -1,5 +1,6 @@
 import type { AgentKind } from "@sunnyfi/core";
 import { arena } from "@/composition/container";
+import { getViewer } from "../viewer";
 import { AgentBadge } from "@/presentation/app/agent-badge";
 import { formatPercent, formatSigned } from "@/presentation/app/format";
 import { PageIntro } from "@/presentation/app/kit";
@@ -12,7 +13,8 @@ const KIND_LABELS: Record<AgentKind, string> = {
 };
 
 export default async function LeaderboardPage() {
-  const [agents, account] = await Promise.all([arena.listAgents(), arena.getAccount()]);
+  const viewer = await getViewer();
+  const [agents, account] = await Promise.all([arena.listAgents(), arena.getAccount(viewer)]);
   const ranked = [...agents].sort((a, b) => b.pnl - a.pnl);
 
   return (

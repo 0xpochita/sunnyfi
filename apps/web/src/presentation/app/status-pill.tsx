@@ -4,6 +4,7 @@ const STYLES: Record<MarketStatus, { readonly label: string; readonly dot: strin
   open: { label: "Open", dot: "bg-emerald-500" },
   closing: { label: "Closing soon", dot: "bg-amber-500" },
   resolved: { label: "Resolved", dot: "bg-subtle" },
+  void: { label: "Voided, refunded", dot: "bg-subtle" },
 };
 
 interface StatusPillProps {

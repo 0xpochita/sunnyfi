@@ -4,20 +4,21 @@ import { FingerprintIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { estimatePayout } from "@sunnyfi/core";
 import type { Market, Side } from "@sunnyfi/core";
 import { useState } from "react";
+import { predictTask } from "@/wallet/tasks";
+import { useChainAction } from "@/wallet/use-chain-action";
+import { ActionStatus } from "./action-status";
 import { formatNumber } from "./format";
 import { buttonStyles } from "./kit";
-import { TxLink } from "./tx-link";
 
 interface PredictBarProps {
-  readonly market: Pick<Market, "yesPool" | "noPool" | "status">;
+  readonly market: Pick<Market, "id" | "yesPool" | "noPool" | "status">;
   readonly balance: number;
-  readonly mockTxHash: string;
 }
 
-export function PredictBar({ market, balance, mockTxHash }: PredictBarProps) {
+export function PredictBar({ market, balance }: PredictBarProps) {
   const [side, setSide] = useState<Side>("yes");
   const [vouchers, setVouchers] = useState(1);
-  const [placed, setPlaced] = useState(false);
+  const { run, state, ready } = useChainAction();
   const closed = market.status !== "open";
   const max = Math.max(1, Math.floor(balance));
   const payout = estimatePayout(
@@ -80,20 +81,23 @@ export function PredictBar({ market, balance, mockTxHash }: PredictBarProps) {
         </span>
         <button
           type="button"
-          onClick={() => setPlaced(true)}
+          disabled={!ready || state.status === "pending" || balance < vouchers}
+          onClick={() => run(predictTask(market.id, side, vouchers))}
           className={buttonStyles("primary", "md")}
         >
-          <FingerprintIcon size={16} /> Predict
+          <FingerprintIcon size={16} /> {state.status === "pending" ? "Signing…" : "Predict"}
         </button>
       </div>
       <p className="text-center text-xs text-subtle">
-        {placed ? (
-          <>
-            Mock prediction placed · <TxLink hash={mockTxHash} />
-          </>
-        ) : (
-          "If it misses you lose only those vouchers. Your principal is never touched."
-        )}
+        <ActionStatus
+          state={state}
+          idle={
+            balance < 1
+              ? "Stake first to get Sun Vouchers for this arena."
+              : "If it misses you lose only those vouchers. Your principal is never touched."
+          }
+          done="Prediction placed"
+        />
       </p>
     </div>
   );

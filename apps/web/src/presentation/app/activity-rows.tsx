@@ -1,5 +1,6 @@
 import type { AgentActivity } from "@sunnyfi/core";
 import {
+  BankIcon,
   CheckCircleIcon,
   CoinsIcon,
   LockKeyIcon,
@@ -14,6 +15,7 @@ const KIND = {
   prediction: { icon: CheckCircleIcon, tone: "text-emerald-600" },
   rejected: { icon: WarningCircleIcon, tone: "text-rose-500" },
   claim: { icon: CoinsIcon, tone: "text-brand-500" },
+  deposit: { icon: BankIcon, tone: "text-sky-600" },
 } as const;
 
 interface ActivityRowsProps {

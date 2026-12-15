@@ -1,14 +1,20 @@
 import { arena } from "@/composition/container";
 import { ActivityRows } from "@/presentation/app/activity-rows";
 import { AgentSettings } from "@/presentation/app/agent-settings";
-import { formatDay, formatPercent, formatSigned } from "@/presentation/app/format";
+import { formatPercent, formatSigned } from "@/presentation/app/format";
 import { PageIntro } from "@/presentation/app/kit";
 import { ListGroup } from "@/presentation/app/list";
 import { SunnyMascot } from "@/presentation/ui/sunny-mascot";
+import { compileMandateAction } from "../actions";
+import { getViewer } from "../viewer";
 
 export default async function AgentPage() {
-  const [account, agents] = await Promise.all([arena.getAccount(), arena.listAgents()]);
-  const activity = await arena.listActivity(account.agentId);
+  const viewer = await getViewer();
+  const [account, agents, activity] = await Promise.all([
+    arena.getAccount(viewer),
+    arena.listAgents(),
+    arena.listActivity(viewer),
+  ]);
   const agent = agents.find((item) => item.id === account.agentId);
 
   return (
@@ -27,13 +33,13 @@ export default async function AgentPage() {
       <AgentSettings
         strategy={account.strategy}
         mandate={account.mandate}
-        expiresLabel={formatDay(account.mandate.expiresAt)}
-        mockTxHash="9d2e4f6a8b0c1d3e5f7a9b1c3d5e7f9a0b2c4d6e8f0a1b3c5d7e9f1a3b5c7d9e"
+        voucherBalance={account.vouchers - account.vouchersInPlay}
+        compile={compileMandateAction}
       />
       <div className="mt-8">
         <ListGroup
           title="Activity"
-          footer="Rejections prove the mandate is enforced by the contract, not by trust."
+          footer="Every row links to its testnet transaction. The mandate is enforced by the contract, not by trust."
         >
           <ActivityRows items={activity} />
         </ListGroup>
