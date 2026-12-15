@@ -2,6 +2,7 @@ import type {
   Account,
   AgentActivity,
   AgentProfile,
+  DailyPoint,
   Market,
   Prediction,
   Solvency,
@@ -16,4 +17,5 @@ export interface ArenaRepository {
   listActivity(agentId: string): Promise<readonly AgentActivity[]>;
   listRecentPredictions(): Promise<readonly Prediction[]>;
   getSolvency(): Promise<Solvency>;
+  listVoucherHistory(): Promise<readonly DailyPoint[]>;
 }

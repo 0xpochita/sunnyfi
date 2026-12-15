@@ -93,6 +93,11 @@ export interface Account {
   readonly mandate: Mandate;
 }
 
+export interface DailyPoint {
+  readonly date: string;
+  readonly value: number;
+}
+
 export const MIN_COVERAGE = 1.1;
 
 export const coverageRatio = (solvency: Solvency): number =>

@@ -3,6 +3,7 @@ import type {
   AgentActivity,
   AgentProfile,
   ArenaRepository,
+  DailyPoint,
   Market,
   Prediction,
   Side,
@@ -442,6 +443,19 @@ const SOLVENCY: Solvency = {
   updatedAt: "2026-12-15T09:00:00.000Z",
 };
 
+const HISTORY_DAYS = 30;
+const HISTORY_START = Date.UTC(2026, 10, 16);
+const DAY_MS = 86_400_000;
+
+const VOUCHER_HISTORY: readonly DailyPoint[] = Array.from({ length: HISTORY_DAYS }, (_, day) => {
+  const trend = 6.2 + (day / (HISTORY_DAYS - 1)) * 3.66;
+  const wobble = Math.sin(day * 1.7) * 0.35 + Math.cos(day * 0.6) * 0.2;
+  return {
+    date: new Date(HISTORY_START + day * DAY_MS).toISOString(),
+    value: Math.round((day === HISTORY_DAYS - 1 ? 9.86 : trend + wobble) * 100) / 100,
+  };
+});
+
 const byNewest = <T extends { readonly placedAt: string }>(items: readonly T[]) =>
   [...items].sort((a, b) => b.placedAt.localeCompare(a.placedAt));
 
@@ -455,4 +469,5 @@ export const createMockArenaRepository = (): ArenaRepository => ({
   listActivity: async (agentId) => ACTIVITY.filter((item) => item.agentId === agentId),
   listRecentPredictions: async () => byNewest(PREDICTIONS),
   getSolvency: async () => SOLVENCY,
+  listVoucherHistory: async () => VOUCHER_HISTORY,
 });
