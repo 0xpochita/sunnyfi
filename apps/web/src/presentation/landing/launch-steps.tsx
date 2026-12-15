@@ -21,7 +21,7 @@ export function LaunchSteps() {
           <StepTabs steps={STEPS} />
         </div>
         <div className="mt-8">
-          <ButtonLink href="#markets" variant="secondary" size="sm">
+          <ButtonLink href="/app/markets" variant="secondary" size="sm">
             Browse sample markets
           </ButtonLink>
         </div>

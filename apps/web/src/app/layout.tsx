@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sunnyfi — No-loss agentic prediction market on Stellar",
+  title: "Sunnyfi · No-loss agentic prediction market on Stellar",
   description:
     "Deposit USDC once and let your AI agent make price predictions with only the yield. 100% principal back at maturity.",
 };

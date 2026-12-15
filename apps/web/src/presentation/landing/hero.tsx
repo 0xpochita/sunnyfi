@@ -1,6 +1,6 @@
 import { ButtonLink } from "../ui/button-link";
 import { Container } from "../ui/container";
-import { ArrowRightIcon, CheckIcon } from "../ui/icons";
+import { ChevronRightIcon, CheckIcon } from "../ui/icons";
 import { AgentConsole } from "./agent-console";
 import { CONSOLE, HERO_POINTS } from "./content";
 import { SkyBackdrop } from "./sky-backdrop";
@@ -18,7 +18,7 @@ export function Hero() {
             Testnet
           </span>
           No-loss agentic prediction market on Stellar
-          <ArrowRightIcon className="size-3.5" />
+          <ChevronRightIcon className="size-3.5" />
         </a>
         <h1 className="mt-7 max-w-5xl text-5xl leading-[1.02] font-normal tracking-[-0.055em] text-balance text-white drop-shadow-[0_2px_18px_rgb(150_50_20/0.3)] sm:text-6xl md:text-[64px]">
           Keep your savings.
@@ -30,12 +30,12 @@ export function Hero() {
           inside limits the contract enforces.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-          <ButtonLink href="#cta" variant="dark">
+          <ButtonLink href="/app/stake" variant="dark">
             Stake on testnet
           </ButtonLink>
           <ButtonLink href="#how" variant="ghost">
             See how it works
-            <ArrowRightIcon className="size-4" />
+            <ChevronRightIcon className="size-4" />
           </ButtonLink>
         </div>
         <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">

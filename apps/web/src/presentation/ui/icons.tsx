@@ -54,18 +54,18 @@ export function SparkleIcon(props: IconProps) {
   );
 }
 
-export function ArrowLeftIcon(props: IconProps) {
+export function ChevronLeftIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      <path d="M19 12H5m6-6-6 6 6 6" />
+      <path d="m15 6-6 6 6 6" />
     </svg>
   );
 }
 
-export function ArrowRightIcon(props: IconProps) {
+export function ChevronRightIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      <path d="M5 12h14m-6-6 6 6-6 6" />
+      <path d="m9 6 6 6-6 6" />
     </svg>
   );
 }

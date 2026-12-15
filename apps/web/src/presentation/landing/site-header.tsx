@@ -11,8 +11,9 @@ import {
   SunIcon,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRightIcon } from "../ui/icons";
+import { ChevronRightIcon } from "../ui/icons";
 import { SunnyMascot } from "../ui/sunny-mascot";
 import { NAV_LINKS, NAV_MENU } from "./content";
 import type { NavIcon } from "./content";
@@ -59,11 +60,11 @@ export function SiteHeader() {
             aria-label="Sunnyfi home"
             className={`flex shrink-0 items-center gap-2 text-lg font-medium tracking-[-0.03em] ${scrolled ? "text-ink" : "text-white"}`}
           >
-            <SunnyMascot className={`${MORPH} ${scrolled ? "size-9" : "size-8"}`} />
+            <SunnyMascot rays className={`${MORPH} size-10`} />
             <span
               className={`overflow-hidden whitespace-nowrap ${MORPH} ${scrolled ? "max-w-0 opacity-0" : "max-w-24 opacity-100"}`}
             >
-              sunnyfi
+              Sunnyfi
             </span>
           </a>
 
@@ -100,7 +101,7 @@ export function SiteHeader() {
                           const LinkIcon = NAV_ICONS[link.icon];
                           return (
                             <li key={link.label}>
-                              <a
+                              <Link
                                 href={link.href}
                                 className="group/item flex items-start gap-3 rounded-2xl px-2.5 py-2 transition-colors hover:bg-surface"
                               >
@@ -113,15 +114,15 @@ export function SiteHeader() {
                                     {link.description}
                                   </span>
                                 </span>
-                              </a>
+                              </Link>
                             </li>
                           );
                         })}
                       </ul>
                     </div>
                   ))}
-                  <a
-                    href="#cta"
+                  <Link
+                    href="/app/stake"
                     className="relative isolate flex flex-col overflow-hidden rounded-[1.4rem] bg-surface p-4 text-left"
                   >
                     <span className="relative z-10 text-sm text-ink">Try it on testnet</span>
@@ -129,13 +130,13 @@ export function SiteHeader() {
                       Stake test USDC and watch Sunny work.
                     </span>
                     <span className="relative z-10 mt-auto flex items-center gap-1 pt-16 text-xs font-medium text-white">
-                      Launch app <ArrowRightIcon className="size-3" />
+                      Launch app <ChevronRightIcon className="size-3" />
                     </span>
                     <span
                       aria-hidden
                       className="absolute -bottom-40 left-1/2 aspect-square w-[150%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#fff3e0_0px,#ffc98f_24px,#ff9a52_60px,#f2682c_100px)] shadow-[0_-10px_40px_rgb(255_170_90/0.5)]"
                     />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -150,12 +151,12 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <a
-            href="#cta"
+          <Link
+            href="/app"
             className={`ml-auto flex h-10 shrink-0 items-center rounded-full px-4.5 text-sm font-medium shadow-tactile transition-colors duration-300 md:ml-0 ${scrolled ? "bg-brand-500 text-white hover:bg-brand-600" : "bg-white text-ink hover:bg-white/90"}`}
           >
             Launch app
-          </a>
+          </Link>
         </div>
       </div>
     </header>

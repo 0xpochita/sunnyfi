@@ -1,7 +1,7 @@
 import { BrandLogo } from "../ui/brand-logo";
 import { ButtonLink } from "../ui/button-link";
 import { Container } from "../ui/container";
-import { ArrowRightIcon } from "../ui/icons";
+import { ChevronRightIcon } from "../ui/icons";
 import { Eyebrow } from "../ui/section-heading";
 import { YIELD_GRID, YIELD_SOURCES } from "./content";
 import type { GridLogo } from "./content";
@@ -42,7 +42,7 @@ export function YieldSources() {
   const cols = Array.from({ length: YIELD_GRID.cols }, (_, col) => col);
 
   return (
-    <section id="yield" className="bg-[linear-gradient(180deg,#ffffff,var(--color-surface))] pb-4">
+    <section id="yield" className="py-24">
       <Container>
         <div className="rounded-[2rem] bg-brand-50 p-3 ring-1 ring-brand-100">
           <div className="relative overflow-hidden rounded-3xl bg-white py-10">
@@ -74,9 +74,9 @@ export function YieldSources() {
                 tokenized treasuries keep growing around them.
               </p>
               <div className="mt-5">
-                <ButtonLink href="#how" variant="dark" size="sm">
+                <ButtonLink href="/app/stake" variant="dark" size="sm">
                   See how your yield works
-                  <ArrowRightIcon className="size-3.5" />
+                  <ChevronRightIcon className="size-3.5" />
                 </ButtonLink>
               </div>
             </div>

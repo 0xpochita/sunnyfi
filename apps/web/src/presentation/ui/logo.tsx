@@ -10,8 +10,8 @@ export function Logo({ tone = "dark" }: LogoProps) {
       href="#top"
       className={`flex items-center gap-2 text-[17px] font-medium tracking-[-0.03em] ${tone === "light" ? "text-white" : "text-ink"}`}
     >
-      <SunnyMascot className="size-7" />
-      sunnyfi
+      <SunnyMascot rays className="size-9" />
+      Sunnyfi
     </a>
   );
 }

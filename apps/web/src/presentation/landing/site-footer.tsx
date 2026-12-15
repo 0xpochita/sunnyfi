@@ -10,7 +10,18 @@ async function CopyrightYear() {
   return new Date().getFullYear();
 }
 
-const toHref = (label: string) => `#${label.toLowerCase().replaceAll(" ", "-")}`;
+const APP_ROUTES: Record<string, string> = {
+  Stake: "/app/stake",
+  "My agent": "/app/agent",
+  Markets: "/app/markets",
+  "Rationale feed": "/app/feed",
+  Leaderboard: "/app/leaderboard",
+  Solvency: "/app/solvency",
+  "Oracle Guard": "/app/solvency",
+};
+
+const toHref = (label: string) =>
+  APP_ROUTES[label] ?? `#${label.toLowerCase().replaceAll(" ", "-")}`;
 
 export function SiteFooter() {
   return (
@@ -19,8 +30,8 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div className="flex flex-col gap-6">
             <span className="flex items-center gap-2 text-xl font-medium tracking-[-0.03em]">
-              <SunnyMascot className="size-8" />
-              sunnyfi
+              <SunnyMascot rays className="size-10" />
+              Sunnyfi
             </span>
             <p className="max-w-xs text-sm leading-relaxed text-white/70">
               No-loss agentic prediction market on Stellar. Built for Stellar Hacks: Full Orbit.
@@ -71,7 +82,7 @@ export function SiteFooter() {
         aria-hidden
         className="pointer-events-none -mb-[0.24em] text-center text-[24vw] leading-none font-medium tracking-[-0.07em] text-white/15 select-none"
       >
-        sunnyfi
+        Sunnyfi
       </p>
     </footer>
   );

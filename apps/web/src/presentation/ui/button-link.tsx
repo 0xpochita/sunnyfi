@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 const VARIANTS = {
@@ -21,11 +22,11 @@ interface ButtonLinkProps {
 
 export function ButtonLink({ href, children, variant = "primary", size = "md" }: ButtonLinkProps) {
   return (
-    <a
+    <Link
       href={href}
       className={`inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition-[background-color,transform] duration-300 ease-out-expo active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${VARIANTS[variant]} ${SIZES[size]}`}
     >
       {children}
-    </a>
+    </Link>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeftIcon, ArrowRightIcon, SparkleIcon } from "../ui/icons";
+import { ChevronLeftIcon, ChevronRightIcon, SparkleIcon } from "../ui/icons";
 import { AgentAvatar } from "./agent-avatar";
 import type { Agent } from "./content";
 
@@ -75,7 +75,7 @@ export function AgentCarousel({ agents }: AgentCarouselProps) {
             aria-label="Previous agent"
             className="rounded p-1 hover:text-ink"
           >
-            <ArrowLeftIcon className="size-3.5" />
+            <ChevronLeftIcon className="size-3.5" />
           </button>
           <span aria-live="polite">
             {activeIndex + 1} / {total}
@@ -86,7 +86,7 @@ export function AgentCarousel({ agents }: AgentCarouselProps) {
             aria-label="Next agent"
             className="rounded p-1 hover:text-ink"
           >
-            <ArrowRightIcon className="size-3.5" />
+            <ChevronRightIcon className="size-3.5" />
           </button>
         </div>
       </div>

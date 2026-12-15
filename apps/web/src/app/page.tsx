@@ -19,11 +19,11 @@ export default function HomePage() {
         <Hero />
         <Ecosystem />
         <WhyChoose />
-        <YieldSources />
         <LaunchSteps />
         <Markets />
         <Agents />
         <Solvency />
+        <YieldSources />
         <Faq />
         <Cta />
       </main>

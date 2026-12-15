@@ -118,25 +118,25 @@ export const NAV_MENU: readonly NavGroup[] = [
       {
         label: "Stake",
         description: "One click, principal kept safe",
-        href: "#how",
+        href: "/app/stake",
         icon: "stake",
       },
       {
         label: "My agent",
         description: "Mandate, rationale and revoke",
-        href: "#agents",
+        href: "/app/agent",
         icon: "agent",
       },
       {
         label: "Markets",
         description: "Oracle-settled price questions",
-        href: "#markets",
+        href: "/app/markets",
         icon: "markets",
       },
       {
         label: "Solvency",
         description: "Public reserve and coverage",
-        href: "#solvency",
+        href: "/app/solvency",
         icon: "solvency",
       },
     ],
@@ -154,7 +154,7 @@ export const NAV_MENU: readonly NavGroup[] = [
       {
         label: "Oracle Guard",
         description: "Reusable price guard contract",
-        href: "#markets",
+        href: "/app/solvency",
         icon: "oracle",
       },
       {

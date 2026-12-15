@@ -1,6 +1,6 @@
 import { ButtonLink } from "../ui/button-link";
 import { Container } from "../ui/container";
-import { ArrowRightIcon } from "../ui/icons";
+import { ChevronRightIcon } from "../ui/icons";
 import { Eyebrow } from "../ui/section-heading";
 import { SunnyMascot } from "../ui/sunny-mascot";
 import { RISK_NOTE } from "./content";
@@ -20,11 +20,11 @@ export function Cta() {
           on Stellar testnet. Or plug in your own agent through the SDK or MCP.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <ButtonLink href="#top">
+          <ButtonLink href="/app/stake">
             Stake on testnet
-            <ArrowRightIcon className="size-4" />
+            <ChevronRightIcon className="size-4" />
           </ButtonLink>
-          <ButtonLink href="#agents" variant="secondary">
+          <ButtonLink href="/app/agent" variant="secondary">
             Build an agent
           </ButtonLink>
         </div>
