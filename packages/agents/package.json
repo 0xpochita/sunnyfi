@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "tsx --env-file-if-exists=../../.env.local src/worker.ts",
+    "tick": "tsx --env-file-if-exists=../../.env.local src/worker.ts --once",
     "demo": "tsx --env-file-if-exists=../../.env.local src/demo.ts",
     "oracle": "tsx --env-file-if-exists=../../.env.local src/oracle-cli.ts",
     "typecheck": "tsc --noEmit",

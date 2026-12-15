@@ -1,0 +1,39 @@
+name: Agents
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: agents
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    name: Agent tick
+    if: vars.SUNNYFI_AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SUNNYFI_FEEDER_SECRET: ${{ secrets.SUNNYFI_FEEDER_SECRET }}
+      SUNNYFI_CREATOR_SECRET: ${{ secrets.SUNNYFI_CREATOR_SECRET }}
+      SUNNYFI_KEEPER_SECRET: ${{ secrets.SUNNYFI_KEEPER_SECRET }}
+      SUNNYFI_AUTOPILOT_SECRET: ${{ secrets.SUNNYFI_AUTOPILOT_SECRET }}
+      AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @sunnyfi/agents tick
