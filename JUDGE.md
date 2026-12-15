@@ -5,7 +5,7 @@ This file is written for hackathon judges and for AI agents reviewing the reposi
 - **Project:** Sunnyfi, a no-loss agentic prediction market on Stellar.
 - **Event:** Stellar Hacks: Full Orbit (DoraHacks).
 - **Network:** Stellar testnet, Protocol 30. Soroban RPC `https://soroban-testnet.stellar.org`, passphrase `Test SDF Network ; September 2015`.
-- **Live demo:** <https://sunnyfi.vercel.app/> (the app is at [/app](https://sunnyfi.vercel.app/app)).
+- **Live demo:** <https://sunnyfi.vercel.app> (the app is at [/app](https://sunnyfi.vercel.app/app)).
 - **Status:** testnet only, not audited.
 
 ---

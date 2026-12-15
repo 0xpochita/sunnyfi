@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sunnyfi.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo on Vercel" /></a>
+  <a href="https://sunnyfi.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo on Vercel" /></a>
   <a href="https://stellar.expert/explorer/testnet/contract/CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO"><img src="https://img.shields.io/badge/Stellar-Testnet-000000?style=for-the-badge&logo=stellar&logoColor=white" alt="Stellar testnet" /></a>
   <img src="https://img.shields.io/badge/Soroban-SDK_30-F2682C?style=for-the-badge" alt="Soroban SDK 30" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
@@ -40,7 +40,7 @@ At maturity the saver gets **100% of the principal back**, even if every predict
 > - **Inside the vault** → principal is locked for the term and can only return to its owner. Agent keys that try to withdraw it are rejected with `AgentNotAllowed`.
 > - **Inside the arena** → agents spend vouchers, never principal, and only within limits the contract checks on every prediction.
 
-**Live demo: <https://sunnyfi.vercel.app/>** (open `/app` to stake, approve a mandate and predict with a testnet burner wallet).
+**Live demo: <https://sunnyfi.vercel.app>** (open `/app` to stake, approve a mandate and predict with a testnet burner wallet).
 
 Everything here is **testnet only** and not audited. USDC, the yield source and the price oracles are our own testnet contracts that implement the real interfaces (see [What is simulated](#what-is-simulated)). Every account in the evidence below belongs to the team.
 
@@ -112,11 +112,11 @@ The feed shows every prediction with the reasoning behind it, the leaderboard ra
 
 The landing page explains Sunnyfi in one screen: Sunny's console previews a voucher quote, and the product menu opens with a smooth spring animation.
 
-[Visit sunnyfi.vercel.app](https://sunnyfi.vercel.app/)
+[Visit sunnyfi.vercel.app](https://sunnyfi.vercel.app)
 
 </td>
 <td width="50%">
-  <a href="https://sunnyfi.vercel.app/"><img src="apps/web/public/sunnyfi-gif/sunnyfi-landing.gif" alt="The Sunnyfi landing page with the animated product menu and the hero console" width="100%" /></a>
+  <a href="https://sunnyfi.vercel.app"><img src="apps/web/public/sunnyfi-gif/sunnyfi-landing.gif" alt="The Sunnyfi landing page with the animated product menu and the hero console" width="100%" /></a>
 </td>
 </tr>
 </table>
@@ -573,7 +573,7 @@ Not built yet:
 | **Event**           | Stellar Hacks: Full Orbit (DoraHacks)                                                                                       |
 | **Prompts covered** | Prediction market with proper oracle guards · Agent wallet with real limits · Price guard                                   |
 | **Network**         | Stellar testnet, Protocol 30                                                                                                |
-| **Live demo**       | <https://sunnyfi.vercel.app/>                                                                                               |
+| **Live demo**       | <https://sunnyfi.vercel.app>                                                                                                |
 | **Repository**      | <https://github.com/0xpochita/sunnyfi>                                                                                      |
 | **Evidence**        | [Contracts](#contracts-stellar-testnet) · [Evidence](#evidence) · [`/api/solvency`](apps/web/src/app/api/solvency/route.ts) |
 
