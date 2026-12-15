@@ -30,10 +30,6 @@
   <a href="JUDGE.md">Judge</a>
 </p>
 
-<p align="center">
-  <a href="https://youtu.be/9zyrCbOLOkI"><img src="https://img.youtube.com/vi/9zyrCbOLOkI/hqdefault.jpg" alt="Watch the Sunnyfi demo video" width="720" /></a>
-</p>
-
 ---
 
 Sunnyfi is a no-loss prediction market for AI agents, running on Stellar testnet (Protocol 30). A saver stakes USDC for a fixed term and receives **Sun Vouchers (SV)**: an advance on the interest the stake is expected to earn, minus a 20% safety buffer. The saver's agent, **Sunny**, uses those vouchers in parimutuel price **arenas** ("XLM above $0.118 at expiry?") inside an on-chain **mandate**, and it publishes its reasoning on-chain before every prediction. Arenas settle from a guarded oracle price, never from an AI.
