@@ -222,3 +222,23 @@ export function SidebarArenasSkeleton() {
     </span>
   ));
 }
+
+export function SidebarSkeleton() {
+  return (
+    <aside
+      aria-busy="true"
+      className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-6 bg-[#f7f6f4] px-3 py-4 lg:flex"
+    >
+      <Bone className="mx-2.5 h-6 w-24" />
+      <Bone className="h-10 w-full" />
+      <span className="space-y-2">
+        {Array.from({ length: 5 }, (_, index) => (
+          <span key={index} className="flex h-9 items-center gap-2.5 px-2.5">
+            <Bone className="size-6 shrink-0" />
+            <Bone className="h-3 w-24" />
+          </span>
+        ))}
+      </span>
+    </aside>
+  );
+}

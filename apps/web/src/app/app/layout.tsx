@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { arena } from "@/composition/container";
 import { ASSET_LOGOS } from "@/presentation/app/assets";
 import { Sidebar, SidebarArenas } from "@/presentation/app/sidebar";
-import { SidebarArenasSkeleton } from "@/presentation/app/skeletons";
+import { SidebarArenasSkeleton, SidebarSkeleton } from "@/presentation/app/skeletons";
 import { WalletProvider } from "@/wallet/wallet-provider";
 import { refreshChain } from "./actions";
 
@@ -30,13 +30,15 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
   return (
     <WalletProvider refresh={refreshChain}>
       <div className="flex min-h-full flex-1 flex-col bg-white lg:flex-row">
-        <Sidebar
-          arenas={
-            <Suspense fallback={<SidebarArenasSkeleton />}>
-              <LiveArenas />
-            </Suspense>
-          }
-        />
+        <Suspense fallback={<SidebarSkeleton />}>
+          <Sidebar
+            arenas={
+              <Suspense fallback={<SidebarArenasSkeleton />}>
+                <LiveArenas />
+              </Suspense>
+            }
+          />
+        </Suspense>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
     </WalletProvider>
