@@ -46,6 +46,7 @@ export default defineConfig([
     "**/.turbo/**",
     "**/next-env.d.ts",
     "packages/sdk/src/generated/**",
+    "video/**",
   ]),
   ...nextVitals,
   ...nextTs,
