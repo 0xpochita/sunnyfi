@@ -36,10 +36,10 @@ const CHECK_STYLES: Record<CheckState, string> = {
 };
 
 const ORBIT_POSITIONS = [
-  "top-6 left-[14%]",
-  "top-16 right-[12%]",
-  "top-[9.5rem] left-[10%]",
-  "top-[8.5rem] right-[16%]",
+  "-top-2 left-[14%]",
+  "top-8 right-[12%]",
+  "top-[7.5rem] left-[10%]",
+  "top-[6.5rem] right-[16%]",
 ] as const;
 
 interface LogoStackProps {
@@ -109,32 +109,34 @@ export function AgentConsole({
   };
 
   return (
-    <div className="grid gap-3 p-3 text-left md:grid-cols-[1fr_1.15fr] md:p-4">
+    <div className="grid h-full gap-3 p-3 text-left md:grid-cols-[1fr_1.15fr] md:p-4">
       <div className="flex flex-col gap-3">
         <div className="relative flex flex-1 flex-col items-center overflow-hidden rounded-[1.75rem] bg-[image:var(--gradient-glow)] px-3 pt-8 pb-3 ring-1 ring-white">
           <div className="absolute -top-16 left-1/2 size-56 -translate-x-1/2 rounded-full bg-white/50 blur-3xl" />
-          {orbit.map((logo, index) => (
-            <span
-              key={logo.name}
-              className={`absolute flex size-10 animate-float items-center justify-center rounded-full bg-white p-1.5 shadow-float ring-1 ring-ink/5 ${ORBIT_POSITIONS[index % ORBIT_POSITIONS.length]}`}
-              style={{ animationDelay: `${index * -1.4}s` }}
-            >
-              <BrandLogo logo={logo} size={28} className="size-full" />
-            </span>
-          ))}
-          <SunnyMascot
-            rays
-            className="relative size-36 drop-shadow-[0_18px_30px_rgb(242_104_44/0.35)]"
-          />
-          <span
-            aria-live="polite"
-            className="relative mt-4 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-xs font-medium text-ink shadow-float"
-          >
-            <span
-              className={`size-2 rounded-full ${running ? "animate-pulse bg-brand-500" : "bg-emerald-500"}`}
+          <div className="relative my-auto flex w-full flex-col items-center">
+            {orbit.map((logo, index) => (
+              <span
+                key={logo.name}
+                className={`absolute flex size-10 animate-float items-center justify-center rounded-full bg-white p-1.5 shadow-float ring-1 ring-ink/5 ${ORBIT_POSITIONS[index % ORBIT_POSITIONS.length]}`}
+                style={{ animationDelay: `${index * -1.4}s` }}
+              >
+                <BrandLogo logo={logo} size={28} className="size-full" />
+              </span>
+            ))}
+            <SunnyMascot
+              rays
+              className="relative size-36 drop-shadow-[0_18px_30px_rgb(242_104_44/0.35)]"
             />
-            {running ? `${agent} is finding yield…` : `${agent} is on it`}
-          </span>
+            <span
+              aria-live="polite"
+              className="relative mt-4 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-xs font-medium text-ink shadow-float"
+            >
+              <span
+                className={`size-2 rounded-full ${running ? "animate-pulse bg-brand-500" : "bg-emerald-500"}`}
+              />
+              {running ? `${agent} is finding yield…` : `${agent} is on it`}
+            </span>
+          </div>
           <div className="relative mt-4 w-full rounded-[1.4rem] bg-white p-4 shadow-card">
             <div className="flex items-center justify-between text-[13px] text-muted">
               <span>How {agent} checked</span>
@@ -195,7 +197,7 @@ export function AgentConsole({
         <p className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-white px-4 py-3 text-sm text-ink shadow-float">
           {request}
         </p>
-        <div className="rounded-[1.4rem] bg-white p-5 shadow-card">
+        <div className="flex flex-1 flex-col justify-center rounded-[1.4rem] bg-white p-5 shadow-card">
           <span className="flex items-center gap-2 text-[13px] font-medium text-muted">
             <span className="flex size-6 items-center justify-center rounded-lg bg-[image:var(--gradient-sunset)] text-white">
               <SparkleIcon className="size-3.5" />

@@ -1,34 +1,19 @@
 import { PageIntro } from "@/presentation/app/kit";
-import { StakeFlow } from "@/presentation/app/stake-flow";
-import { SunnyOrbit } from "@/presentation/app/sunny-orbit";
+import { AgentConsole } from "@/presentation/landing/agent-console";
+import { CONSOLE } from "@/presentation/landing/content";
 
 export default function StakePage() {
   return (
-    <div className="mx-auto max-w-xl px-5 py-12 lg:py-16">
+    <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-5 py-8">
       <PageIntro
-        visual={
-          <SunnyOrbit
-            logos={[
-              { name: "Blend", src: "/logos/blend.png" },
-              { name: "USDC", src: "/logos/usdc.png" },
-              { name: "DeFindex", src: "/logos/defindex.png" },
-              { name: "Reflector", src: "/logos/reflector.png" },
-            ]}
-          />
-        }
         title="Stake"
-        subtitle="Your USDC earns in Stellar DeFi and comes back in full. Sunny plays with the yield."
+        subtitle="Type an amount and press Stake. Sunny finds the yield and plays with it, never your principal."
       />
-      <StakeFlow
-        usdcLogo={{ name: "USDC", src: "/logos/usdc.png" }}
-        source={{
-          logo: { name: "Blend", src: "/logos/blend.png" },
-          name: "Blend USDC pool",
-          apy: 0.05,
-        }}
-        terms={[30, 90]}
-        mockTxHash="7c1e9a52b3f04d6e8a91c27f5d0b3e64a8f2c19d7e5b40a36c8d1f92e7a5b03c"
-      />
+      <div className="flex flex-1 flex-col rounded-[2.5rem] bg-[linear-gradient(160deg,#ffd9b8,#fff1e4_45%,#ffe0d4)] p-1.5 shadow-[0_40px_80px_-40px_rgb(120_40_10/0.45)] ring-1 ring-white/70">
+        <div className="grid flex-1 overflow-hidden rounded-[2.2rem] bg-[linear-gradient(160deg,#fffaf5,#fff1e4_55%,#ffe9e0)] ring-1 ring-white">
+          <AgentConsole {...CONSOLE} />
+        </div>
+      </div>
     </div>
   );
 }
