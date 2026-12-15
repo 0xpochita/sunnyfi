@@ -1,4 +1,4 @@
-import { HandCoinsIcon } from "@phosphor-icons/react/dist/ssr";
+import { VaultIcon } from "@phosphor-icons/react/dist/ssr";
 import { arena } from "@/composition/container";
 import { formatDay, formatNumber } from "@/presentation/app/format";
 import { Card, CardHeader, Chip, SectionTitle, TABLE } from "@/presentation/app/kit";
@@ -35,7 +35,7 @@ export default async function StakePage() {
 
   return (
     <>
-      <Topbar title="Stake" icon={<HandCoinsIcon size={18} />} />
+      <Topbar title="Stake" icon={<VaultIcon size={18} />} />
       <div className="space-y-6 p-5 lg:p-6">
         <StakeForm
           sources={SOURCES}

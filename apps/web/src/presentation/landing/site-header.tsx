@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  ChartLineUpIcon,
+  SwordIcon,
   FileTsIcon,
   GaugeIcon,
-  HandCoinsIcon,
+  VaultIcon,
   PlantIcon,
   PlugsConnectedIcon,
   ShieldCheckIcon,
@@ -21,9 +21,9 @@ import type { NavIcon } from "./content";
 const SCROLL_THRESHOLD = 24;
 
 const NAV_ICONS: Record<NavIcon, Icon> = {
-  stake: HandCoinsIcon,
+  stake: VaultIcon,
   agent: SunIcon,
-  markets: ChartLineUpIcon,
+  markets: SwordIcon,
   solvency: ShieldCheckIcon,
   sdk: FileTsIcon,
   mcp: PlugsConnectedIcon,

@@ -2,10 +2,10 @@
 
 import {
   BookOpenIcon,
-  ChartLineUpIcon,
+  SwordIcon,
   DotsThreeVerticalIcon,
   FingerprintIcon,
-  HandCoinsIcon,
+  VaultIcon,
   LifebuoyIcon,
   MagnifyingGlassIcon,
   ScrollIcon,
@@ -48,7 +48,7 @@ export function Sidebar({ owner, openMarkets, rationales }: SidebarProps) {
       title: "Essentials",
       items: [
         { label: "Overview", href: "/app", icon: SquaresFourIcon },
-        { label: "Stake", href: "/app/stake", icon: HandCoinsIcon },
+        { label: "Stake", href: "/app/stake", icon: VaultIcon },
         { label: "My agent", href: "/app/agent", icon: SunIcon, badge: "Live" },
       ],
     },
@@ -58,7 +58,7 @@ export function Sidebar({ owner, openMarkets, rationales }: SidebarProps) {
         {
           label: "Markets",
           href: "/app/markets",
-          icon: ChartLineUpIcon,
+          icon: SwordIcon,
           badge: String(openMarkets),
         },
         { label: "Rationale feed", href: "/app/feed", icon: ScrollIcon, badge: String(rationales) },

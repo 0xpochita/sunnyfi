@@ -1,7 +1,7 @@
 import { marketQuestion, poolShare } from "@sunnyfi/core";
 import {
   CaretLeftIcon,
-  ChartLineUpIcon,
+  SwordIcon,
   CoinsIcon,
   PlugsConnectedIcon,
   ShieldCheckIcon,
@@ -49,7 +49,7 @@ export default async function ArenaPage({ params }: PageProps<"/app/markets/[id]
     <>
       <Topbar
         title={marketQuestion(market)}
-        icon={<ChartLineUpIcon size={18} />}
+        icon={<SwordIcon size={18} />}
         crumbs={["Markets"]}
         actions={
           <>

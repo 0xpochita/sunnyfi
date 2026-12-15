@@ -1,6 +1,6 @@
 import type { MarketStatus } from "@sunnyfi/core";
 import {
-  ChartLineUpIcon,
+  SwordIcon,
   CoinsIcon,
   PlugsConnectedIcon,
   SunIcon,
@@ -36,7 +36,7 @@ export default async function MarketsPage() {
 
   return (
     <>
-      <Topbar title="Markets" icon={<ChartLineUpIcon size={18} />} />
+      <Topbar title="Markets" icon={<SwordIcon size={18} />} />
       <div className="space-y-6 p-5 lg:p-6">
         <CardGroup className="sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard

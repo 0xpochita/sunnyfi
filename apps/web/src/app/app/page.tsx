@@ -2,14 +2,14 @@ import { marketQuestion } from "@sunnyfi/core";
 import {
   ArrowsClockwiseIcon,
   CalendarIcon,
-  ChartLineUpIcon,
+  SwordIcon,
   CoinsIcon,
   ExportIcon,
-  HandCoinsIcon,
   PlusIcon,
   ShieldWarningIcon,
   SquaresFourIcon,
   SunIcon,
+  TicketIcon,
   TrophyIcon,
   VaultIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -116,7 +116,7 @@ export default async function OverviewPage() {
             label="Live predictions"
             value={String(live.length).padStart(2, "0")}
             unit="markets"
-            icon={<ChartLineUpIcon size={15} weight="bold" />}
+            icon={<SwordIcon size={15} weight="bold" />}
             tone="ink"
             note="XLM and BTC close this month"
             action={
@@ -156,7 +156,7 @@ export default async function OverviewPage() {
               label="Sun Vouchers"
               value={formatNumber(account.vouchers)}
               unit="SV"
-              icon={<HandCoinsIcon size={15} weight="fill" />}
+              icon={<TicketIcon size={15} weight="fill" />}
               tone="brand"
               delta={{ value: last - first, label: formatSigned(last - first) }}
               compare={`vs ${formatNumber(first)}`}
