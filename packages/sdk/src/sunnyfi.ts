@@ -159,6 +159,8 @@ export const createSunnyfi = ({ network = TESTNET, signer }: SunnyfiOptions = {}
       read(await guard.get_guarded_price({ asset, ts: timestamp })),
     oraclePrice: async (asset: string, timestamp: bigint): Promise<bigint | undefined> =>
       read(await oracle.price({ asset: { tag: "Other", values: [asset] }, timestamp }))?.price,
+    latestPrice: async (asset: string): Promise<bigint | undefined> =>
+      read(await oracle.lastprice({ asset: { tag: "Other", values: [asset] } }))?.price,
     marketConfig: async () => read(await market.config()),
     isPaused: async (): Promise<boolean> => read(await market.paused()),
     isCommitted: async (agent: string, digest: Buffer): Promise<boolean> =>

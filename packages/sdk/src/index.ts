@@ -27,3 +27,5 @@ export type {
   EventReader,
   SunnyfiEvent,
 } from "./events";
+export { toChainMandate } from "./mandate";
+export type { MandateLimits } from "./mandate";
