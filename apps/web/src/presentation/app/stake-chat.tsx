@@ -147,13 +147,15 @@ export function StakeChat({
                     <SunVoucher className="size-5" />
                     Sun Vouchers today
                   </dt>
-                  <dd className="font-medium text-brand-600 tabular-nums">
+                  <dd className="flex items-center gap-1.5 font-medium text-brand-600 tabular-nums">
+                    <SunVoucher className="size-4.5" />
                     {formatNumber(quote.vouchers)} SV
                   </dd>
                 </div>
                 <div className={rowStyle}>
                   <dt className="text-ink">Back on {maturityOf(term)}</dt>
-                  <dd className="text-ink tabular-nums">
+                  <dd className="flex items-center gap-1.5 text-ink tabular-nums">
+                    <BrandLogo logo={usdcLogo} size={18} className="size-4.5" />
                     {valid ? formatAmount(principal) : "0"} USDC
                   </dd>
                 </div>
@@ -174,7 +176,8 @@ export function StakeChat({
                           {formatPercent(scenario.winRate)} hit rate
                         </span>
                       </span>
-                      <span className="text-ink tabular-nums">
+                      <span className="flex items-center gap-1.5 text-ink tabular-nums">
+                        <SunVoucher className="size-4.5" />
                         {formatNumber(scenario.vouchers)} SV
                       </span>
                     </div>
