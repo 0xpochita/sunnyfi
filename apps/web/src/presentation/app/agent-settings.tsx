@@ -1,10 +1,24 @@
 "use client";
 
-import { FingerprintIcon, ProhibitIcon, SparkleIcon } from "@phosphor-icons/react";
+import {
+  CalendarBlankIcon,
+  CheckCircleIcon,
+  CoinsIcon,
+  FingerprintIcon,
+  HourglassSimpleIcon,
+  ProhibitIcon,
+  SparkleIcon,
+  StackIcon,
+  SwordIcon,
+  TimerIcon,
+} from "@phosphor-icons/react";
 import type { Mandate } from "@sunnyfi/core";
 import { useState } from "react";
+import { BrandLogo } from "../ui/brand-logo";
+import { ASSET_LOGOS } from "./assets";
 import { Chip } from "./kit";
 import { ListGroup, ListRow } from "./list";
+import { SettingsTile } from "./settings-tile";
 import { TxLink } from "./tx-link";
 
 interface AgentSettingsProps {
@@ -80,13 +94,55 @@ export function AgentSettings({ strategy, mandate, expiresLabel, mockTxHash }: A
           )
         }
       >
-        <ListRow label="Status" trailing={status} />
-        <ListRow label="Assets" trailing={mandate.assets.join(", ")} />
-        <ListRow label="Max per market" trailing={`${mandate.maxPerMarket} SV`} />
-        <ListRow label="Max per day" trailing={`${mandate.maxPerDay} SV`} />
-        <ListRow label="Open arenas" trailing={`up to ${mandate.maxOpenMarkets}`} />
-        <ListRow label="Time to expiry" trailing={`at least ${mandate.minHoursToExpiry}h`} />
-        <ListRow label="Expires" trailing={expiresLabel} />
+        <ListRow
+          leading={<SettingsTile icon={CheckCircleIcon} tone="green" />}
+          label="Status"
+          trailing={status}
+        />
+        <ListRow
+          leading={<SettingsTile icon={CoinsIcon} tone="orange" />}
+          label="Assets"
+          trailing={
+            <span className="flex items-center gap-2">
+              <span className="flex -space-x-1.5">
+                {mandate.assets.map((asset) => (
+                  <BrandLogo
+                    key={asset}
+                    logo={ASSET_LOGOS[asset]}
+                    size={22}
+                    className="size-5.5 rounded-full ring-2 ring-[#f7f6f4]"
+                  />
+                ))}
+              </span>
+              {mandate.assets.join(", ")}
+            </span>
+          }
+        />
+        <ListRow
+          leading={<SettingsTile icon={SwordIcon} tone="brand" />}
+          label="Max per market"
+          trailing={`${mandate.maxPerMarket} SV`}
+        />
+        <ListRow
+          leading={<SettingsTile icon={CalendarBlankIcon} tone="purple" />}
+          label="Max per day"
+          trailing={`${mandate.maxPerDay} SV`}
+        />
+        <ListRow
+          leading={<SettingsTile icon={StackIcon} tone="blue" />}
+          label="Open arenas"
+          trailing={`up to ${mandate.maxOpenMarkets}`}
+        />
+        <ListRow
+          leading={<SettingsTile icon={TimerIcon} tone="amber" />}
+          label="Time to expiry"
+          trailing={`at least ${mandate.minHoursToExpiry}h`}
+        />
+        <ListRow
+          leading={<SettingsTile icon={HourglassSimpleIcon} tone="gray" />}
+          label="Expires"
+          trailing={expiresLabel}
+        />
       </ListGroup>
 
       <ListGroup>
