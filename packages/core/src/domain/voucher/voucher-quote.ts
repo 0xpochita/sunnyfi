@@ -22,3 +22,20 @@ export const quoteVouchers = ({ principal, apy, termDays }: VoucherQuoteInput): 
   const expectedYield = (principal * apy * termDays) / DAYS_PER_YEAR;
   return { expectedYield, vouchers: expectedYield * (1 - SAFETY_BUFFER) };
 };
+
+export interface OutcomeInput {
+  readonly vouchers: number;
+  readonly winRate: number;
+  readonly payoutMultiple: number;
+}
+
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+export const projectVoucherOutcome = ({
+  vouchers,
+  winRate,
+  payoutMultiple,
+}: OutcomeInput): number => {
+  if (!isPositive(vouchers) || !isPositive(payoutMultiple)) return 0;
+  return vouchers * clamp01(winRate) * payoutMultiple;
+};
