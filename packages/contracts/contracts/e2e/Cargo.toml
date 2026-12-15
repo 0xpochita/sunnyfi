@@ -1,0 +1,25 @@
+[package]
+name = "e2e"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+shared = { workspace = true }
+mock_usdc = { path = "../mock_usdc" }
+mock_yield = { path = "../mock_yield" }
+mock_oracle = { path = "../mock_oracle" }
+voucher = { path = "../voucher" }
+vault = { path = "../vault" }
+reserve = { path = "../reserve" }
+mandate = { path = "../mandate" }
+rationale = { path = "../rationale" }
+oracle_guard = { path = "../oracle_guard" }
+market = { path = "../market" }
