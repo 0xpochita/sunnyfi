@@ -24,7 +24,7 @@ const NAV_ICONS: Record<NavIcon, Icon> = {
   stake: VaultIcon,
   agent: SunIcon,
   markets: SwordIcon,
-  solvency: ShieldCheckIcon,
+  reserves: ShieldCheckIcon,
   sdk: FileTsIcon,
   mcp: PlugsConnectedIcon,
   oracle: GaugeIcon,
@@ -129,12 +129,12 @@ export function SiteHeader() {
                     <span className="relative z-10 mt-1 text-xs leading-relaxed text-muted">
                       Stake test USDC and watch Sunny work.
                     </span>
-                    <span className="relative z-10 mt-auto flex items-center gap-1 pt-16 text-xs font-medium text-white">
+                    <span className="relative z-10 mt-auto flex items-center gap-1 pt-20 text-xs font-medium text-ink">
                       Launch app <ChevronRightIcon className="size-3" />
                     </span>
                     <span
                       aria-hidden
-                      className="absolute -bottom-40 left-1/2 aspect-square w-[150%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#fff3e0_0px,#ffc98f_24px,#ff9a52_60px,#f2682c_100px)] shadow-[0_-10px_40px_rgb(255_170_90/0.5)]"
+                      className="absolute -right-6 -bottom-10 aspect-square w-28 animate-rise rounded-full bg-[radial-gradient(circle_at_50%_30%,#fff3e0_0px,#ffc98f_14px,#ff9a52_34px,#f2682c_60px)] shadow-[0_0_40px_10px_rgb(255_170_90/0.45)]"
                     />
                   </Link>
                 </div>
