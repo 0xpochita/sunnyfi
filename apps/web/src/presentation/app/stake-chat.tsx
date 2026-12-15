@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretUpIcon, CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, CheckIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 import { projectVoucherOutcome, quoteVouchers } from "@sunnyfi/core";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -9,6 +9,7 @@ import type { Logo } from "../ui/brand-logo";
 import { SunVoucher } from "../ui/sun-voucher";
 import { SunnyMascot } from "../ui/sunny-mascot";
 import { formatNumber, formatPercent } from "./format";
+import { InfoTip } from "./info-tip";
 import { TxLink } from "./tx-link";
 
 export interface YieldSource {
@@ -47,7 +48,7 @@ const formatAmount = (value: number) => formatNumber(value, Number.isInteger(val
 
 const maturityOf = (termDays: number) => MATURITY.format(new Date(START + termDays * DAY_MS));
 
-const groupStyle = "divide-y divide-ink/[0.06] overflow-hidden rounded-3xl bg-ink/[0.04]";
+const groupStyle = "divide-y divide-ink/[0.06] rounded-3xl bg-ink/[0.04]";
 const rowStyle = "flex items-center justify-between gap-4 px-4 py-3 text-[15px]";
 
 export function StakeChat({
@@ -146,6 +147,12 @@ export function StakeChat({
                   <dt className="flex items-center gap-2 text-ink">
                     <SunVoucher className="size-5" />
                     Sun Vouchers today
+                    <InfoTip label="What are Sun Vouchers?">
+                      <strong className="font-medium text-white">Sun Vouchers (SV)</strong> are an
+                      advance on the interest your stake is expected to earn, minus a 20% safety
+                      buffer. Sunny predicts with them, and correct predictions redeem for real USDC
+                      at maturity. They can&apos;t be transferred, and your principal is never used.
+                    </InfoTip>
                   </dt>
                   <dd className="flex items-center gap-1.5 font-medium text-brand-600 tabular-nums">
                     <SunVoucher className="size-4.5" />
@@ -355,9 +362,9 @@ export function StakeChat({
               type="submit"
               aria-label="Stake"
               disabled={!valid || running}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-opacity disabled:opacity-40"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-opacity disabled:opacity-40"
             >
-              <CaretUpIcon size={16} weight="bold" />
+              <ArrowUpRightIcon size={18} weight="bold" />
             </button>
           </div>
         </div>

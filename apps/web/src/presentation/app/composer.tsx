@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretUpIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -115,7 +115,7 @@ export function Composer() {
           disabled={!value.trim()}
           className={`${buttonStyles("primary", "md")} size-10 px-0`}
         >
-          <CaretUpIcon size={18} weight="bold" />
+          <ArrowUpRightIcon size={22} weight="bold" />
         </button>
       </form>
       <div className="flex flex-wrap justify-center gap-2">
