@@ -1,11 +1,34 @@
 "use client";
 
+import {
+  ChartLineUpIcon,
+  FileTsIcon,
+  GaugeIcon,
+  HandCoinsIcon,
+  PlantIcon,
+  PlugsConnectedIcon,
+  ShieldCheckIcon,
+  SunIcon,
+} from "@phosphor-icons/react";
+import type { Icon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "../ui/icons";
 import { SunnyMascot } from "../ui/sunny-mascot";
 import { NAV_LINKS, NAV_MENU } from "./content";
+import type { NavIcon } from "./content";
 
 const SCROLL_THRESHOLD = 24;
+
+const NAV_ICONS: Record<NavIcon, Icon> = {
+  stake: HandCoinsIcon,
+  agent: SunIcon,
+  markets: ChartLineUpIcon,
+  solvency: ShieldCheckIcon,
+  sdk: FileTsIcon,
+  mcp: PlugsConnectedIcon,
+  oracle: GaugeIcon,
+  yield: PlantIcon,
+};
 
 const MORPH = "transition-all duration-500 ease-out-expo motion-reduce:transition-none";
 
@@ -67,23 +90,33 @@ export function SiteHeader() {
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-              <div className="invisible absolute top-full left-1/2 w-[40rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-300 ease-out-expo group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                <div className="grid grid-cols-[1fr_1fr_0.9fr] gap-1 rounded-[1.75rem] bg-white p-2 shadow-[0_24px_60px_-20px_rgb(90_40_10/0.35)] ring-1 ring-ink/[0.06]">
+              <div className="invisible absolute top-full left-1/2 w-[52rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-300 ease-out-expo group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="grid grid-cols-[1fr_1fr_0.85fr] gap-1 rounded-[1.75rem] bg-white p-2 shadow-[0_24px_60px_-20px_rgb(90_40_10/0.35)] ring-1 ring-ink/[0.06]">
                   {NAV_MENU.map((group) => (
                     <div key={group.title} className="p-2">
                       <p className="px-2.5 pb-2 text-xs text-subtle">{group.title}</p>
                       <ul>
-                        {group.links.map((link) => (
-                          <li key={link.label}>
-                            <a
-                              href={link.href}
-                              className="block rounded-2xl px-2.5 py-2 transition-colors hover:bg-surface"
-                            >
-                              <span className="block text-sm text-ink">{link.label}</span>
-                              <span className="block text-xs text-muted">{link.description}</span>
-                            </a>
-                          </li>
-                        ))}
+                        {group.links.map((link) => {
+                          const LinkIcon = NAV_ICONS[link.icon];
+                          return (
+                            <li key={link.label}>
+                              <a
+                                href={link.href}
+                                className="group/item flex items-start gap-3 rounded-2xl px-2.5 py-2 transition-colors hover:bg-surface"
+                              >
+                                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface text-brand-500 ring-1 ring-ink/[0.05] transition-colors group-hover/item:bg-white">
+                                  <LinkIcon size={18} weight="duotone" />
+                                </span>
+                                <span>
+                                  <span className="block text-sm text-ink">{link.label}</span>
+                                  <span className="block text-xs whitespace-nowrap text-muted">
+                                    {link.description}
+                                  </span>
+                                </span>
+                              </a>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   ))}

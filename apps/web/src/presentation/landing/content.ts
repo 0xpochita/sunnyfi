@@ -96,32 +96,73 @@ export interface FooterColumn {
   readonly links: readonly string[];
 }
 
+export type NavIcon =
+  "stake" | "agent" | "markets" | "solvency" | "sdk" | "mcp" | "oracle" | "yield";
+
+export interface NavMenuLink {
+  readonly label: string;
+  readonly description: string;
+  readonly href: string;
+  readonly icon: NavIcon;
+}
+
 export interface NavGroup {
   readonly title: string;
-  readonly links: readonly {
-    readonly label: string;
-    readonly description: string;
-    readonly href: string;
-  }[];
+  readonly links: readonly NavMenuLink[];
 }
 
 export const NAV_MENU: readonly NavGroup[] = [
   {
     title: "App",
     links: [
-      { label: "Stake", description: "One click, principal kept safe", href: "#how" },
-      { label: "My agent", description: "Mandate, rationale and revoke", href: "#agents" },
-      { label: "Markets", description: "Oracle-settled price questions", href: "#markets" },
-      { label: "Solvency", description: "Public reserve and coverage", href: "#solvency" },
+      {
+        label: "Stake",
+        description: "One click, principal kept safe",
+        href: "#how",
+        icon: "stake",
+      },
+      {
+        label: "My agent",
+        description: "Mandate, rationale and revoke",
+        href: "#agents",
+        icon: "agent",
+      },
+      {
+        label: "Markets",
+        description: "Oracle-settled price questions",
+        href: "#markets",
+        icon: "markets",
+      },
+      {
+        label: "Solvency",
+        description: "Public reserve and coverage",
+        href: "#solvency",
+        icon: "solvency",
+      },
     ],
   },
   {
     title: "Developers",
     links: [
-      { label: "TypeScript SDK", description: "Stake, predict and claim", href: "#agents" },
-      { label: "MCP server", description: "Bring any LLM agent", href: "#agents" },
-      { label: "Oracle Guard", description: "Reusable price guard contract", href: "#markets" },
-      { label: "Yield sources", description: "Where your stake earns", href: "#yield" },
+      {
+        label: "TypeScript SDK",
+        description: "Stake, predict and claim",
+        href: "#agents",
+        icon: "sdk",
+      },
+      { label: "MCP server", description: "Bring any LLM agent", href: "#agents", icon: "mcp" },
+      {
+        label: "Oracle Guard",
+        description: "Reusable price guard contract",
+        href: "#markets",
+        icon: "oracle",
+      },
+      {
+        label: "Yield sources",
+        description: "Where your stake earns",
+        href: "#yield",
+        icon: "yield",
+      },
     ],
   },
 ];
