@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import {
   ArenasTile,
   FeedTile,
@@ -14,7 +14,7 @@ import { usePathname } from "next/navigation";
 import { BrandLogo } from "../ui/brand-logo";
 import type { Logo } from "../ui/brand-logo";
 import { SunnyMascot } from "../ui/sunny-mascot";
-import { useWallet } from "@/wallet/wallet-provider";
+import { WalletButton } from "./wallet-button";
 
 export interface SidebarArena {
   readonly id: string;
@@ -43,22 +43,28 @@ const rowStyle = (active: boolean) =>
   `flex h-9 items-center gap-2.5 rounded-xl px-2.5 text-sm transition-colors ${active ? "bg-ink/[0.06] text-ink" : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink"}`;
 
 interface SidebarProps {
+  readonly arenas: ReactNode;
+}
+
+interface SidebarArenasProps {
   readonly arenas: readonly SidebarArena[];
 }
 
-const WALLET_LABELS = {
-  loading: "Opening wallet…",
-  creating: "Creating testnet wallet…",
-  error: "Wallet unavailable",
-} as const;
+export function SidebarArenas({ arenas }: SidebarArenasProps) {
+  const pathname = usePathname();
+  return arenas.map((arena) => {
+    const href = `/app/markets/${arena.id}`;
+    return (
+      <Link key={arena.id} href={href} className={rowStyle(pathname === href)}>
+        <BrandLogo logo={arena.logo} size={20} className="size-5" />
+        <span className="truncate">{arena.label}</span>
+      </Link>
+    );
+  });
+}
 
 export function Sidebar({ arenas }: SidebarProps) {
   const pathname = usePathname();
-  const { wallet } = useWallet();
-  const owner = wallet.status === "ready" ? wallet.address : "";
-  const ownerLabel = owner
-    ? `${owner.slice(0, 4)}…${owner.slice(-4)}`
-    : WALLET_LABELS[wallet.status === "ready" ? "loading" : wallet.status];
 
   return (
     <>
@@ -108,25 +114,11 @@ export function Sidebar({ arenas }: SidebarProps) {
 
         <div className="flex flex-col gap-0.5">
           <p className="px-2.5 pb-1 text-xs text-subtle">Live arenas</p>
-          {arenas.map((arena) => {
-            const href = `/app/markets/${arena.id}`;
-            return (
-              <Link key={arena.id} href={href} className={rowStyle(pathname === href)}>
-                <BrandLogo logo={arena.logo} size={20} className="size-5" />
-                <span className="truncate">{arena.label}</span>
-              </Link>
-            );
-          })}
+          {arenas}
         </div>
 
-        <div className="mt-auto flex items-center gap-2.5 px-2.5 text-[13px]">
-          <span className="flex size-7 items-center justify-center rounded-full bg-ink font-mono text-[10px] text-white">
-            {owner ? owner.slice(0, 2) : "··"}
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate font-mono text-xs text-ink">{ownerLabel}</span>
-            <span className="block text-xs text-muted">Burner wallet · Testnet</span>
-          </span>
+        <div className="mt-auto">
+          <WalletButton />
         </div>
       </aside>
 
@@ -146,6 +138,9 @@ export function Sidebar({ arenas }: SidebarProps) {
             {item.label}
           </Link>
         ))}
+        <span className="ml-auto shrink-0 pl-2">
+          <WalletButton compact />
+        </span>
       </nav>
     </>
   );
