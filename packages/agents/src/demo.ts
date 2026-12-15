@@ -7,10 +7,10 @@ import {
   fromUnits,
   fundWithFriendbot,
   keypairSigner,
+  toChainMandate,
   toUnits,
 } from "@sunnyfi/sdk";
 import { parseStrategy } from "@sunnyfi/core";
-import { toChainMandate } from "./mandate-compiler";
 import { agentClient, nowSeconds, say } from "./runtime";
 
 const step = (label: string, detail: string) => say("demo", `${label.padEnd(22)} ${detail}`);

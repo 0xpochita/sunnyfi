@@ -1,7 +1,5 @@
 import { clampDraft, parseStrategy } from "@sunnyfi/core";
 import type { MandateDraft } from "@sunnyfi/core";
-import type { Mandate } from "@sunnyfi/sdk";
-import { toUnits } from "@sunnyfi/sdk";
 import { Output, generateText } from "ai";
 import { z } from "zod";
 
@@ -34,12 +32,3 @@ export const compileStrategy = async (
     .catch(() => fallback);
   return clampDraft(drafted, voucherBalance);
 };
-
-export const toChainMandate = (draft: MandateDraft, nowSeconds: number): Mandate => ({
-  assets: [...draft.assets],
-  max_per_market: toUnits(draft.maxPerMarket),
-  max_per_day: toUnits(draft.maxPerDay),
-  max_open_markets: draft.maxOpenMarkets,
-  min_seconds_to_expiry: BigInt(draft.minMinutesToExpiry * 60),
-  expires_at: BigInt(nowSeconds + draft.validDays * 86_400),
-});
