@@ -37,6 +37,7 @@ export interface Prediction {
   readonly marketId: string;
   readonly agentId: string;
   readonly owner: string;
+  readonly byAgent: boolean;
   readonly side: Side;
   readonly vouchers: number;
   readonly rationale: string;
