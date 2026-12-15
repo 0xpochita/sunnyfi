@@ -1,18 +1,19 @@
-import { AgentConsole } from "@/presentation/landing/agent-console";
-import { CONSOLE } from "@/presentation/landing/content";
+import { arena } from "@/composition/container";
+import { StakeChat } from "@/presentation/app/stake-chat";
 
-export default function StakePage() {
+export default async function StakePage() {
+  const account = await arena.getAccount();
+
   return (
-    <div className="flex min-h-screen flex-col bg-[linear-gradient(160deg,#fffaf5,#fff1e4_55%,#ffe9e0)]">
-      <header className="flex flex-wrap items-baseline justify-between gap-2 px-5 pt-6 lg:px-7">
-        <h1 className="text-[22px] font-medium tracking-[-0.03em] text-ink">Stake</h1>
-        <p className="text-[13px] text-muted">
-          Sunny finds the yield and plays with it, never your principal.
-        </p>
-      </header>
-      <div className="grid flex-1 px-2 pb-2 lg:px-3 lg:pb-3">
-        <AgentConsole {...CONSOLE} />
-      </div>
-    </div>
+    <StakeChat
+      apy={account.apy}
+      termDays={account.termDays}
+      maturesAt={account.maturesAt}
+      request="Keep my principal safe and only play with the yield."
+      steps={["Compared yield sources", "Matched your mandate", "Queued predictions"]}
+      source={{ name: "Blend USDC pool", logo: { name: "Blend", src: "/logos/blend.png" } }}
+      usdcLogo={{ name: "USDC", src: "/logos/usdc.png" }}
+      mockTxHash="7c1e9a52b3f04d6e8a91c27f5d0b3e64a8f2c19d7e5b40a36c8d1f92e7a5b03c"
+    />
   );
 }
