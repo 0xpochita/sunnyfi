@@ -1,5 +1,5 @@
-import { AppLoading } from "@/presentation/app/app-loading";
+import { HomeSkeleton } from "@/presentation/app/skeletons";
 
 export default function Loading() {
-  return <AppLoading />;
+  return <HomeSkeleton />;
 }

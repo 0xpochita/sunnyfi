@@ -83,6 +83,7 @@ const toPredictions = (events: readonly SunnyfiEvent[]): Prediction[] => {
           marketId: String(event.data.market_id),
           agentId: agentIdOf(agent ?? event.data.owner),
           owner: event.data.owner,
+          byAgent: agent !== undefined,
           side: sideOf(event.data.side),
           vouchers: fromUnits(event.data.amount ?? 0n),
           rationale: agent ? (texts.get(hash) ?? "") : "Picked by hand.",
@@ -103,7 +104,7 @@ const toAgents = (
   return ids.map((id) => {
     const mine = predictions.filter((prediction) => prediction.agentId === id);
     const owners = [...new Set(mine.map((prediction) => prediction.owner))];
-    const isAgent = mine.some((prediction) => prediction.owner !== prediction.agentId);
+    const isAgent = mine.some((prediction) => prediction.byAgent);
     return {
       id,
       name: id === SUNNY_ID ? "Sunny" : isAgent ? `Agent ${shortAddress(id)}` : shortAddress(id),
