@@ -117,7 +117,7 @@ export function AgentConsole({
             {orbit.map((logo, index) => (
               <span
                 key={logo.name}
-                className={`absolute flex size-10 animate-float items-center justify-center rounded-full bg-white p-1.5 ring-1 ring-ink/[0.06] ${ORBIT_POSITIONS[index % ORBIT_POSITIONS.length]}`}
+                className={`absolute flex size-10 animate-float items-center justify-center ${ORBIT_POSITIONS[index % ORBIT_POSITIONS.length]}`}
                 style={{ animationDelay: `${index * -1.4}s` }}
               >
                 <BrandLogo logo={logo} size={28} className="size-full" />
