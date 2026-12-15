@@ -1,10 +1,21 @@
 import { PageIntro } from "@/presentation/app/kit";
 import { StakeFlow } from "@/presentation/app/stake-flow";
+import { SunnyOrbit } from "@/presentation/app/sunny-orbit";
 
 export default function StakePage() {
   return (
     <div className="mx-auto max-w-xl px-5 py-12 lg:py-16">
       <PageIntro
+        visual={
+          <SunnyOrbit
+            logos={[
+              { name: "Blend", src: "/logos/blend.png" },
+              { name: "USDC", src: "/logos/usdc.png" },
+              { name: "DeFindex", src: "/logos/defindex.png" },
+              { name: "Reflector", src: "/logos/reflector.png" },
+            ]}
+          />
+        }
         title="Stake"
         subtitle="Your USDC earns in Stellar DeFi and comes back in full. Sunny plays with the yield."
       />
