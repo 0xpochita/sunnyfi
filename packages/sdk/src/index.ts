@@ -17,6 +17,13 @@ export type { Market, MarketConfig, Stake, Status } from "./generated/market";
 export type { Mandate, Record as MandateRecord } from "./generated/mandate";
 export type { Position, Quote, Solvency } from "./generated/vault";
 export type { GuardedPrice } from "./generated/oracle_guard";
-export { keypairSigner } from "./signer";
-export { createEventReader } from "./events";
-export type { ChainEvent, EventPage, EventQuery, EventReader, SunnyfiEvent } from "./events";
+export { FRIENDBOT_URL, createBurnerSecret, fundWithFriendbot, keypairSigner } from "./signer";
+export { RPC_RETENTION_LEDGERS, createChainIndex, createEventReader } from "./events";
+export type {
+  ChainEvent,
+  ChainIndex,
+  EventPage,
+  EventQuery,
+  EventReader,
+  SunnyfiEvent,
+} from "./events";

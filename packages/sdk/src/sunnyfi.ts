@@ -74,6 +74,7 @@ const read = <T>(tx: AssembledTransaction<T>): Unwrapped<T> => {
 const send = async <T>(tx: AssembledTransaction<T>): Promise<Receipt<Unwrapped<T>>> => {
   ensureSimulated(tx);
   const preview = unwrap(tx.result);
+  if (tx.isReadCall) return { value: preview, hash: "" };
   const sent = await tx.signAndSend();
   const txHash = sent.sendTransactionResponse?.hash ?? "";
   try {
@@ -156,6 +157,9 @@ export const createSunnyfi = ({ network = TESTNET, signer }: SunnyfiOptions = {}
       read(await market.stake({ market_id: marketId, owner })),
     getGuardedPrice: async (asset: string, timestamp: bigint): Promise<GuardedPrice> =>
       read(await guard.get_guarded_price({ asset, ts: timestamp })),
+    oraclePrice: async (asset: string, timestamp: bigint): Promise<bigint | undefined> =>
+      read(await oracle.price({ asset: { tag: "Other", values: [asset] }, timestamp }))?.price,
+    marketConfig: async () => read(await market.config()),
     isPaused: async (): Promise<boolean> => read(await market.paused()),
     isCommitted: async (agent: string, digest: Buffer): Promise<boolean> =>
       read(await rationale.is_committed({ agent, hash: digest })),

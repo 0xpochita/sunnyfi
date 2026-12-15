@@ -73,6 +73,7 @@ export const createEventReader = (network: Deployment = TESTNET) => {
   };
 
   return {
+    network,
     latestLedger: async (): Promise<number> => (await server.getLatestLedger()).sequence,
     read: async ({ startLedger, cursor, limit = 200 }: EventQuery): Promise<EventPage> => {
       const window = cursor ? { cursor } : { startLedger: startLedger ?? 1 };
@@ -84,3 +85,38 @@ export const createEventReader = (network: Deployment = TESTNET) => {
 };
 
 export type EventReader = ReturnType<typeof createEventReader>;
+
+export const RPC_RETENTION_LEDGERS = 110_000;
+
+const ledgerOf = (cursor: string): number => Number(BigInt(cursor.split("-")[0] ?? "0") >> 32n);
+
+export const createChainIndex = (reader: EventReader, fromLedger?: number, pageSize = 200) => {
+  const events: SunnyfiEvent[] = [];
+  const seen = new Set<string>();
+  let cursor: string | undefined;
+
+  const firstQuery = async (): Promise<EventQuery> => {
+    const oldest = (await reader.latestLedger()) - RPC_RETENTION_LEDGERS;
+    return { startLedger: Math.max(fromLedger ?? oldest, oldest, 1), limit: pageSize };
+  };
+
+  const sync = async (): Promise<readonly SunnyfiEvent[]> => {
+    const fresh: SunnyfiEvent[] = [];
+    for (;;) {
+      const page = await reader.read(cursor ? { cursor, limit: pageSize } : await firstQuery());
+      for (const event of page.events) {
+        if (seen.has(event.id)) continue;
+        seen.add(event.id);
+        events.push(event);
+        fresh.push(event);
+      }
+      cursor = page.cursor;
+      const caughtUp = ledgerOf(page.cursor) >= page.latestLedger - 1;
+      if (page.events.length < pageSize && caughtUp) return fresh;
+    }
+  };
+
+  return { sync, events: (): readonly SunnyfiEvent[] => events };
+};
+
+export type ChainIndex = ReturnType<typeof createChainIndex>;

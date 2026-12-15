@@ -28,6 +28,9 @@ invoke() {
 
 stellar contract build >/dev/null 2>&1
 
+DEPLOYED_LEDGER=$(curl -s -X POST https://soroban-testnet.stellar.org -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"getLatestLedger"}' | python3 -c 'import json,sys;print(json.load(sys.stdin)["result"]["sequence"])')
+
 ADMIN=$(address sunnyfi-admin)
 KEEPER=$(address sunnyfi-keeper)
 FEEDER=$(address sunnyfi-feeder)
@@ -61,6 +64,7 @@ cat >"$OUT" <<JSON
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "networkPassphrase": "Test SDF Network ; September 2015",
   "secondsPerDay": $SECONDS_PER_DAY,
+  "deployedLedger": $DEPLOYED_LEDGER,
   "accounts": {
     "admin": "$ADMIN",
     "keeper": "$KEEPER",

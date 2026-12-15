@@ -5,6 +5,7 @@ export interface Deployment {
   readonly rpcUrl: string;
   readonly networkPassphrase: string;
   readonly secondsPerDay: number;
+  readonly deployedLedger: number;
   readonly accounts: {
     readonly admin: string;
     readonly keeper: string;

@@ -3,6 +3,7 @@
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "networkPassphrase": "Test SDF Network ; September 2015",
   "secondsPerDay": 60,
+  "deployedLedger": 6256000,
   "accounts": {
     "admin": "GBRQ5NCHLEPKGQJ5DJGS5AGTA5C22LWNWJSVUAOESOXXCEKDAEEYQ7A5",
     "keeper": "GBSI7RZUDTLYKS5XI75UISAMYEDU2JRKSFB6BNWX6C7TO4PHRY4MP3PX",
