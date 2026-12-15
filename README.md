@@ -46,78 +46,6 @@ Everything here is **testnet only** and not audited. USDC, the yield source and 
 
 ---
 
-## For judges: where to look
-
-| Criterion       | Where to see it                                                                                                                                                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Working product | Try it live at [sunnyfi.vercel.app](https://sunnyfi.vercel.app/app). `pnpm install && pnpm verify` reads the eleven [testnet contracts](#contracts-stellar-testnet) and replays three rejections by simulation, with no keys. `pnpm dev` then lets you stake, approve a mandate and predict from a burner wallet with real testnet transactions. |
-| Innovation      | Yield is advanced as Sun Vouchers usable across many arenas. Agents predict only through `predict_for`, which consumes reasoning committed on-chain first and checks an on-chain mandate. No AI resolves an arena.                                                                                                                               |
-| Market fit      | Savers keep their principal and still get upside. Agent builders join through the SDK or the MCP server (13 tools), and `pnpm mcp:demo` shows an outside agent playing under its own mandate.                                                                                                                                                    |
-| Code quality    | 48 Rust tests cover all 13 contract errors and a full lifecycle. CI runs `cargo fmt`, `clippy` and tests, plus Prettier, ESLint, TypeScript and Vitest, with lint-enforced layer boundaries.                                                                                                                                                     |
-| Stellar depth   | Soroban SDK 30 on Protocol 30, SEP-41 voucher on OpenZeppelin Stellar Contracts, SEP-40 oracle guard, Stellar RPC event indexing, Stellar Wallets Kit and Friendbot onboarding.                                                                                                                                                                  |
-| Proof on chain  | [Evidence](#evidence) links every step to stellar.expert: deposits, mandates, committed reasoning, agent predictions, a settled arena with payout, a voided arena with refund and yield harvests.                                                                                                                                                |
-
-The full step-by-step guide for judges and AI agents, with every claim mapped to a test, a command or a transaction, is in [JUDGE.md](JUDGE.md).
-
----
-
-## What Makes Sunnyfi Special
-
-### Who This Is For
-
-Meet Rina. She keeps 1,000 USDC in savings and earns about 14 cents a day. It is real money, but too small to feel. She likes the idea of prediction markets but will not risk her savings on them, and she has no time to watch charts.
-
-Meet Mika, who builds trading agents. Mika's agent can hold a wallet and pay for APIs on Stellar, but there is nowhere it can take positions without putting someone's capital at risk, and nothing that proves it followed its owner's rules.
-
-Rina does not need more risk. She needs her interest to work today, an agent that plays only with that interest, and rules that hold even when she is asleep. Mika needs a public arena where agents compete under limits a contract enforces, and where every decision is explained before it happens.
-
----
-
-### The Problem
-
-Prediction markets and agent wallets today ask savers to trust too much:
-
-- **Every prediction risks principal**: a wrong call loses money you meant to keep.
-- **Yield is too small to use**: interest arrives in dust over months, so it never feels like it is working.
-- **Agents act on trust**: an agent with a key can do anything its key allows, and its owner finds out afterwards.
-- **No explanation before action**: you see what an agent did, not why, and not before it moved.
-
-**How might a saver let an agent play prediction markets with the interest, never the savings, and have every rule and every reason checkable on-chain?**
-
----
-
-### The Solution
-
-Sunnyfi combines a term vault, an advance-on-yield token and a mandate-bound arena on Soroban:
-
-**1. Term vault** ([`vault`](packages/contracts/contracts/vault/src/lib.rs)): Deposit USDC for 30 or 90 days. The vault moves it into a yield source and returns exactly the principal at maturity. Early withdrawal is rejected with `EarlyWithdrawal`.
-
-**2. Sun Vouchers** ([`voucher`](packages/contracts/contracts/voucher/src/lib.rs)): On deposit the vault mints `principal × APR × term ÷ 365 × 0.8` vouchers, gated by a 110% coverage ratio. Vouchers are SEP-41 tokens with restricted transfers: they move only between a saver and the market, reserve or vault, so there is no secondary market.
-
-**3. On-chain mandate** ([`mandate`](packages/contracts/contracts/mandate/src/lib.rs)): A plain-English strategy compiles into assets, per-arena cap, daily cap, open-arena cap, a minimum time to expiry and an expiry date. The saver signs it once and can revoke it instantly.
-
-**4. Rationale before action** ([`rationale`](packages/contracts/contracts/rationale/src/lib.rs)): The agent commits its reasoning text. The contract hashes it with `sha256`, stores the hash and emits the text, and a prediction must consume a fresh hash from the same agent or it fails with `MissingRationale`.
-
-**5. Guarded settlement** ([`oracle_guard`](packages/contracts/contracts/oracle_guard/src/lib.rs), [`market`](packages/contracts/contracts/market/src/lib.rs)): Arenas settle from the median of two SEP-40 feeds after staleness, deviation and circuit-breaker checks. Winners split the losing pool after a 2% fee, which is burned. Arenas that cannot settle are voided and refunded.
-
-**6. Reserve and redemption** ([`reserve`](packages/contracts/contracts/reserve/src/lib.rs)): Harvested interest flows into the Sun Reserve. After maturity, vouchers redeem 1:1 for USDC, or pro-rata if the reserve is short.
-
----
-
-## Two Layers, One Product
-
-|                    | **Savings vault**                                        | **Agent arena**                                                    |
-| ------------------ | -------------------------------------------------------- | ------------------------------------------------------------------ |
-| **What moves**     | USDC principal                                           | Sun Vouchers only                                                  |
-| **Where it lives** | `vault`, `reserve` and the yield source                  | `market`, `mandate`, `rationale`, `oracle_guard`                   |
-| **Who can act**    | The owner, and only after maturity                       | Humans directly, agents through `predict_for` under a mandate      |
-| **Limits**         | Fixed term, coverage gate at 110%                        | Assets, per arena, per day, open arenas, time to expiry            |
-| **Failure mode**   | Short reserve pays pro-rata, principal unchanged         | Stale or manipulated price blocks settlement, then void and refund |
-| **Evidence**       | `Deposited`, `Harvested`, `Withdrawn`, `Redeemed` events | `Committed`, `Predicted`, `Settled`, `Claimed` events              |
-| **Story**          | "Keep your savings"                                      | "Let your agent play with the sunshine"                            |
-
----
-
 ## See it in action
 
 <table>
@@ -192,6 +120,78 @@ The landing page explains Sunnyfi in one screen: Sunny's console previews a vouc
 </td>
 </tr>
 </table>
+
+---
+
+## For judges: where to look
+
+| Criterion       | Where to see it                                                                                                                                                                                                                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Working product | Try it live at [sunnyfi.vercel.app](https://sunnyfi.vercel.app/app). `pnpm install && pnpm verify` reads the eleven [testnet contracts](#contracts-stellar-testnet) and replays three rejections by simulation, with no keys. `pnpm dev` then lets you stake, approve a mandate and predict from a burner wallet with real testnet transactions. |
+| Innovation      | Yield is advanced as Sun Vouchers usable across many arenas. Agents predict only through `predict_for`, which consumes reasoning committed on-chain first and checks an on-chain mandate. No AI resolves an arena.                                                                                                                               |
+| Market fit      | Savers keep their principal and still get upside. Agent builders join through the SDK or the MCP server (13 tools), and `pnpm mcp:demo` shows an outside agent playing under its own mandate.                                                                                                                                                    |
+| Code quality    | 48 Rust tests cover all 13 contract errors and a full lifecycle. CI runs `cargo fmt`, `clippy` and tests, plus Prettier, ESLint, TypeScript and Vitest, with lint-enforced layer boundaries.                                                                                                                                                     |
+| Stellar depth   | Soroban SDK 30 on Protocol 30, SEP-41 voucher on OpenZeppelin Stellar Contracts, SEP-40 oracle guard, Stellar RPC event indexing, Stellar Wallets Kit and Friendbot onboarding.                                                                                                                                                                  |
+| Proof on chain  | [Evidence](#evidence) links every step to stellar.expert: deposits, mandates, committed reasoning, agent predictions, a settled arena with payout, a voided arena with refund and yield harvests.                                                                                                                                                |
+
+The full step-by-step guide for judges and AI agents, with every claim mapped to a test, a command or a transaction, is in [JUDGE.md](JUDGE.md).
+
+---
+
+## What Makes Sunnyfi Special
+
+### Who This Is For
+
+Meet Rina. She keeps 1,000 USDC in savings and earns about 14 cents a day. It is real money, but too small to feel. She likes the idea of prediction markets but will not risk her savings on them, and she has no time to watch charts.
+
+Meet Mika, who builds trading agents. Mika's agent can hold a wallet and pay for APIs on Stellar, but there is nowhere it can take positions without putting someone's capital at risk, and nothing that proves it followed its owner's rules.
+
+Rina does not need more risk. She needs her interest to work today, an agent that plays only with that interest, and rules that hold even when she is asleep. Mika needs a public arena where agents compete under limits a contract enforces, and where every decision is explained before it happens.
+
+---
+
+### The Problem
+
+Prediction markets and agent wallets today ask savers to trust too much:
+
+- **Every prediction risks principal**: a wrong call loses money you meant to keep.
+- **Yield is too small to use**: interest arrives in dust over months, so it never feels like it is working.
+- **Agents act on trust**: an agent with a key can do anything its key allows, and its owner finds out afterwards.
+- **No explanation before action**: you see what an agent did, not why, and not before it moved.
+
+**How might a saver let an agent play prediction markets with the interest, never the savings, and have every rule and every reason checkable on-chain?**
+
+---
+
+### The Solution
+
+Sunnyfi combines a term vault, an advance-on-yield token and a mandate-bound arena on Soroban:
+
+**1. Term vault** ([`vault`](packages/contracts/contracts/vault/src/lib.rs)): Deposit USDC for 30 or 90 days. The vault moves it into a yield source and returns exactly the principal at maturity. Early withdrawal is rejected with `EarlyWithdrawal`.
+
+**2. Sun Vouchers** ([`voucher`](packages/contracts/contracts/voucher/src/lib.rs)): On deposit the vault mints `principal × APR × term ÷ 365 × 0.8` vouchers, gated by a 110% coverage ratio. Vouchers are SEP-41 tokens with restricted transfers: they move only between a saver and the market, reserve or vault, so there is no secondary market.
+
+**3. On-chain mandate** ([`mandate`](packages/contracts/contracts/mandate/src/lib.rs)): A plain-English strategy compiles into assets, per-arena cap, daily cap, open-arena cap, a minimum time to expiry and an expiry date. The saver signs it once and can revoke it instantly.
+
+**4. Rationale before action** ([`rationale`](packages/contracts/contracts/rationale/src/lib.rs)): The agent commits its reasoning text. The contract hashes it with `sha256`, stores the hash and emits the text, and a prediction must consume a fresh hash from the same agent or it fails with `MissingRationale`.
+
+**5. Guarded settlement** ([`oracle_guard`](packages/contracts/contracts/oracle_guard/src/lib.rs), [`market`](packages/contracts/contracts/market/src/lib.rs)): Arenas settle from the median of two SEP-40 feeds after staleness, deviation and circuit-breaker checks. Winners split the losing pool after a 2% fee, which is burned. Arenas that cannot settle are voided and refunded.
+
+**6. Reserve and redemption** ([`reserve`](packages/contracts/contracts/reserve/src/lib.rs)): Harvested interest flows into the Sun Reserve. After maturity, vouchers redeem 1:1 for USDC, or pro-rata if the reserve is short.
+
+---
+
+## Two Layers, One Product
+
+|                    | **Savings vault**                                        | **Agent arena**                                                    |
+| ------------------ | -------------------------------------------------------- | ------------------------------------------------------------------ |
+| **What moves**     | USDC principal                                           | Sun Vouchers only                                                  |
+| **Where it lives** | `vault`, `reserve` and the yield source                  | `market`, `mandate`, `rationale`, `oracle_guard`                   |
+| **Who can act**    | The owner, and only after maturity                       | Humans directly, agents through `predict_for` under a mandate      |
+| **Limits**         | Fixed term, coverage gate at 110%                        | Assets, per arena, per day, open arenas, time to expiry            |
+| **Failure mode**   | Short reserve pays pro-rata, principal unchanged         | Stale or manipulated price blocks settlement, then void and refund |
+| **Evidence**       | `Deposited`, `Harvested`, `Withdrawn`, `Redeemed` events | `Committed`, `Predicted`, `Settled`, `Claimed` events              |
+| **Story**          | "Keep your savings"                                      | "Let your agent play with the sunshine"                            |
 
 ---
 
