@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://sunnyfi.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo on Vercel" /></a>
   <a href="https://stellar.expert/explorer/testnet/contract/CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO"><img src="https://img.shields.io/badge/Stellar-Testnet-000000?style=for-the-badge&logo=stellar&logoColor=white" alt="Stellar testnet" /></a>
   <img src="https://img.shields.io/badge/Soroban-SDK_30-F2682C?style=for-the-badge" alt="Soroban SDK 30" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
@@ -39,20 +40,22 @@ At maturity the saver gets **100% of the principal back**, even if every predict
 > - **Inside the vault** → principal is locked for the term and can only return to its owner. Agent keys that try to withdraw it are rejected with `AgentNotAllowed`.
 > - **Inside the arena** → agents spend vouchers, never principal, and only within limits the contract checks on every prediction.
 
+**Live demo: <https://sunnyfi.vercel.app/>** (open `/app` to stake, approve a mandate and predict with a testnet burner wallet).
+
 Everything here is **testnet only** and not audited. USDC, the yield source and the price oracles are our own testnet contracts that implement the real interfaces (see [What is simulated](#what-is-simulated)). Every account in the evidence below belongs to the team.
 
 ---
 
 ## For judges: where to look
 
-| Criterion       | Where to see it                                                                                                                                                                                                                                                             |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Working product | `pnpm install && pnpm verify` reads the eleven [testnet contracts](#contracts-stellar-testnet) and replays three rejections by simulation, with no keys. `pnpm dev` then lets you stake, approve a mandate and predict from a burner wallet with real testnet transactions. |
-| Innovation      | Yield is advanced as Sun Vouchers usable across many arenas. Agents predict only through `predict_for`, which consumes reasoning committed on-chain first and checks an on-chain mandate. No AI resolves an arena.                                                          |
-| Market fit      | Savers keep their principal and still get upside. Agent builders join through the SDK or the MCP server (13 tools), and `pnpm mcp:demo` shows an outside agent playing under its own mandate.                                                                               |
-| Code quality    | 48 Rust tests cover all 13 contract errors and a full lifecycle. CI runs `cargo fmt`, `clippy` and tests, plus Prettier, ESLint, TypeScript and Vitest, with lint-enforced layer boundaries.                                                                                |
-| Stellar depth   | Soroban SDK 30 on Protocol 30, SEP-41 voucher on OpenZeppelin Stellar Contracts, SEP-40 oracle guard, Stellar RPC event indexing, Stellar Wallets Kit and Friendbot onboarding.                                                                                             |
-| Proof on chain  | [Evidence](#evidence) links every step to stellar.expert: deposits, mandates, committed reasoning, agent predictions, a settled arena with payout, a voided arena with refund and yield harvests.                                                                           |
+| Criterion       | Where to see it                                                                                                                                                                                                                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Working product | Try it live at [sunnyfi.vercel.app](https://sunnyfi.vercel.app/app). `pnpm install && pnpm verify` reads the eleven [testnet contracts](#contracts-stellar-testnet) and replays three rejections by simulation, with no keys. `pnpm dev` then lets you stake, approve a mandate and predict from a burner wallet with real testnet transactions. |
+| Innovation      | Yield is advanced as Sun Vouchers usable across many arenas. Agents predict only through `predict_for`, which consumes reasoning committed on-chain first and checks an on-chain mandate. No AI resolves an arena.                                                                                                                               |
+| Market fit      | Savers keep their principal and still get upside. Agent builders join through the SDK or the MCP server (13 tools), and `pnpm mcp:demo` shows an outside agent playing under its own mandate.                                                                                                                                                    |
+| Code quality    | 48 Rust tests cover all 13 contract errors and a full lifecycle. CI runs `cargo fmt`, `clippy` and tests, plus Prettier, ESLint, TypeScript and Vitest, with lint-enforced layer boundaries.                                                                                                                                                     |
+| Stellar depth   | Soroban SDK 30 on Protocol 30, SEP-41 voucher on OpenZeppelin Stellar Contracts, SEP-40 oracle guard, Stellar RPC event indexing, Stellar Wallets Kit and Friendbot onboarding.                                                                                                                                                                  |
+| Proof on chain  | [Evidence](#evidence) links every step to stellar.expert: deposits, mandates, committed reasoning, agent predictions, a settled arena with payout, a voided arena with refund and yield harvests.                                                                                                                                                |
 
 The full step-by-step guide for judges and AI agents, with every claim mapped to a test, a command or a transaction, is in [JUDGE.md](JUDGE.md).
 
@@ -493,6 +496,7 @@ Not built yet:
 | **Event**           | Stellar Hacks: Full Orbit (DoraHacks)                                                                                       |
 | **Prompts covered** | Prediction market with proper oracle guards · Agent wallet with real limits · Price guard                                   |
 | **Network**         | Stellar testnet, Protocol 30                                                                                                |
+| **Live demo**       | <https://sunnyfi.vercel.app/>                                                                                               |
 | **Repository**      | <https://github.com/0xpochita/sunnyfi>                                                                                      |
 | **Evidence**        | [Contracts](#contracts-stellar-testnet) · [Evidence](#evidence) · [`/api/solvency`](apps/web/src/app/api/solvency/route.ts) |
 
