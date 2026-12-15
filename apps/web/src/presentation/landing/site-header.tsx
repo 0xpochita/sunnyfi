@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SunnyMascot } from "../ui/sunny-mascot";
 import { NAV_LINKS } from "./content";
+import { MenuButton, MobileMenuPanel } from "./mobile-menu";
 import { ProductMenu } from "./product-menu";
 
 const SCROLL_THRESHOLD = 24;
@@ -12,6 +13,7 @@ const MORPH = "transition-all duration-500 ease-out-expo motion-reduce:transitio
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
@@ -67,8 +69,14 @@ export function SiteHeader() {
           >
             Launch app
           </Link>
+          <MenuButton
+            open={menuOpen}
+            onToggle={() => setMenuOpen((value) => !value)}
+            tone={scrolled || menuOpen ? "text-ink hover:bg-ink/5" : "text-white hover:bg-white/15"}
+          />
         </div>
       </div>
+      <MobileMenuPanel open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );
 }
