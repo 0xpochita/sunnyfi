@@ -97,7 +97,7 @@ export interface FooterColumn {
 }
 
 export type NavIcon =
-  "stake" | "agent" | "markets" | "solvency" | "sdk" | "mcp" | "oracle" | "yield";
+  "stake" | "agent" | "markets" | "reserves" | "sdk" | "mcp" | "oracle" | "yield";
 
 export interface NavMenuLink {
   readonly label: string;
@@ -134,10 +134,10 @@ export const NAV_MENU: readonly NavGroup[] = [
         icon: "markets",
       },
       {
-        label: "Solvency",
+        label: "Reserves",
         description: "Public reserve and coverage",
-        href: "/app/solvency",
-        icon: "solvency",
+        href: "/app/reserves",
+        icon: "reserves",
       },
     ],
   },
@@ -154,7 +154,7 @@ export const NAV_MENU: readonly NavGroup[] = [
       {
         label: "Oracle Guard",
         description: "Reusable price guard contract",
-        href: "/app/solvency",
+        href: "/app/reserves",
         icon: "oracle",
       },
       {
@@ -445,7 +445,7 @@ export const RISK_NOTE =
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     title: "App",
-    links: ["Stake", "My agent", "Markets", "Rationale feed", "Leaderboard", "Solvency"],
+    links: ["Stake", "My agent", "Markets", "Rationale feed", "Leaderboard", "Reserves"],
   },
   { title: "Developers", links: ["TypeScript SDK", "MCP server", "Contracts", "Oracle Guard"] },
   { title: "Learn", links: ["How it works", "Risk notes", "Prior art", "FAQ"] },

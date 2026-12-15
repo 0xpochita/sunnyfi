@@ -110,7 +110,7 @@ export function LeaderboardTile({ className }: IconProps) {
   );
 }
 
-export function SolvencyTile({ className }: IconProps) {
+export function ReservesTile({ className }: IconProps) {
   return (
     <AppTile from="#4DD8C3" to="#159F91" {...(className ? { className } : {})}>
       <path d="M14 3.8 23 7v6.5c0 5.5-3.8 9.3-9 11.1-5.2-1.8-9-5.6-9-11.1V7l9-3.2Z" fill="#fff" />

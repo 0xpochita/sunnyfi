@@ -16,8 +16,8 @@ const APP_ROUTES: Record<string, string> = {
   Markets: "/app/markets",
   "Rationale feed": "/app/feed",
   Leaderboard: "/app/leaderboard",
-  Solvency: "/app/solvency",
-  "Oracle Guard": "/app/solvency",
+  Reserves: "/app/reserves",
+  "Oracle Guard": "/app/reserves",
 };
 
 const toHref = (label: string) =>

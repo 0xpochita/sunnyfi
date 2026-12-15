@@ -7,7 +7,7 @@ import {
   HomeTile,
   LeaderboardTile,
   NewStakeTile,
-  SolvencyTile,
+  ReservesTile,
 } from "../ui/app-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,7 +32,7 @@ const NAV: readonly NavItem[] = [
   { label: "Arenas", href: "/app/markets", icon: ArenasTile },
   { label: "Feed", href: "/app/feed", icon: FeedTile },
   { label: "Leaderboard", href: "/app/leaderboard", icon: LeaderboardTile },
-  { label: "Solvency", href: "/app/solvency", icon: SolvencyTile },
+  { label: "Reserves", href: "/app/reserves", icon: ReservesTile },
 ];
 
 const isActive = (pathname: string, href: string) =>

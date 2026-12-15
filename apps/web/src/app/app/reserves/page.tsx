@@ -8,7 +8,7 @@ import { BrandLogo } from "@/presentation/ui/brand-logo";
 
 const SCALE_MAX = 1.5;
 
-export default async function SolvencyPage() {
+export default async function ReservesPage() {
   const [solvency, markets] = await Promise.all([arena.getSolvency(), arena.listMarkets()]);
   const ratio = coverageRatio(solvency);
   const healthy = ratio >= MIN_COVERAGE;

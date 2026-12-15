@@ -26,7 +26,7 @@ export function WhyChoose() {
             tone="brand"
             title="Your principal never plays"
             points={PRINCIPAL_POINTS}
-            action={{ label: "View solvency", href: "/app/solvency" }}
+            action={{ label: "View reserves", href: "/app/reserves" }}
             visual={<GlassShape />}
           />
           <FeatureCard

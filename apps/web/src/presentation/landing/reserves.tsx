@@ -3,15 +3,15 @@ import { Container } from "../ui/container";
 import { SectionHeading } from "../ui/section-heading";
 import { STATS } from "./content";
 
-export function Solvency() {
+export function Reserves() {
   return (
-    <section id="solvency" className="py-24">
+    <section id="reserves" className="py-24">
       <Container className="flex flex-col items-center">
         <SectionHeading
-          eyebrow="Solvency"
+          eyebrow="Reserves"
           title={
             <>
-              Solvency you can <span className="text-brand-500">verify</span>
+              Reserves you can <span className="text-brand-500">verify</span>
             </>
           }
           description="Principal, Blend position, Sun Reserve, outstanding vouchers and coverage are public and on-chain. No login needed."

@@ -7,7 +7,7 @@ import { LaunchSteps } from "@/presentation/landing/launch-steps";
 import { Markets } from "@/presentation/landing/markets";
 import { SiteFooter } from "@/presentation/landing/site-footer";
 import { SiteHeader } from "@/presentation/landing/site-header";
-import { Solvency } from "@/presentation/landing/solvency";
+import { Reserves } from "@/presentation/landing/reserves";
 import { WhyChoose } from "@/presentation/landing/why-choose";
 import { YieldSources } from "@/presentation/landing/yield-sources";
 
@@ -22,7 +22,7 @@ export default function HomePage() {
         <LaunchSteps />
         <Markets />
         <Agents />
-        <Solvency />
+        <Reserves />
         <YieldSources />
         <Faq />
         <Cta />
