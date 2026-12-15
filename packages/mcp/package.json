@@ -1,0 +1,26 @@
+{
+  "name": "@sunnyfi/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "sunnyfi-mcp": "./src/server.ts"
+  },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=../../.env.local src/server.ts",
+    "demo": "tsx --env-file-if-exists=../../.env.local src/demo-agent.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@sunnyfi/sdk": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}
