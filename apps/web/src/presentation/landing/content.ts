@@ -96,6 +96,36 @@ export interface FooterColumn {
   readonly links: readonly string[];
 }
 
+export interface NavGroup {
+  readonly title: string;
+  readonly links: readonly {
+    readonly label: string;
+    readonly description: string;
+    readonly href: string;
+  }[];
+}
+
+export const NAV_MENU: readonly NavGroup[] = [
+  {
+    title: "App",
+    links: [
+      { label: "Stake", description: "One click, principal kept safe", href: "#how" },
+      { label: "My agent", description: "Mandate, rationale and revoke", href: "#agents" },
+      { label: "Markets", description: "Oracle-settled price questions", href: "#markets" },
+      { label: "Solvency", description: "Public reserve and coverage", href: "#solvency" },
+    ],
+  },
+  {
+    title: "Developers",
+    links: [
+      { label: "TypeScript SDK", description: "Stake, predict and claim", href: "#agents" },
+      { label: "MCP server", description: "Bring any LLM agent", href: "#agents" },
+      { label: "Oracle Guard", description: "Reusable price guard contract", href: "#markets" },
+      { label: "Yield sources", description: "Where your stake earns", href: "#yield" },
+    ],
+  },
+];
+
 export const NAV_LINKS: readonly NavLink[] = [
   { label: "How it works", href: "#how" },
   { label: "Yield", href: "#yield" },
@@ -112,6 +142,7 @@ export const HERO_POINTS = [
 export interface AgentCheck {
   readonly title: string;
   readonly detail: string;
+  readonly logos: readonly Logo[];
 }
 
 export const CONSOLE = {
@@ -119,11 +150,27 @@ export const CONSOLE = {
   apy: 0.05,
   termDays: 90,
   defaultAmount: "1000",
+  stakeLogo: LOGOS.usdc,
+  yieldLogo: LOGOS.blend,
+  mandateLogos: [LOGOS.xlm, LOGOS.btc],
+  orbit: [LOGOS.blend, LOGOS.usdc, LOGOS.defindex, LOGOS.reflector],
   request: "Put my USDC to work. Keep my principal safe and only play with the yield.",
   checks: [
-    { title: "Compared yield sources", detail: "Blend 5.0% APY · DeFindex next" },
-    { title: "Matched your mandate", detail: "XLM, BTC · max 2 per market" },
-    { title: "Queued predictions", detail: "XLM above $0.42 · YES" },
+    {
+      title: "Compared yield sources",
+      detail: "Blend 5.0% APY · DeFindex next",
+      logos: [LOGOS.blend, LOGOS.defindex],
+    },
+    {
+      title: "Matched your mandate",
+      detail: "XLM, BTC · max 2 per market",
+      logos: [LOGOS.xlm, LOGOS.btc],
+    },
+    {
+      title: "Queued predictions",
+      detail: "XLM above $0.42 · YES",
+      logos: [LOGOS.xlm, LOGOS.reflector],
+    },
   ] satisfies readonly AgentCheck[],
   summary:
     "Your principal sits in Blend and comes back in full at maturity. I only predict with the yield, inside your mandate.",

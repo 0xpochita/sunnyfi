@@ -3,6 +3,8 @@
 import { quoteVouchers } from "@sunnyfi/core";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { BrandLogo } from "../ui/brand-logo";
+import type { Logo } from "../ui/brand-logo";
 import { CheckIcon, LoaderIcon, SparkleIcon } from "../ui/icons";
 import type { AgentCheck } from "./content";
 import { SunnyMascot } from "../ui/sunny-mascot";
@@ -15,6 +17,10 @@ interface AgentConsoleProps {
   readonly apy: number;
   readonly termDays: number;
   readonly defaultAmount: string;
+  readonly stakeLogo: Logo;
+  readonly yieldLogo: Logo;
+  readonly mandateLogos: readonly Logo[];
+  readonly orbit: readonly Logo[];
   readonly request: string;
   readonly checks: readonly AgentCheck[];
   readonly summary: string;
@@ -24,10 +30,38 @@ interface AgentConsoleProps {
 type CheckState = "done" | "active" | "pending";
 
 const CHECK_STYLES: Record<CheckState, string> = {
-  done: "bg-emerald-50 text-emerald-600",
-  active: "bg-brand-50 text-brand-500",
-  pending: "bg-surface text-subtle",
+  done: "bg-emerald-500 text-white",
+  active: "bg-brand-500 text-white",
+  pending: "bg-line text-subtle",
 };
+
+const ORBIT_POSITIONS = [
+  "top-6 left-[14%]",
+  "top-16 right-[12%]",
+  "top-[9.5rem] left-[10%]",
+  "top-[8.5rem] right-[16%]",
+] as const;
+
+interface LogoStackProps {
+  readonly logos: readonly Logo[];
+  readonly size?: "sm" | "md";
+}
+
+function LogoStack({ logos, size = "md" }: LogoStackProps) {
+  const dimension = size === "sm" ? "size-4 ring-1" : "size-7 ring-2";
+  return (
+    <span className="flex -space-x-2">
+      {logos.map((logo) => (
+        <span
+          key={logo.name}
+          className={`flex shrink-0 overflow-hidden rounded-full bg-white ring-white ${dimension}`}
+        >
+          <BrandLogo logo={logo} size={28} className="size-full" />
+        </span>
+      ))}
+    </span>
+  );
+}
 
 const toAmount = (value: string) => Number(value.replaceAll(",", ""));
 
@@ -39,6 +73,10 @@ export function AgentConsole({
   apy,
   termDays,
   defaultAmount,
+  stakeLogo,
+  yieldLogo,
+  mandateLogos,
+  orbit,
   request,
   checks,
   summary,
@@ -75,6 +113,15 @@ export function AgentConsole({
       <div className="flex flex-col gap-3">
         <div className="relative flex flex-1 flex-col items-center overflow-hidden rounded-[1.75rem] bg-[image:var(--gradient-glow)] px-3 pt-8 pb-3 ring-1 ring-white">
           <div className="absolute -top-16 left-1/2 size-56 -translate-x-1/2 rounded-full bg-white/50 blur-3xl" />
+          {orbit.map((logo, index) => (
+            <span
+              key={logo.name}
+              className={`absolute flex size-10 animate-float items-center justify-center rounded-full bg-white p-1.5 shadow-float ring-1 ring-ink/5 ${ORBIT_POSITIONS[index % ORBIT_POSITIONS.length]}`}
+              style={{ animationDelay: `${index * -1.4}s` }}
+            >
+              <BrandLogo logo={logo} size={28} className="size-full" />
+            </span>
+          ))}
           <SunnyMascot
             rays
             className="relative size-36 drop-shadow-[0_18px_30px_rgb(242_104_44/0.35)]"
@@ -100,14 +147,17 @@ export function AgentConsole({
                 const state = stateOf(index);
                 return (
                   <li key={check.title} className="flex items-start gap-3">
-                    <span
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-xl ${CHECK_STYLES[state]}`}
-                    >
-                      {state === "active" ? (
-                        <LoaderIcon className="size-4 animate-spin" />
-                      ) : (
-                        <CheckIcon className="size-4" />
-                      )}
+                    <span className="relative mt-0.5 shrink-0">
+                      <LogoStack logos={check.logos} />
+                      <span
+                        className={`absolute -right-1.5 -bottom-1 flex size-4 items-center justify-center rounded-full ring-2 ring-white ${CHECK_STYLES[state]}`}
+                      >
+                        {state === "active" ? (
+                          <LoaderIcon className="size-2.5 animate-spin" />
+                        ) : (
+                          <CheckIcon className="size-2.5" />
+                        )}
+                      </span>
                     </span>
                     <span className={state === "pending" ? "opacity-50" : ""}>
                       <span className="block text-sm font-medium text-ink">{check.title}</span>
@@ -134,7 +184,8 @@ export function AgentConsole({
 
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap gap-2 text-xs font-medium">
-          <span className="rounded-full bg-white px-3 py-1.5 text-ink shadow-float">
+          <span className="flex items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-1 text-ink shadow-float">
+            <BrandLogo logo={stakeLogo} size={20} className="size-5" />
             You · {formatNumber(stakedAmount, 0)} USDC
           </span>
           <span className="rounded-full bg-brand-100 px-3 py-1.5 text-brand-700">
@@ -158,13 +209,15 @@ export function AgentConsole({
             {formatNumber(quote.vouchers, 2)}
           </p>
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">
-            <span className="flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-emerald-700">
-              <CheckIcon className="size-3.5" /> Blend {formatNumber(apy * 100, 1)}%
+            <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 py-1 pr-2.5 pl-1 text-emerald-700">
+              <BrandLogo logo={yieldLogo} size={20} className="size-5" />
+              Blend {formatNumber(apy * 100, 1)}%
             </span>
-            <span className="flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-emerald-700">
-              <CheckIcon className="size-3.5" /> Mandate set
+            <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 py-1 pr-2.5 pl-1.5 text-emerald-700">
+              <LogoStack logos={mandateLogos} size="sm" />
+              Mandate set
             </span>
-            <span className="flex items-center gap-1 rounded-lg bg-brand-50 px-2.5 py-1.5 text-brand-700">
+            <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1.5 text-brand-700">
               <LoaderIcon className={`size-3.5 ${running ? "animate-spin" : ""}`} /> 2 predictions
             </span>
           </div>
@@ -202,7 +255,10 @@ export function AgentConsole({
             className="w-full min-w-0 bg-transparent text-sm font-medium text-ink outline-none placeholder:text-subtle"
             placeholder="Amount"
           />
-          <span className="text-xs font-semibold text-muted">USDC</span>
+          <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface py-1 pr-2.5 pl-1 text-xs font-medium text-ink">
+            <BrandLogo logo={stakeLogo} size={20} className="size-5" />
+            USDC
+          </span>
           <button
             type="submit"
             disabled={running}
