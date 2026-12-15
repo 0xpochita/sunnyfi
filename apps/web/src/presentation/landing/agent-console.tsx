@@ -21,7 +21,6 @@ interface AgentConsoleProps {
   readonly stakeLogo: Logo;
   readonly yieldLogo: Logo;
   readonly mandateLogos: readonly Logo[];
-  readonly orbit: readonly Logo[];
   readonly request: string;
   readonly checks: readonly AgentCheck[];
   readonly summary: string;
@@ -35,13 +34,6 @@ const CHECK_STYLES: Record<CheckState, string> = {
   active: "bg-brand-500 text-white",
   pending: "bg-line text-subtle",
 };
-
-const ORBIT_POSITIONS = [
-  "top-2 left-[10%]",
-  "top-12 right-[8%]",
-  "top-[10.5rem] left-[6%]",
-  "top-[9.5rem] right-[12%]",
-] as const;
 
 interface LogoStackProps {
   readonly logos: readonly Logo[];
@@ -77,7 +69,6 @@ export function AgentConsole({
   stakeLogo,
   yieldLogo,
   mandateLogos,
-  orbit,
   request,
   checks,
   summary,
@@ -114,15 +105,6 @@ export function AgentConsole({
       <div className="flex flex-col gap-3">
         <div className="relative flex flex-1 flex-col items-center overflow-hidden rounded-[1.75rem] bg-[image:var(--gradient-glow)] px-3 pt-8 pb-3 ring-1 ring-white">
           <div className="relative my-auto flex w-full flex-col items-center">
-            {orbit.map((logo, index) => (
-              <span
-                key={logo.name}
-                className={`absolute flex size-10 animate-float items-center justify-center ${ORBIT_POSITIONS[index % ORBIT_POSITIONS.length]}`}
-                style={{ animationDelay: `${index * -1.4}s` }}
-              >
-                <BrandLogo logo={logo} size={28} className="size-full" />
-              </span>
-            ))}
             <SunnyMascot
               rays
               className={`relative size-48 transition-transform duration-500 ${running ? "scale-95" : ""}`}

@@ -194,7 +194,6 @@ export const CONSOLE = {
   stakeLogo: LOGOS.usdc,
   yieldLogo: LOGOS.blend,
   mandateLogos: [LOGOS.xlm, LOGOS.btc],
-  orbit: [LOGOS.blend, LOGOS.usdc, LOGOS.defindex, LOGOS.reflector],
   request: "Put my USDC to work. Keep my principal safe and only play with the yield.",
   checks: [
     {
