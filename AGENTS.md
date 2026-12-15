@@ -80,10 +80,13 @@ Reference implementations: the `health` feature (`/api/health`) for the full cor
 
 ## Design system
 
-- Theme is "sunset": tokens live in `apps/web/src/app/globals.css` (`brand-*`, `ink`, `muted`, `subtle`, `surface`, `line`, `dusk-*`, `shadow-brand|ink|card|float`, `--gradient-sunset|glow|rim`).
-- Components use tokens only. Raw hex or rgb values are allowed only inside illustration components (`sky-backdrop`, `glass-orb`, `glass-shape`).
-- Every section starts with `SectionHeading` (eyebrow + title + description). Sections use `py-24` and alternate `bg-white` / `bg-surface`.
-- Primary action `ButtonLink` `primary`, secondary `secondary`, on busy backgrounds `dark`.
+- Theme is "sunset": tokens live in `apps/web/src/app/globals.css` (`brand-*`, `ink`, `muted`, `subtle`, `surface`, `line`, `dusk-*`, `shadow-brand|ink|card|float|tactile|soft`, `ease-out-expo`, `--gradient-sunset|glow|rim`).
+- Type is Geist. Headings use `font-normal` with tight tracking (`tracking-[-0.045em]`), never bold. Secondary heading lines use `text-subtle`.
+- Shapes are round: buttons, chips and nav items are `rounded-full`, cards use `rounded-3xl` or larger with nested radii. Avoid boxy shapes in illustrations.
+- Components use tokens only. Raw hex or rgb values are allowed only inside illustration components (`sky-backdrop`, `glass-shape`, `sunny-mascot`) and gradient art.
+- Every section starts with `SectionHeading` (pill eyebrow + title + description). Sections alternate `bg-white` / `bg-surface`.
+- `ButtonLink` variants: `primary`, `secondary` (soft gray pill), `ghost` (white pill), `dark`.
+- Sunny the sun mascot (`SunnyMascot`) is the brand character: logo, agent avatars and console.
 - Copy avoids gambling language: say predict, prediction, pick, pool. Never bet, wager, odds or gamble.
 
 ## Next.js
