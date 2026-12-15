@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --color-ink: #1c140f;
+  --color-muted: #6f6259;
+  --color-subtle: #a99a8f;
+  --color-surface: #fbf5ef;
+  --color-line: #efe2d6;
+
+  --color-brand-50: #fff5ec;
+  --color-brand-100: #ffe5d0;
+  --color-brand-300: #ffb07a;
+  --color-brand-400: #ff8c4c;
+  --color-brand-500: #f2682c;
+  --color-brand-600: #d9521b;
+  --color-brand-700: #b03f12;
+
+  --color-dusk-top: #e8573f;
+  --color-dusk-high: #f7794a;
+  --color-dusk-mid: #ffa65c;
+  --color-dusk-low: #ffd3a3;
+  --color-dusk-haze: #fff0e0;
+  --color-sun-core: #fff8dc;
+  --color-sun-glow: #ffc861;
+
+  --shadow-brand: 0 8px 20px -8px rgb(217 82 27 / 0.6);
+  --shadow-ink: 0 8px 20px -8px rgb(28 20 15 / 0.55);
+  --shadow-card: 0 24px 48px -30px rgb(90 40 10 / 0.35);
+  --shadow-tactile:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1), inset 0 -1px 1px rgb(0 0 0 / 0.12),
+    inset 0 1px 1px rgb(255 255 255 / 0.25);
+  --shadow-soft: 0 1px 2px rgb(28 20 15 / 0.08);
+  --shadow-float: 0 10px 24px -12px rgb(90 40 10 / 0.35);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+:root {
+  --gradient-sunset: linear-gradient(150deg, #ffa25a 0%, #f2682c 55%, #cf4a1c 100%);
+  --gradient-glow: linear-gradient(135deg, #fff1e3 0%, #ffe0c7 40%, #ffd9cf 75%, #ffeede 100%);
+  --gradient-rim: linear-gradient(160deg, #f2682c, #ffd2b0 55%, #ffffff);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "cv11";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
