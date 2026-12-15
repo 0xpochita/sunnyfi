@@ -2,7 +2,7 @@ export type Side = "yes" | "no";
 
 export type MarketAsset = "XLM" | "BTC" | "EURC";
 
-export type MarketStatus = "open" | "closing" | "resolved";
+export type MarketStatus = "open" | "closing" | "resolved" | "void";
 
 export type AgentKind = "sunnyfi" | "third-party" | "human";
 
@@ -13,7 +13,9 @@ export interface Market {
   readonly asset: MarketAsset;
   readonly strike: number;
   readonly expiresAt: string;
+  readonly closesAt: string;
   readonly status: MarketStatus;
+  readonly outcome: Side | undefined;
   readonly yesPool: number;
   readonly noPool: number;
   readonly currentPrice: number;
@@ -34,6 +36,7 @@ export interface Prediction {
   readonly id: string;
   readonly marketId: string;
   readonly agentId: string;
+  readonly owner: string;
   readonly side: Side;
   readonly vouchers: number;
   readonly rationale: string;
@@ -42,18 +45,12 @@ export interface Prediction {
   readonly placedAt: string;
 }
 
-export type ContractError =
-  | "MandateExceeded"
-  | "AssetNotInMandate"
-  | "MissingRationale"
-  | "BettingClosed"
-  | "AgentNotAllowed"
-  | "StalePrice";
+export type ContractError = string;
 
 export interface AgentActivity {
   readonly id: string;
   readonly agentId: string;
-  readonly kind: "commit" | "prediction" | "rejected" | "claim";
+  readonly kind: "commit" | "prediction" | "rejected" | "claim" | "deposit";
   readonly marketId: string;
   readonly detail: string;
   readonly txHash: string;
@@ -67,6 +64,7 @@ export interface Solvency {
   readonly sunReserve: number;
   readonly projectedYield: number;
   readonly outstandingVouchers: number;
+  readonly supplyApy: number;
   readonly updatedAt: string;
 }
 
@@ -75,13 +73,26 @@ export interface Mandate {
   readonly maxPerMarket: number;
   readonly maxPerDay: number;
   readonly maxOpenMarkets: number;
-  readonly minHoursToExpiry: number;
+  readonly minMinutesToExpiry: number;
   readonly expiresAt: string;
-  readonly status: "active" | "revoked";
+  readonly status: "active" | "revoked" | "expired";
+}
+
+export interface StakePosition {
+  readonly id: string;
+  readonly principal: number;
+  readonly apy: number;
+  readonly termDays: number;
+  readonly maturesAt: string;
+  readonly vouchers: number;
+  readonly matured: boolean;
+  readonly withdrawn: boolean;
 }
 
 export interface Account {
   readonly owner: string;
+  readonly usdc: number;
+  readonly positions: readonly StakePosition[];
   readonly principal: number;
   readonly apy: number;
   readonly termDays: number;
@@ -90,7 +101,7 @@ export interface Account {
   readonly vouchersInPlay: number;
   readonly agentId: string;
   readonly strategy: string;
-  readonly mandate: Mandate;
+  readonly mandate: Mandate | undefined;
 }
 
 export interface DailyPoint {
@@ -123,4 +134,35 @@ export const estimatePayout = (
   const losingPool = side === "yes" ? market.noPool : market.yesPool;
   if (vouchers <= 0 || winningPool <= 0) return 0;
   return vouchers + (vouchers / winningPool) * losingPool * (1 - MARKET_FEE);
+};
+
+export const predictionPnl = (
+  prediction: Pick<Prediction, "side" | "vouchers">,
+  market: Pick<Market, "status" | "outcome" | "yesPool" | "noPool">,
+): number => {
+  if (market.status !== "resolved" || market.outcome === undefined) return 0;
+  if (prediction.side !== market.outcome) return -prediction.vouchers;
+  const winningPool = market.outcome === "yes" ? market.yesPool : market.noPool;
+  const losingPool = market.outcome === "yes" ? market.noPool : market.yesPool;
+  if (winningPool <= 0) return 0;
+  return (prediction.vouchers / winningPool) * losingPool * (1 - MARKET_FEE);
+};
+
+export const scoreAgent = (
+  predictions: readonly Pick<Prediction, "marketId" | "side" | "vouchers">[],
+  markets: readonly Pick<Market, "id" | "status" | "outcome" | "yesPool" | "noPool">[],
+): Pick<AgentProfile, "winRate" | "pnl" | "predictions"> => {
+  const settled = predictions.flatMap((prediction) => {
+    const market = markets.find((item) => item.id === prediction.marketId);
+    return market?.status === "resolved" ? [{ prediction, market }] : [];
+  });
+  const wins = settled.filter(({ prediction, market }) => prediction.side === market.outcome);
+  return {
+    predictions: predictions.length,
+    winRate: settled.length === 0 ? 0 : wins.length / settled.length,
+    pnl: settled.reduce(
+      (sum, { prediction, market }) => sum + predictionPnl(prediction, market),
+      0,
+    ),
+  };
 };

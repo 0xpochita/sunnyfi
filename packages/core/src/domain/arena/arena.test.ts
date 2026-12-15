@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverageRatio, estimatePayout, poolShare } from "./arena";
+import { coverageRatio, estimatePayout, poolShare, predictionPnl, scoreAgent } from "./arena";
 
 const market = { yesPool: 60, noPool: 40 };
 
@@ -32,9 +32,39 @@ describe("coverageRatio", () => {
       sunReserve: 4,
       projectedYield: 8,
       outstandingVouchers: 10,
+      supplyApy: 0.05,
       updatedAt: "2026-12-15T00:00:00.000Z",
     });
 
     expect(ratio).toBeCloseTo(1.2);
+  });
+});
+
+describe("scoreAgent", () => {
+  const market = {
+    id: "1",
+    status: "resolved" as const,
+    outcome: "yes" as const,
+    yesPool: 4,
+    noPool: 2,
+  };
+
+  it("pays winners a share of the losing pool after the fee", () => {
+    expect(predictionPnl({ side: "yes", vouchers: 2 }, market)).toBeCloseTo(0.98);
+    expect(predictionPnl({ side: "no", vouchers: 2 }, market)).toBe(-2);
+  });
+
+  it("ranks win rate and pnl across settled arenas only", () => {
+    const score = scoreAgent(
+      [
+        { marketId: "1", side: "yes", vouchers: 2 },
+        { marketId: "1", side: "no", vouchers: 1 },
+        { marketId: "2", side: "yes", vouchers: 1 },
+      ],
+      [market, { ...market, id: "2", status: "open", outcome: undefined }],
+    );
+    expect(score.predictions).toBe(3);
+    expect(score.winRate).toBe(0.5);
+    expect(score.pnl).toBeCloseTo(-0.02);
   });
 });
