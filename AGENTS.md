@@ -88,6 +88,7 @@ Reference implementations: the `health` feature (`/api/health`) for the full cor
 - `ButtonLink` variants: `primary`, `secondary` (soft gray pill), `ghost` (white pill), `dark`.
 - Sunny the sun mascot (`SunnyMascot`) is the brand character: logo, agent avatars and console.
 - Copy avoids gambling language: say predict, prediction, pick, pool. Never bet, wager, odds or gamble.
+- Never use em dashes (U+2014) anywhere: copy, titles, metadata or code. Use a period, comma, colon or middle dot (·) instead.
 
 ## Next.js
 
