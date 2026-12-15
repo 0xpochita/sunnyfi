@@ -1,31 +1,130 @@
-import { ButtonLink } from "../ui/button-link";
-import { Logo } from "../ui/logo";
-import { NAV_LINKS } from "./content";
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowRightIcon } from "../ui/icons";
+import { SunnyMascot } from "../ui/sunny-mascot";
+import { NAV_LINKS, NAV_MENU } from "./content";
+
+const SCROLL_THRESHOLD = 24;
+
+const MORPH = "transition-all duration-500 ease-out-expo motion-reduce:transition-none";
 
 export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const linkTone = scrolled
+    ? "text-ink/80 hover:bg-ink/5 hover:text-ink"
+    : "text-white/90 hover:bg-white/15 hover:text-white";
+
   return (
-    <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-4">
-      <nav
-        aria-label="Main"
-        className="flex items-center gap-1 rounded-full bg-white/85 p-1.5 pl-3 shadow-[0_8px_30px_-12px_rgb(90_40_10/0.35)] ring-1 ring-ink/5 backdrop-blur-xl"
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div
+        className={`mx-auto flex w-full max-w-6xl justify-center px-4 md:px-10 ${MORPH} ${scrolled ? "pt-3" : "pt-2"}`}
       >
-        <Logo />
-        <ul className="mx-3 hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+        <div
+          className={`pointer-events-auto relative flex h-13 min-w-0 items-center rounded-full border ${MORPH} ${scrolled ? "grow-0 border-ink/[0.07] bg-white/90 pr-1.5 pl-1.5 shadow-[0_8px_30px_rgb(90_40_10/0.12)] backdrop-blur-md" : "grow border-transparent pr-0 pl-0"}`}
+        >
+          <a
+            href="#top"
+            aria-label="Sunnyfi home"
+            className={`flex shrink-0 items-center gap-2 text-lg font-medium tracking-[-0.03em] ${scrolled ? "text-ink" : "text-white"}`}
+          >
+            <SunnyMascot className={`${MORPH} ${scrolled ? "size-9" : "size-8"}`} />
+            <span
+              className={`overflow-hidden whitespace-nowrap ${MORPH} ${scrolled ? "max-w-0 opacity-0" : "max-w-24 opacity-100"}`}
+            >
+              sunnyfi
+            </span>
+          </a>
+
+          <nav
+            aria-label="Main"
+            className={`mx-auto hidden items-center gap-0.5 px-4 text-sm md:flex ${MORPH}`}
+          >
+            <div className="group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                className={`flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors ${linkTone}`}
+              >
+                Product
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden
+                  className="size-3.5 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div className="invisible absolute top-full left-1/2 w-[40rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-300 ease-out-expo group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="grid grid-cols-[1fr_1fr_0.9fr] gap-1 rounded-[1.75rem] bg-white p-2 shadow-[0_24px_60px_-20px_rgb(90_40_10/0.35)] ring-1 ring-ink/[0.06]">
+                  {NAV_MENU.map((group) => (
+                    <div key={group.title} className="p-2">
+                      <p className="px-2.5 pb-2 text-xs text-subtle">{group.title}</p>
+                      <ul>
+                        {group.links.map((link) => (
+                          <li key={link.label}>
+                            <a
+                              href={link.href}
+                              className="block rounded-2xl px-2.5 py-2 transition-colors hover:bg-surface"
+                            >
+                              <span className="block text-sm text-ink">{link.label}</span>
+                              <span className="block text-xs text-muted">{link.description}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <a
+                    href="#cta"
+                    className="relative isolate flex flex-col overflow-hidden rounded-[1.4rem] bg-surface p-4 text-left"
+                  >
+                    <span className="relative z-10 text-sm text-ink">Try it on testnet</span>
+                    <span className="relative z-10 mt-1 text-xs leading-relaxed text-muted">
+                      Stake test USDC and watch Sunny work.
+                    </span>
+                    <span className="relative z-10 mt-auto flex items-center gap-1 pt-16 text-xs font-medium text-white">
+                      Launch app <ArrowRightIcon className="size-3" />
+                    </span>
+                    <span
+                      aria-hidden
+                      className="absolute -bottom-40 left-1/2 aspect-square w-[150%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#fff3e0_0px,#ffc98f_24px,#ff9a52_60px,#f2682c_100px)] shadow-[0_-10px_40px_rgb(255_170_90/0.5)]"
+                    />
+                  </a>
+                </div>
+              </div>
+            </div>
+            {NAV_LINKS.map((link) => (
               <a
+                key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-1.5 text-sm text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+                className={`rounded-full px-3.5 py-2 transition-colors ${linkTone}`}
               >
                 {link.label}
               </a>
-            </li>
-          ))}
-        </ul>
-        <ButtonLink href="#cta" size="sm">
-          Launch app
-        </ButtonLink>
-      </nav>
+            ))}
+          </nav>
+
+          <a
+            href="#cta"
+            className={`ml-auto flex h-10 shrink-0 items-center rounded-full px-4.5 text-sm font-medium shadow-tactile transition-colors duration-300 md:ml-0 ${scrolled ? "bg-brand-500 text-white hover:bg-brand-600" : "bg-white text-ink hover:bg-white/90"}`}
+          >
+            Launch app
+          </a>
+        </div>
+      </div>
     </header>
   );
 }
