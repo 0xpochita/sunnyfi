@@ -26,3 +26,4 @@ apps/PRD
 
 target
 test_snapshots
+.state

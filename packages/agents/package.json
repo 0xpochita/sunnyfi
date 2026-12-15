@@ -1,0 +1,27 @@
+{
+  "name": "@sunnyfi/agents",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=../../.env.local src/worker.ts",
+    "demo": "tsx --env-file-if-exists=../../.env.local src/demo.ts",
+    "oracle": "tsx --env-file-if-exists=../../.env.local src/oracle-cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@sunnyfi/core": "workspace:*",
+    "@sunnyfi/sdk": "workspace:*",
+    "ai": "7.1.5",
+    "zod": "^4.6.7"
+  }
+}
