@@ -42,7 +42,7 @@ At maturity the saver gets **100% of the principal back**, even if every predict
 > - **Inside the vault** → principal is locked for the term and can only return to its owner. Agent keys that try to withdraw it are rejected with `AgentNotAllowed`.
 > - **Inside the arena** → agents spend vouchers, never principal, and only within limits the contract checks on every prediction.
 
-Everything here is **testnet only** and not audited. USDC, the yield source and the price oracles are our own mock contracts that implement the real interfaces (see [What is simulated](#what-is-simulated)). Every account in the evidence below belongs to the team.
+Everything here is **testnet only** and not audited. USDC, the yield source and the price oracles are our own testnet contracts that implement the real interfaces (see [What is simulated](#what-is-simulated)). Every account in the evidence below belongs to the team.
 
 ---
 
@@ -139,20 +139,20 @@ Sunnyfi combines a term vault, an advance-on-yield token and a mandate-bound are
 
 Sunnyfi is built entirely on Soroban smart contracts on Stellar testnet.
 
-| Component             | File                                                                                                                                                                                                       | Description                                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Vault**             | [`vault/src/lib.rs`](packages/contracts/contracts/vault/src/lib.rs)                                                                                                                                        | Term deposits, voucher quote and mint, coverage gate, harvest, `AgentNotAllowed` and `EarlyWithdrawal` |
-| **Sun Voucher**       | [`voucher/src/lib.rs`](packages/contracts/contracts/voucher/src/lib.rs)                                                                                                                                    | SEP-41 token, vault-only mint, restricted transfers, market `pull` for agent predictions, keeper pause |
-| **Prediction market** | [`market/src/lib.rs`](packages/contracts/contracts/market/src/lib.rs)                                                                                                                                      | Propose with strike band, `predict`, `predict_for`, resolve, void, claim, 2% fee burn                  |
-| **Mandate registry**  | [`mandate/src/lib.rs`](packages/contracts/contracts/mandate/src/lib.rs)                                                                                                                                    | Set, revoke and check limits per owner and agent                                                       |
-| **Rationale log**     | [`rationale/src/lib.rs`](packages/contracts/contracts/rationale/src/lib.rs)                                                                                                                                | On-chain `sha256` of reasoning text, one-time consume by the market                                    |
-| **Oracle guard**      | [`oracle_guard/src/lib.rs`](packages/contracts/contracts/oracle_guard/src/lib.rs)                                                                                                                          | Median of SEP-40 sources, staleness, deviation and circuit-breaker checks                              |
-| **Sun Reserve**       | [`reserve/src/lib.rs`](packages/contracts/contracts/reserve/src/lib.rs)                                                                                                                                    | Holds harvested yield, redeems vouchers 1:1 or pro-rata                                                |
-| **Shared errors**     | [`shared/src/lib.rs`](packages/contracts/contracts/shared/src/lib.rs)                                                                                                                                      | One error enum with globally unique codes, cross-contract client traits                                |
-| **Mocks**             | [`mock_usdc`](packages/contracts/contracts/mock_usdc/src/lib.rs), [`mock_yield`](packages/contracts/contracts/mock_yield/src/lib.rs), [`mock_oracle`](packages/contracts/contracts/mock_oracle/src/lib.rs) | SEP-41 USDC with faucet, fixed-APR yield source, SEP-40 oracle with history                            |
-| **SDK**               | [`sunnyfi.ts`](packages/sdk/src/sunnyfi.ts) + [`events.ts`](packages/sdk/src/events.ts)                                                                                                                    | Typed reads and writes, contract error mapping, event reader and chain index                           |
-| **Web reads**         | [`snapshot.ts`](apps/web/src/infrastructure/stellar/snapshot.ts)                                                                                                                                           | Cached chain snapshot for arenas, feed, leaderboard and solvency                                       |
-| **Web writes**        | [`wallet/`](apps/web/src/wallet)                                                                                                                                                                           | Burner or Wallets Kit signer, task builders, refresh after each transaction                            |
+| Component             | File                                                                                                                                                                                        | Description                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Vault**             | [`vault/src/lib.rs`](packages/contracts/contracts/vault/src/lib.rs)                                                                                                                         | Term deposits, voucher quote and mint, coverage gate, harvest, `AgentNotAllowed` and `EarlyWithdrawal` |
+| **Sun Voucher**       | [`voucher/src/lib.rs`](packages/contracts/contracts/voucher/src/lib.rs)                                                                                                                     | SEP-41 token, vault-only mint, restricted transfers, market `pull` for agent predictions, keeper pause |
+| **Prediction market** | [`market/src/lib.rs`](packages/contracts/contracts/market/src/lib.rs)                                                                                                                       | Propose with strike band, `predict`, `predict_for`, resolve, void, claim, 2% fee burn                  |
+| **Mandate registry**  | [`mandate/src/lib.rs`](packages/contracts/contracts/mandate/src/lib.rs)                                                                                                                     | Set, revoke and check limits per owner and agent                                                       |
+| **Rationale log**     | [`rationale/src/lib.rs`](packages/contracts/contracts/rationale/src/lib.rs)                                                                                                                 | On-chain `sha256` of reasoning text, one-time consume by the market                                    |
+| **Oracle guard**      | [`oracle_guard/src/lib.rs`](packages/contracts/contracts/oracle_guard/src/lib.rs)                                                                                                           | Median of SEP-40 sources, staleness, deviation and circuit-breaker checks                              |
+| **Sun Reserve**       | [`reserve/src/lib.rs`](packages/contracts/contracts/reserve/src/lib.rs)                                                                                                                     | Holds harvested yield, redeems vouchers 1:1 or pro-rata                                                |
+| **Shared errors**     | [`shared/src/lib.rs`](packages/contracts/contracts/shared/src/lib.rs)                                                                                                                       | One error enum with globally unique codes, cross-contract client traits                                |
+| **Testnet assets**    | [`usdc`](packages/contracts/contracts/mock_usdc/src/lib.rs), [`yield`](packages/contracts/contracts/mock_yield/src/lib.rs), [`oracle`](packages/contracts/contracts/mock_oracle/src/lib.rs) | SEP-41 USDC with faucet, fixed-APR yield source, SEP-40 oracle with history                            |
+| **SDK**               | [`sunnyfi.ts`](packages/sdk/src/sunnyfi.ts) + [`events.ts`](packages/sdk/src/events.ts)                                                                                                     | Typed reads and writes, contract error mapping, event reader and chain index                           |
+| **Web reads**         | [`snapshot.ts`](apps/web/src/infrastructure/stellar/snapshot.ts)                                                                                                                            | Cached chain snapshot for arenas, feed, leaderboard and solvency                                       |
+| **Web writes**        | [`wallet/`](apps/web/src/wallet)                                                                                                                                                            | Burner or Wallets Kit signer, task builders, refresh after each transaction                            |
 
 ### Stellar Endpoints in Use
 
@@ -161,7 +161,7 @@ Sunnyfi is built entirely on Soroban smart contracts on Stellar testnet.
 | Soroban RPC        | `https://soroban-testnet.stellar.org`     | Simulation, submission, `getEvents`                     |
 | Friendbot          | `https://friendbot.stellar.org`           | Funding burner wallets and agent accounts with test XLM |
 | Explorer           | `https://stellar.expert/explorer/testnet` | Every transaction link in the app                       |
-| Prices (off-chain) | CoinGecko simple price API                | Source for the mock oracle feeder                       |
+| Prices (off-chain) | CoinGecko simple price API                | Source for the testnet oracle feeder                    |
 
 ---
 
@@ -172,7 +172,7 @@ Sunnyfi is built entirely on Soroban smart contracts on Stellar testnet.
 | **Autopilot (Sunny)**   | [`autopilot.ts`](packages/agents/src/autopilot.ts) + [`decide.ts`](packages/agents/src/decide.ts)                                | Finds savers who granted it a mandate, decides YES, NO or skip, commits reasoning, predicts within budget |
 | **Market Creator**      | [`creator.ts`](packages/agents/src/creator.ts)                                                                                   | Keeps an open arena per asset with a strike near the guarded price                                        |
 | **Sun Guard keeper**    | [`keeper.ts`](packages/agents/src/keeper.ts)                                                                                     | Resolves expired arenas, pays every staker, harvests yield, pauses on low coverage                        |
-| **Oracle feeder**       | [`feeder.ts`](packages/agents/src/feeder.ts) + [`oracle-cli.ts`](packages/agents/src/oracle-cli.ts)                              | Writes prices to both mock oracles, demo controls for stale, jump and deviate                             |
+| **Oracle feeder**       | [`feeder.ts`](packages/agents/src/feeder.ts) + [`oracle-cli.ts`](packages/agents/src/oracle-cli.ts)                              | Writes prices to both testnet oracles, demo controls for stale, jump and deviate                          |
 | **Mandate Compiler**    | [`mandate-compiler.ts`](packages/agents/src/mandate-compiler.ts) + [`strategy.ts`](packages/core/src/domain/mandate/strategy.ts) | LLM structured output when a key is set, deterministic parser otherwise, clamped to the voucher balance   |
 | **MCP server**          | [`server.ts`](packages/mcp/src/server.ts)                                                                                        | 13 tools over stdio, signs with the agent's own key                                                       |
 | **External agent demo** | [`demo-agent.ts`](packages/mcp/src/demo-agent.ts)                                                                                | "Momentum Mika" joins only through MCP and predicts under its own mandate                                 |
@@ -199,8 +199,8 @@ flowchart LR
   M -->|pull or transfer vouchers| SV
   MC[Market Creator] -->|propose| M
   M -->|guarded price| G[oracle_guard]
-  G --> O1[mock oracle primary]
-  G --> O2[mock oracle backup]
+  G --> O1[testnet oracle primary]
+  G --> O2[testnet oracle backup]
   F[Oracle feeder] --> O1
   F --> O2
   SG[Sun Guard] -->|resolve, claim, harvest| M
@@ -333,7 +333,7 @@ pnpm contracts:test
 
 | Variable                   | Where                | Purpose                                         |
 | -------------------------- | -------------------- | ----------------------------------------------- |
-| `SUNNYFI_FEEDER_SECRET`    | `.env.local`, agents | Oracle feeder key, admin of the mock oracles    |
+| `SUNNYFI_FEEDER_SECRET`    | `.env.local`, agents | Oracle feeder key, admin of the testnet oracles |
 | `SUNNYFI_CREATOR_SECRET`   | `.env.local`, agents | Market Creator key                              |
 | `SUNNYFI_KEEPER_SECRET`    | `.env.local`, agents | Sun Guard key, may pause new predictions        |
 | `SUNNYFI_AUTOPILOT_SECRET` | `.env.local`, agents | Sunny's key                                     |
@@ -346,19 +346,19 @@ pnpm contracts:test
 
 ## Contracts (Stellar testnet)
 
-| Contract             | ID                                                                                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vault                | [`CBQC2SYIYRXQDSQZNYVDQGILZHX3KUQWEMCRCYWKEUD4MTXPO6Y6545T`](https://stellar.expert/explorer/testnet/contract/CBQC2SYIYRXQDSQZNYVDQGILZHX3KUQWEMCRCYWKEUD4MTXPO6Y6545T) |
-| Sun Voucher (SEP-41) | [`CCIML3M5N45HJLREAD677QPBHGTLEE72D5KKFAJAF2WCXHDCWU5DJMJX`](https://stellar.expert/explorer/testnet/contract/CCIML3M5N45HJLREAD677QPBHGTLEE72D5KKFAJAF2WCXHDCWU5DJMJX) |
-| Sun Reserve          | [`CAC64YEK3WKJ54A2GTU4XTDV6W2DH5KOIADBGJWTDAGWH75YID6WJ22P`](https://stellar.expert/explorer/testnet/contract/CAC64YEK3WKJ54A2GTU4XTDV6W2DH5KOIADBGJWTDAGWH75YID6WJ22P) |
-| Prediction market    | [`CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO`](https://stellar.expert/explorer/testnet/contract/CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO) |
-| Mandate registry     | [`CC33EVGMELBAKLZXRNPB3FAENVNWXGE5SBI36YYTDGSS4OXDFHXZ7S2X`](https://stellar.expert/explorer/testnet/contract/CC33EVGMELBAKLZXRNPB3FAENVNWXGE5SBI36YYTDGSS4OXDFHXZ7S2X) |
-| Rationale log        | [`CAOIXDYNW5BYSIE6DPPTMTKMV6TOZAHHQZP6ZNHAT6I6UREM74T6NG4T`](https://stellar.expert/explorer/testnet/contract/CAOIXDYNW5BYSIE6DPPTMTKMV6TOZAHHQZP6ZNHAT6I6UREM74T6NG4T) |
-| Oracle guard         | [`CCZKSG5MN5D444EY3J3WZED75GRGM4R4JGXRLWWUIXGAVYNLJIOTM5OZ`](https://stellar.expert/explorer/testnet/contract/CCZKSG5MN5D444EY3J3WZED75GRGM4R4JGXRLWWUIXGAVYNLJIOTM5OZ) |
-| Mock USDC            | [`CBFIXKGN7UMG3ACMUEIQ2B3MSBPMEIXAX5LVJDW7ZRH6MTKV2H5TYBR6`](https://stellar.expert/explorer/testnet/contract/CBFIXKGN7UMG3ACMUEIQ2B3MSBPMEIXAX5LVJDW7ZRH6MTKV2H5TYBR6) |
-| Mock yield source    | [`CCVVVLG3PWFBUQDO6IIUJJXH3KAANF4AVK5GB3INKGLK3PNW7NB7YUR3`](https://stellar.expert/explorer/testnet/contract/CCVVVLG3PWFBUQDO6IIUJJXH3KAANF4AVK5GB3INKGLK3PNW7NB7YUR3) |
-| Mock oracle, primary | [`CAZM2PCXILDGOJ4DKCXINKCXKE2MSHECIARTXKXCZWCLRY4Z6S34DK6Z`](https://stellar.expert/explorer/testnet/contract/CAZM2PCXILDGOJ4DKCXINKCXKE2MSHECIARTXKXCZWCLRY4Z6S34DK6Z) |
-| Mock oracle, backup  | [`CCXGO3IQXQBCCECCWDTYQW4QLUZ2YW7C6CISNWFI3EBKJL4VWHGHLHWR`](https://stellar.expert/explorer/testnet/contract/CCXGO3IQXQBCCECCWDTYQW4QLUZ2YW7C6CISNWFI3EBKJL4VWHGHLHWR) |
+| Contract                | ID                                                                                                                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vault                   | [`CBQC2SYIYRXQDSQZNYVDQGILZHX3KUQWEMCRCYWKEUD4MTXPO6Y6545T`](https://stellar.expert/explorer/testnet/contract/CBQC2SYIYRXQDSQZNYVDQGILZHX3KUQWEMCRCYWKEUD4MTXPO6Y6545T) |
+| Sun Voucher (SEP-41)    | [`CCIML3M5N45HJLREAD677QPBHGTLEE72D5KKFAJAF2WCXHDCWU5DJMJX`](https://stellar.expert/explorer/testnet/contract/CCIML3M5N45HJLREAD677QPBHGTLEE72D5KKFAJAF2WCXHDCWU5DJMJX) |
+| Sun Reserve             | [`CAC64YEK3WKJ54A2GTU4XTDV6W2DH5KOIADBGJWTDAGWH75YID6WJ22P`](https://stellar.expert/explorer/testnet/contract/CAC64YEK3WKJ54A2GTU4XTDV6W2DH5KOIADBGJWTDAGWH75YID6WJ22P) |
+| Prediction market       | [`CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO`](https://stellar.expert/explorer/testnet/contract/CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO) |
+| Mandate registry        | [`CC33EVGMELBAKLZXRNPB3FAENVNWXGE5SBI36YYTDGSS4OXDFHXZ7S2X`](https://stellar.expert/explorer/testnet/contract/CC33EVGMELBAKLZXRNPB3FAENVNWXGE5SBI36YYTDGSS4OXDFHXZ7S2X) |
+| Rationale log           | [`CAOIXDYNW5BYSIE6DPPTMTKMV6TOZAHHQZP6ZNHAT6I6UREM74T6NG4T`](https://stellar.expert/explorer/testnet/contract/CAOIXDYNW5BYSIE6DPPTMTKMV6TOZAHHQZP6ZNHAT6I6UREM74T6NG4T) |
+| Oracle guard            | [`CCZKSG5MN5D444EY3J3WZED75GRGM4R4JGXRLWWUIXGAVYNLJIOTM5OZ`](https://stellar.expert/explorer/testnet/contract/CCZKSG5MN5D444EY3J3WZED75GRGM4R4JGXRLWWUIXGAVYNLJIOTM5OZ) |
+| Testnet USDC            | [`CBFIXKGN7UMG3ACMUEIQ2B3MSBPMEIXAX5LVJDW7ZRH6MTKV2H5TYBR6`](https://stellar.expert/explorer/testnet/contract/CBFIXKGN7UMG3ACMUEIQ2B3MSBPMEIXAX5LVJDW7ZRH6MTKV2H5TYBR6) |
+| Testnet yield source    | [`CCVVVLG3PWFBUQDO6IIUJJXH3KAANF4AVK5GB3INKGLK3PNW7NB7YUR3`](https://stellar.expert/explorer/testnet/contract/CCVVVLG3PWFBUQDO6IIUJJXH3KAANF4AVK5GB3INKGLK3PNW7NB7YUR3) |
+| Testnet oracle, primary | [`CAZM2PCXILDGOJ4DKCXINKCXKE2MSHECIARTXKXCZWCLRY4Z6S34DK6Z`](https://stellar.expert/explorer/testnet/contract/CAZM2PCXILDGOJ4DKCXINKCXKE2MSHECIARTXKXCZWCLRY4Z6S34DK6Z) |
+| Testnet oracle, backup  | [`CCXGO3IQXQBCCECCWDTYQW4QLUZ2YW7C6CISNWFI3EBKJL4VWHGHLHWR`](https://stellar.expert/explorer/testnet/contract/CCXGO3IQXQBCCECCWDTYQW4QLUZ2YW7C6CISNWFI3EBKJL4VWHGHLHWR) |
 
 ---
 
@@ -437,9 +437,9 @@ What is simulated on testnet:
 
 | Real interface               | Testnet stand-in                                                    |
 | ---------------------------- | ------------------------------------------------------------------- |
-| USDC (SEP-41)                | `mock_usdc` with a public faucet of 1,000 per hour                  |
-| Blend supply yield           | `mock_yield` at a fixed 5% APR                                      |
-| Reflector, RedStone (SEP-40) | Two `mock_oracle` contracts fed from CoinGecko by the feeder        |
+| USDC (SEP-41)                | Testnet USDC with a public faucet of 1,000 per hour                 |
+| Blend supply yield           | Testnet yield source at a fixed 5% APR                              |
+| Reflector, RedStone (SEP-40) | Two testnet SEP-40 oracles fed from CoinGecko by the feeder         |
 | Calendar days                | One vault day is 60 seconds, so a 90 day term matures in 90 minutes |
 
 All accounts in the evidence belong to the team. No revenue, profit or user numbers are claimed. Event history in the app covers the RPC retention window of about 7 days.
@@ -462,7 +462,7 @@ Not built yet:
 ## Deployment Checklist
 
 - [x] Vault, Sun Voucher, Reserve, Market, Mandate, Rationale and Oracle Guard on Stellar testnet
-- [x] Mock USDC, mock yield source and two mock SEP-40 oracles, linked and fed
+- [x] Testnet USDC, testnet yield source and two testnet SEP-40 oracles, linked and fed
 - [x] 48 contract tests covering all 13 contract errors and a full lifecycle
 - [x] Deposit, mandate, committed reasoning, agent prediction, settlement, payout, void and harvest on testnet
 - [x] Rejections for strike range, missing reasoning, mandate cap, agent withdrawal and early withdrawal
