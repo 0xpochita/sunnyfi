@@ -8,6 +8,7 @@ import type { Logo } from "../ui/brand-logo";
 import { CheckIcon, LoaderIcon, SparkleIcon } from "../ui/icons";
 import type { AgentCheck } from "./content";
 import { SunnyMascot } from "../ui/sunny-mascot";
+import { SunVoucher } from "../ui/sun-voucher";
 
 const STEP_DELAY_MS = 900;
 const WAVE_HEIGHTS = ["h-2", "h-4", "h-6", "h-3", "h-5", "h-2.5", "h-4"] as const;
@@ -199,8 +200,9 @@ export function AgentConsole({
           </span>
           <p className="mt-3 text-sm text-muted">Your Sun Vouchers are ready</p>
           <p
-            className={`text-6xl font-normal tracking-[-0.05em] text-ink tabular-nums transition-opacity ${running ? "opacity-30" : ""}`}
+            className={`flex items-center gap-3 text-6xl font-normal tracking-[-0.05em] text-ink tabular-nums transition-opacity ${running ? "opacity-30" : ""}`}
           >
+            <SunVoucher className="size-12" />
             {formatNumber(quote.vouchers, 2)}
           </p>
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">

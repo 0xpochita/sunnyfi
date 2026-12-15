@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { BrandLogo } from "../ui/brand-logo";
 import type { Logo } from "../ui/brand-logo";
+import { SunVoucher } from "../ui/sun-voucher";
 import { SunnyMascot } from "../ui/sunny-mascot";
 import { formatNumber, formatPercent } from "./format";
 import { TxLink } from "./tx-link";
@@ -142,7 +143,10 @@ export function StakeChat({
                   <dd className="text-muted">{formatNumber(apy * 100, 1)}% APY</dd>
                 </div>
                 <div className={rowStyle}>
-                  <dt className="text-ink">Sun Vouchers today</dt>
+                  <dt className="flex items-center gap-2 text-ink">
+                    <SunVoucher className="size-5" />
+                    Sun Vouchers today
+                  </dt>
                   <dd className="font-medium text-brand-600 tabular-nums">
                     {formatNumber(quote.vouchers)} SV
                   </dd>
@@ -238,7 +242,7 @@ export function StakeChat({
                 <SunnyMascot rays className="size-8 shrink-0" />
                 <div className="min-w-0 flex-1 space-y-2">
                   <p className="w-fit max-w-full rounded-3xl bg-ink/[0.05] px-4 py-2.5 text-[15px] leading-relaxed text-ink">
-                    Done. You have{" "}
+                    Done. You have <SunVoucher className="mx-0.5 inline size-4.5 align-[-3px]" />{" "}
                     <strong className="font-medium">
                       {formatNumber(stakedQuote.vouchers)} Sun Vouchers
                     </strong>{" "}

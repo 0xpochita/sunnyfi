@@ -5,6 +5,7 @@ import { formatDay, formatNumber, formatSigned } from "@/presentation/app/format
 import { PageIntro } from "@/presentation/app/kit";
 import { ListGroup, ListRow } from "@/presentation/app/list";
 import { SunnyMascot } from "@/presentation/ui/sunny-mascot";
+import { SunVoucher } from "@/presentation/ui/sun-voucher";
 
 export default async function HomePage() {
   const [account, agents, activity] = await Promise.all([
@@ -40,6 +41,7 @@ export default async function HomePage() {
             href="/app/stake"
           />
           <ListRow
+            leading={<SunVoucher className="size-8" />}
             label="Sun Vouchers"
             detail={`${account.vouchersInPlay} SV in play`}
             trailing={`${formatNumber(account.vouchers)} SV`}
