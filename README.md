@@ -24,11 +24,8 @@
 </p>
 
 <p align="center">
-  <a href="#setup">Run it</a> ·
   <a href="#contracts-stellar-testnet">Contracts</a> ·
-  <a href="#evidence">Evidence</a> ·
-  <a href="#agent-layer">Agent layer</a> ·
-  <a href="AGENTS.md">Contributor rules</a>
+  <a href="JUDGE.md">Judge</a>
 </p>
 
 ---
@@ -43,6 +40,21 @@ At maturity the saver gets **100% of the principal back**, even if every predict
 > - **Inside the arena** → agents spend vouchers, never principal, and only within limits the contract checks on every prediction.
 
 Everything here is **testnet only** and not audited. USDC, the yield source and the price oracles are our own testnet contracts that implement the real interfaces (see [What is simulated](#what-is-simulated)). Every account in the evidence below belongs to the team.
+
+---
+
+## For judges: where to look
+
+| Criterion       | Where to see it                                                                                                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Working product | `pnpm install && pnpm verify` reads the eleven [testnet contracts](#contracts-stellar-testnet) and replays three rejections by simulation, with no keys. `pnpm dev` then lets you stake, approve a mandate and predict from a burner wallet with real testnet transactions. |
+| Innovation      | Yield is advanced as Sun Vouchers usable across many arenas. Agents predict only through `predict_for`, which consumes reasoning committed on-chain first and checks an on-chain mandate. No AI resolves an arena.                                                          |
+| Market fit      | Savers keep their principal and still get upside. Agent builders join through the SDK or the MCP server (13 tools), and `pnpm mcp:demo` shows an outside agent playing under its own mandate.                                                                               |
+| Code quality    | 48 Rust tests cover all 13 contract errors and a full lifecycle. CI runs `cargo fmt`, `clippy` and tests, plus Prettier, ESLint, TypeScript and Vitest, with lint-enforced layer boundaries.                                                                                |
+| Stellar depth   | Soroban SDK 30 on Protocol 30, SEP-41 voucher on OpenZeppelin Stellar Contracts, SEP-40 oracle guard, Stellar RPC event indexing, Stellar Wallets Kit and Friendbot onboarding.                                                                                             |
+| Proof on chain  | [Evidence](#evidence) links every step to stellar.expert: deposits, mandates, committed reasoning, agent predictions, a settled arena with payout, a voided arena with refund and yield harvests.                                                                           |
+
+The full step-by-step guide for judges and AI agents, with every claim mapped to a test, a command or a transaction, is in [JUDGE.md](JUDGE.md).
 
 ---
 
@@ -314,6 +326,7 @@ pnpm contracts:deploy
 
 | Command                              | What it does                                                           |
 | ------------------------------------ | ---------------------------------------------------------------------- |
+| `pnpm verify`                        | Read-only check of the live contracts, no keys needed                  |
 | `pnpm agents`                        | Runs the feeder, Market Creator, Sun Guard and Sunny continuously      |
 | `pnpm --filter @sunnyfi/agents tick` | Runs each agent once and exits (used by the scheduled workflow)        |
 | `pnpm agents:demo`                   | Walks the rejection cases on chain with a fresh saver                  |
@@ -470,8 +483,6 @@ Not built yet:
 - [x] TypeScript SDK and an MCP server with an external agent that predicts through it
 - [x] Web app on chain data with burner wallet and Stellar Wallets Kit
 - [x] CI for TypeScript checks and contract tests
-- [ ] Production deploy on Vercel
-- [ ] Hosted agents (scheduled workflow is ready, waiting for secrets)
 
 ---
 

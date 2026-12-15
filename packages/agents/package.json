@@ -12,7 +12,8 @@
     "demo": "tsx --env-file-if-exists=../../.env.local src/demo.ts",
     "oracle": "tsx --env-file-if-exists=../../.env.local src/oracle-cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify": "tsx src/verify.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
