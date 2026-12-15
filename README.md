@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="https://sunnyfi.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo on Vercel" /></a>
+  <a href="https://youtu.be/9zyrCbOLOkI"><img src="https://img.shields.io/badge/Demo_Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video on YouTube" /></a>
   <a href="https://stellar.expert/explorer/testnet/contract/CCT2T4J7O7REJQHRW5QCF5L7U7C6VWN5NNTMTWPKGSCNOWNN6KT7BFNO"><img src="https://img.shields.io/badge/Stellar-Testnet-000000?style=for-the-badge&logo=stellar&logoColor=white" alt="Stellar testnet" /></a>
   <img src="https://img.shields.io/badge/Soroban-SDK_30-F2682C?style=for-the-badge" alt="Soroban SDK 30" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
@@ -27,6 +28,10 @@
 <p align="center">
   <a href="#contracts-stellar-testnet">Contracts</a> ·
   <a href="JUDGE.md">Judge</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/9zyrCbOLOkI"><img src="https://img.youtube.com/vi/9zyrCbOLOkI/hqdefault.jpg" alt="Watch the Sunnyfi demo video" width="720" /></a>
 </p>
 
 ---
