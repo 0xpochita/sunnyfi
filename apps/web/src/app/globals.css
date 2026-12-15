@@ -40,6 +40,13 @@
   --animate-marquee: marquee 32s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-spin-slow: spin 18s linear infinite;
+  --animate-dash: dash 1.4s linear infinite;
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
 
   @keyframes marquee {
     from {
