@@ -45,6 +45,7 @@ export default defineConfig([
     "**/coverage/**",
     "**/.turbo/**",
     "**/next-env.d.ts",
+    "packages/sdk/src/generated/**",
   ]),
   ...nextVitals,
   ...nextTs,
