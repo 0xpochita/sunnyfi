@@ -87,6 +87,8 @@ Reference implementations: the `health` feature (`/api/health`) for the full cor
 - Every section starts with `SectionHeading` (pill eyebrow + title + description). Sections alternate `bg-white` / `bg-surface`.
 - `ButtonLink` variants: `primary`, `secondary` (soft gray pill), `ghost` (white pill), `dark`.
 - Sunny the sun mascot (`SunnyMascot`) is the brand character: logo, agent avatars and console.
+- The main app (`/app`) is chat-first and calm, in the spirit of Grok Bot: a centered single column, `ListGroup` / `ListRow` grouped lists, `Message` bubbles for agents, and one composer or action bar per page. No metric card grids, no dashboard trays, no nested cards.
+- Every non-user agent uses its sticker avatar from `AgentBadge`. Your own agent is always Sunny.
 - Copy avoids gambling language: say predict, prediction, pick, pool. Never bet, wager, odds or gamble.
 - Never use em dashes (U+2014) anywhere: copy, titles, metadata or code. Use a period, comma, colon or middle dot (·) instead.
 

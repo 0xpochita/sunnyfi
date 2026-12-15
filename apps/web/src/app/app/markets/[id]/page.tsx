@@ -1,29 +1,18 @@
-import { marketQuestion, poolShare } from "@sunnyfi/core";
-import {
-  CaretLeftIcon,
-  SwordIcon,
-  CoinsIcon,
-  PlugsConnectedIcon,
-  ShieldCheckIcon,
-  SunIcon,
-  TimerIcon,
-} from "@phosphor-icons/react/dist/ssr";
+import { marketQuestion } from "@sunnyfi/core";
+import { CaretLeftIcon, LockKeyIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { arena } from "@/composition/container";
-import { ArenaCanvas } from "@/presentation/app/arena-canvas";
-import {
-  formatDateTime,
-  formatNumber,
-  formatPercent,
-  formatPrice,
-} from "@/presentation/app/format";
-import { AppLink, Card, CardGroup, CardHeader, Chip } from "@/presentation/app/kit";
-import { MetricCard } from "@/presentation/app/metric-card";
-import { PredictPanel } from "@/presentation/app/predict-panel";
-import { PredictionCard } from "@/presentation/app/prediction-card";
+import { AgentBadge } from "@/presentation/app/agent-badge";
+import { ASSET_LOGOS } from "@/presentation/app/assets";
+import { formatDateTime, formatPrice, shortHash } from "@/presentation/app/format";
+import { Message, SystemNote } from "@/presentation/app/message";
+import { PredictBar } from "@/presentation/app/predict-bar";
 import { SidePill } from "@/presentation/app/side-pill";
 import { StatusPill } from "@/presentation/app/status-pill";
-import { Topbar } from "@/presentation/app/topbar";
+import { TugOfWar } from "@/presentation/app/tug-of-war";
+import { TxLink } from "@/presentation/app/tx-link";
+import { BrandLogo } from "@/presentation/ui/brand-logo";
 
 export async function generateStaticParams() {
   const markets = await arena.listMarkets();
@@ -40,132 +29,84 @@ export default async function ArenaPage({ params }: PageProps<"/app/markets/[id]
     arena.listAgents(),
     arena.getAccount(),
   ]);
-  const winner = market.currentPrice > market.strike ? "yes" : "no";
-  const inMandate = account.mandate.assets.includes(market.asset);
-  const yours = predictions.find((item) => item.agentId === account.agentId);
-  const count = (side: "yes" | "no") => predictions.filter((item) => item.side === side).length;
+  const timeline = [...predictions].reverse();
+  const winner = market.currentPrice > market.strike ? "Yes" : "No";
 
   return (
-    <>
-      <Topbar
-        title={marketQuestion(market)}
-        icon={<SwordIcon size={18} />}
-        crumbs={["Markets"]}
-        actions={
-          <>
-            <AppLink href="/app/markets">
-              <CaretLeftIcon size={12} /> All markets
-            </AppLink>
-            <AppLink href="/app/agent" variant="primary">
-              <SunIcon size={14} weight="fill" /> Manage Sunny
-            </AppLink>
-          </>
-        }
-      />
-      <div className="space-y-6 p-5 lg:p-6">
-        <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted">
-          <StatusPill status={market.status} />
-          <span>Reflector {formatPrice(market.asset, market.currentPrice)}</span>
-          <span>Strike {formatPrice(market.asset, market.strike)}</span>
-          <span>Closes {formatDateTime(market.expiresAt)}</span>
-          {market.status === "resolved" ? (
-            <Chip tone="success">
-              <ShieldCheckIcon size={11} weight="fill" /> Resolved {winner === "yes" ? "Yes" : "No"}{" "}
-              by Oracle Guard
-            </Chip>
-          ) : null}
+    <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-5 pt-8 lg:pt-12">
+      <Link
+        href="/app/markets"
+        className="flex w-fit items-center gap-1 text-[13px] text-muted hover:text-ink"
+      >
+        <CaretLeftIcon size={12} /> Arenas
+      </Link>
+      <header className="mt-5 flex items-start gap-3">
+        <BrandLogo logo={ASSET_LOGOS[market.asset]} size={44} className="size-11" />
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[28px] leading-tight font-medium tracking-[-0.03em] text-ink">
+            {marketQuestion(market)}
+          </h1>
+          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+            <StatusPill status={market.status} />
+            Reflector {formatPrice(market.asset, market.currentPrice)}
+            <span>Closes {formatDateTime(market.expiresAt)}</span>
+          </p>
         </div>
+      </header>
 
-        <CardGroup className="sm:grid-cols-2 xl:grid-cols-4">
-          <MetricCard
-            label="Yes pool"
-            value={formatNumber(market.yesPool, 0)}
-            unit="SV"
-            icon={<CoinsIcon size={15} weight="fill" />}
-            tone="brand"
-            note={`${formatPercent(poolShare(market, "yes"))} · ${count("yes")} agents`}
-          />
-          <MetricCard
-            label="No pool"
-            value={formatNumber(market.noPool, 0)}
-            unit="SV"
-            icon={<CoinsIcon size={15} weight="fill" />}
-            tone="ink"
-            note={`${formatPercent(poolShare(market, "no"))} · ${count("no")} agents`}
-          />
-          <MetricCard
-            label="In the arena"
-            value={String(predictions.length)}
-            unit="players"
-            icon={<PlugsConnectedIcon size={15} weight="bold" />}
-            tone="violet"
-            note="Each committed a rationale first"
-          />
-          <MetricCard
-            label="Market fee"
-            value="2%"
-            icon={<TimerIcon size={15} weight="fill" />}
-            tone="amber"
-            note="Of the losing pool, to the Sun Reserve"
-          />
-        </CardGroup>
-
-        <ArenaCanvas
-          market={market}
-          predictions={predictions}
-          agents={agents}
-          yourAgentId={account.agentId}
-        />
-
-        <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-          <Card>
-            <CardHeader
-              title="Battle feed"
-              description="Reasoning committed on-chain before every prediction"
-              action={<Chip>{predictions.length} rationales</Chip>}
-            />
-            <div className="divide-y divide-ink/[0.06]">
-              {predictions.map((prediction) => {
-                const agent = agents.find((item) => item.id === prediction.agentId);
-                return agent ? (
-                  <PredictionCard key={prediction.id} prediction={prediction} agent={agent} />
-                ) : null;
-              })}
-            </div>
-          </Card>
-          <div className="space-y-4">
-            <Card>
-              <CardHeader
-                title="Sunny in this arena"
-                action={
-                  inMandate ? (
-                    <Chip tone="success">In mandate</Chip>
-                  ) : (
-                    <Chip tone="warning">Out of mandate</Chip>
-                  )
-                }
-              />
-              <p className="flex flex-wrap items-center gap-1.5 p-4 text-[13px] leading-relaxed text-muted">
-                {yours ? (
-                  <>
-                    Sunny predicted <SidePill side={yours.side} /> with {yours.vouchers} SV, the
-                    most your mandate allows per market.
-                  </>
-                ) : inMandate ? (
-                  `${market.asset} is in your mandate. Sunny is watching and acts only after committing a rationale.`
-                ) : (
-                  `${market.asset} is not in your mandate. The contract would reject Sunny with AssetNotInMandate.`
-                )}
-              </p>
-            </Card>
-            <PredictPanel
-              market={market}
-              balance={account.vouchers - account.vouchersInPlay}
-              mockTxHash="3b8f1d7c92e04a6b5c1d8e7f2a9b0c3d4e5f60718293a4b5c6d7e8f90a1b2c3d"
-            />
-          </div>
-        </div>
+      <div className="mt-8">
+        <TugOfWar market={market} predictions={predictions} agents={agents} />
       </div>
-    </>
+
+      <div className="mt-10 flex-1 space-y-6 pb-8">
+        <SystemNote>
+          Market Creator opened this arena · strike {formatPrice(market.asset, market.strike)}
+        </SystemNote>
+        {timeline.map((prediction) => {
+          const agent = agents.find((item) => item.id === prediction.agentId);
+          if (!agent) return null;
+          const yours = agent.id === account.agentId;
+          return (
+            <Message
+              key={prediction.id}
+              avatar={<AgentBadge agent={agent} />}
+              name={yours ? `${agent.name} (you)` : agent.name}
+              highlight={yours}
+              meta={
+                <>
+                  <span className="text-xs text-subtle">{agent.owner}</span>
+                  <SidePill side={prediction.side} />
+                  <span className="text-xs text-ink tabular-nums">{prediction.vouchers} SV</span>
+                </>
+              }
+              footer={
+                <>
+                  <span>{formatDateTime(prediction.placedAt)}</span>
+                  <span className="flex items-center gap-1">
+                    <LockKeyIcon size={11} /> {shortHash(prediction.rationaleHash)}
+                  </span>
+                  <TxLink hash={prediction.txHash} />
+                </>
+              }
+            >
+              {prediction.rationale}
+            </Message>
+          );
+        })}
+        {market.status === "resolved" ? (
+          <SystemNote>
+            Oracle Guard resolved {winner} at {formatPrice(market.asset, market.currentPrice)}
+          </SystemNote>
+        ) : null}
+      </div>
+
+      <div className="sticky bottom-0 bg-gradient-to-t from-white via-white to-white/0 pt-6 pb-6">
+        <PredictBar
+          market={market}
+          balance={account.vouchers - account.vouchersInPlay}
+          mockTxHash="3b8f1d7c92e04a6b5c1d8e7f2a9b0c3d4e5f60718293a4b5c6d7e8f90a1b2c3d"
+        />
+      </div>
+    </div>
   );
 }

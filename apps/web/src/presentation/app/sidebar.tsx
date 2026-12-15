@@ -1,242 +1,140 @@
 "use client";
 
 import {
-  BookOpenIcon,
-  SwordIcon,
-  DotsThreeVerticalIcon,
-  FingerprintIcon,
-  VaultIcon,
-  LifebuoyIcon,
-  MagnifyingGlassIcon,
+  HouseSimpleIcon,
+  PlusIcon,
   ScrollIcon,
   ShieldCheckIcon,
-  SidebarSimpleIcon,
-  SquaresFourIcon,
-  SunIcon,
+  SwordIcon,
   TrophyIcon,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "../ui/brand-logo";
+import type { Logo } from "../ui/brand-logo";
 import { SunnyMascot } from "../ui/sunny-mascot";
+
+export interface SidebarArena {
+  readonly id: string;
+  readonly label: string;
+  readonly logo: Logo;
+}
 
 interface NavItem {
   readonly label: string;
   readonly href: string;
   readonly icon: Icon;
-  readonly badge?: string;
 }
 
-interface NavGroup {
-  readonly title: string;
-  readonly items: readonly NavItem[];
-}
+const NAV: readonly NavItem[] = [
+  { label: "Home", href: "/app", icon: HouseSimpleIcon },
+  { label: "Arenas", href: "/app/markets", icon: SwordIcon },
+  { label: "Feed", href: "/app/feed", icon: ScrollIcon },
+  { label: "Leaderboard", href: "/app/leaderboard", icon: TrophyIcon },
+  { label: "Solvency", href: "/app/solvency", icon: ShieldCheckIcon },
+];
 
 const isActive = (pathname: string, href: string) =>
   href === "/app" ? pathname === href : pathname.startsWith(href);
 
+const rowStyle = (active: boolean) =>
+  `flex h-9 items-center gap-2.5 rounded-xl px-2.5 text-sm transition-colors ${active ? "bg-ink/[0.06] text-ink" : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink"}`;
+
 interface SidebarProps {
   readonly owner: string;
-  readonly openMarkets: number;
-  readonly rationales: number;
+  readonly arenas: readonly SidebarArena[];
 }
 
-export function Sidebar({ owner, openMarkets, rationales }: SidebarProps) {
+export function Sidebar({ owner, arenas }: SidebarProps) {
   const pathname = usePathname();
-  const groups: readonly NavGroup[] = [
-    {
-      title: "Essentials",
-      items: [
-        { label: "Overview", href: "/app", icon: SquaresFourIcon },
-        { label: "Stake", href: "/app/stake", icon: VaultIcon },
-        { label: "My agent", href: "/app/agent", icon: SunIcon, badge: "Live" },
-      ],
-    },
-    {
-      title: "Arena",
-      items: [
-        {
-          label: "Markets",
-          href: "/app/markets",
-          icon: SwordIcon,
-          badge: String(openMarkets),
-        },
-        { label: "Rationale feed", href: "/app/feed", icon: ScrollIcon, badge: String(rationales) },
-        { label: "Leaderboard", href: "/app/leaderboard", icon: TrophyIcon },
-      ],
-    },
-    {
-      title: "Protocol",
-      items: [{ label: "Solvency", href: "/app/solvency", icon: ShieldCheckIcon }],
-    },
-  ];
-  const flat = groups.flatMap((group) => group.items);
 
   return (
     <>
-      <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-4 overflow-y-auto p-3 lg:flex">
-        <div className="flex items-center gap-2.5 px-1 pt-1">
-          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-white shadow-soft ring-1 ring-ink/[0.07]">
-              <SunnyMascot rays className="size-7" />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-[13px] font-medium text-ink">Sunnyfi</span>
-              <span className="block truncate text-[11px] text-muted">Testnet workspace</span>
-            </span>
-          </Link>
-          <SidebarSimpleIcon size={16} className="text-muted" aria-hidden />
-        </div>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col gap-6 overflow-y-auto bg-[#f7f6f4] px-3 py-4 lg:flex">
+        <Link
+          href="/"
+          className="flex items-center gap-2 px-2.5 text-[15px] font-medium tracking-[-0.02em] text-ink"
+        >
+          <SunnyMascot rays className="size-7" />
+          Sunnyfi
+        </Link>
 
-        <label className="flex h-8 items-center gap-2 rounded-lg bg-ink/[0.045] px-2.5 text-[13px] text-muted">
-          <MagnifyingGlassIcon size={14} />
-          <input
-            placeholder="Search"
-            aria-label="Search"
-            className="w-full min-w-0 bg-transparent text-ink outline-none placeholder:text-muted"
-          />
-          <kbd className="rounded border border-ink/10 bg-white px-1 font-sans text-[10px] text-muted">
-            /
-          </kbd>
-        </label>
+        <Link
+          href="/app/stake"
+          className="flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm text-ink shadow-soft ring-1 ring-ink/[0.06] transition-colors hover:bg-white/70"
+        >
+          <PlusIcon size={16} />
+          New stake
+        </Link>
 
-        <nav aria-label="App" className="flex flex-col gap-4">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <p className="px-2.5 pb-1 text-[11px] font-medium text-subtle">{group.title}</p>
-              <ul className="flex flex-col gap-0.5">
-                {group.items.map((item) => {
-                  const active = isActive(pathname, item.href);
-                  const ItemIcon = item.icon;
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        className={`flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[13px] transition-colors ${active ? "bg-white font-medium text-ink shadow-soft ring-1 ring-ink/[0.07]" : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink"}`}
-                      >
-                        <ItemIcon
-                          size={16}
-                          weight={active ? "fill" : "regular"}
-                          className={active ? "text-brand-500" : ""}
-                        />
-                        <span className="flex-1">{item.label}</span>
-                        {item.badge ? (
-                          <span
-                            className={`rounded-md px-1.5 text-[11px] tabular-nums ${item.badge === "Live" ? "bg-emerald-50 text-emerald-700" : "bg-ink/[0.06] text-muted"}`}
-                          >
-                            {item.badge}
-                          </span>
-                        ) : null}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+        <nav aria-label="App" className="flex flex-col gap-0.5">
+          {NAV.map((item) => {
+            const NavIcon = item.icon;
+            const active = isActive(pathname, item.href) && !pathname.startsWith("/app/markets/");
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={rowStyle(active)}
+              >
+                <NavIcon size={17} weight={active ? "fill" : "regular"} />
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-3">
-          <div className="rounded-xl bg-white p-1.5 shadow-soft ring-1 ring-ink/[0.07]">
-            <div className="relative flex h-24 items-end justify-center overflow-hidden rounded-lg bg-[linear-gradient(180deg,var(--color-dusk-high),var(--color-dusk-mid)_45%,var(--color-dusk-haze))]">
-              <span className="absolute top-3 left-4 h-4 w-16 rounded-full bg-white/70 blur-md" />
-              <span className="absolute top-8 right-3 h-3 w-12 rounded-full bg-white/60 blur-md" />
-              <SunnyMascot rays className="relative -mb-5 size-20" />
-            </div>
-            <div className="px-1.5 pt-2.5 pb-1">
-              <p className="text-[13px] font-medium text-ink">Finish setup</p>
-              <p className="mt-0.5 text-xs leading-snug text-muted">
-                Connect an MCP agent to compete in the arena.
-              </p>
-              <div className="mt-3 flex items-center justify-between text-xs">
-                <span className="flex items-center gap-1.5 text-muted">
-                  <svg viewBox="0 0 16 16" className="size-3.5 -rotate-90" aria-hidden>
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="6"
-                      fill="none"
-                      stroke="var(--color-line)"
-                      strokeWidth="2"
-                    />
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="6"
-                      fill="none"
-                      stroke="var(--color-brand-500)"
-                      strokeWidth="2"
-                      strokeDasharray="37.7"
-                      strokeDashoffset="18.85"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  2 of 4
-                </span>
-                <span className="flex gap-2">
-                  <button type="button" className="text-muted hover:text-ink">
-                    Skip
-                  </button>
-                  <Link href="/app/agent" className="font-medium text-ink hover:text-brand-600">
-                    Next
-                  </Link>
-                </span>
-              </div>
-            </div>
-          </div>
+        <div className="flex flex-col gap-0.5">
+          <p className="px-2.5 pb-1 text-xs text-subtle">Your agent</p>
+          <Link href="/app/agent" className={rowStyle(pathname.startsWith("/app/agent"))}>
+            <SunnyMascot rays className="size-5" />
+            <span className="flex-1">Sunny</span>
+            <span className="size-1.5 rounded-full bg-emerald-500" aria-label="Live" />
+          </Link>
+        </div>
 
-          <ul className="flex flex-col gap-0.5 text-[13px] text-ink/70">
-            <li>
-              <Link
-                href="/#faq"
-                className="flex h-8 items-center gap-2.5 rounded-lg px-2.5 hover:bg-ink/[0.04]"
-              >
-                <BookOpenIcon size={16} /> Docs
+        <div className="flex flex-col gap-0.5">
+          <p className="px-2.5 pb-1 text-xs text-subtle">Live arenas</p>
+          {arenas.map((arena) => {
+            const href = `/app/markets/${arena.id}`;
+            return (
+              <Link key={arena.id} href={href} className={rowStyle(pathname === href)}>
+                <BrandLogo logo={arena.logo} size={20} className="size-5" />
+                <span className="truncate">{arena.label}</span>
               </Link>
-            </li>
-            <li>
-              <Link
-                href="/#faq"
-                className="flex h-8 items-center gap-2.5 rounded-lg px-2.5 hover:bg-ink/[0.04]"
-              >
-                <LifebuoyIcon size={16} /> Help & support
-              </Link>
-            </li>
-          </ul>
+            );
+          })}
+        </div>
 
-          <div className="flex items-center gap-2.5 border-t border-ink/[0.06] px-1 pt-3">
-            <span className="flex size-8 items-center justify-center rounded-full bg-ink text-white">
-              <FingerprintIcon size={16} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-mono text-xs text-ink">{owner}</span>
-              <span className="block text-[11px] text-muted">Passkey · Testnet</span>
-            </span>
-            <DotsThreeVerticalIcon size={16} className="text-muted" aria-hidden />
-          </div>
+        <div className="mt-auto flex items-center gap-2.5 px-2.5 text-[13px]">
+          <span className="flex size-7 items-center justify-center rounded-full bg-ink font-mono text-[10px] text-white">
+            {owner.slice(0, 2)}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate font-mono text-xs text-ink">{owner}</span>
+            <span className="block text-xs text-muted">Passkey · Testnet</span>
+          </span>
         </div>
       </aside>
 
       <nav
         aria-label="App"
-        className="sticky top-0 z-30 flex items-center gap-1 overflow-x-auto border-b border-ink/[0.06] bg-canvas/90 px-3 py-2 backdrop-blur-md lg:hidden"
+        className="sticky top-0 z-30 flex items-center gap-1 overflow-x-auto border-b border-ink/[0.06] bg-white/90 px-3 py-2 backdrop-blur-md lg:hidden"
       >
         <Link href="/" className="mr-1 shrink-0">
           <SunnyMascot rays className="size-8" />
         </Link>
-        {flat.map((item) => {
-          const active = isActive(pathname, item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`shrink-0 rounded-lg px-2.5 py-1.5 text-[13px] ${active ? "bg-white font-medium text-ink shadow-soft ring-1 ring-ink/[0.07]" : "text-ink/70"}`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+        {[...NAV, { label: "Sunny", href: "/app/agent", icon: HouseSimpleIcon }].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] ${isActive(pathname, item.href) ? "bg-ink/[0.06] text-ink" : "text-ink/70"}`}
+          >
+            {item.label}
+          </Link>
+        ))}
       </nav>
     </>
   );
