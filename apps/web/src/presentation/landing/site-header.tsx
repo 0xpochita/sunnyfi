@@ -1,35 +1,12 @@
 "use client";
 
-import {
-  SwordIcon,
-  FileTsIcon,
-  GaugeIcon,
-  VaultIcon,
-  PlantIcon,
-  PlugsConnectedIcon,
-  ShieldCheckIcon,
-  SunIcon,
-} from "@phosphor-icons/react";
-import type { Icon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronRightIcon } from "../ui/icons";
 import { SunnyMascot } from "../ui/sunny-mascot";
-import { NAV_LINKS, NAV_MENU } from "./content";
-import type { NavIcon } from "./content";
+import { NAV_LINKS } from "./content";
+import { ProductMenu } from "./product-menu";
 
 const SCROLL_THRESHOLD = 24;
-
-const NAV_ICONS: Record<NavIcon, Icon> = {
-  stake: VaultIcon,
-  agent: SunIcon,
-  markets: SwordIcon,
-  reserves: ShieldCheckIcon,
-  sdk: FileTsIcon,
-  mcp: PlugsConnectedIcon,
-  oracle: GaugeIcon,
-  yield: PlantIcon,
-};
 
 const MORPH = "transition-all duration-500 ease-out-expo motion-reduce:transition-none";
 
@@ -72,74 +49,7 @@ export function SiteHeader() {
             aria-label="Main"
             className={`mx-auto hidden items-center gap-0.5 px-4 text-sm md:flex ${MORPH}`}
           >
-            <div className="group">
-              <button
-                type="button"
-                aria-haspopup="true"
-                className={`flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors ${linkTone}`}
-              >
-                Product
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden
-                  className="size-3.5 transition-transform duration-300 group-focus-within:rotate-180 group-hover:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-              <div className="invisible absolute top-full left-1/2 w-[52rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-300 ease-out-expo group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                <div className="grid grid-cols-[1fr_1fr_0.85fr] gap-1 rounded-[1.75rem] bg-white p-2 shadow-[0_24px_60px_-20px_rgb(90_40_10/0.35)] ring-1 ring-ink/[0.06]">
-                  {NAV_MENU.map((group) => (
-                    <div key={group.title} className="p-2">
-                      <p className="px-2.5 pb-2 text-xs text-subtle">{group.title}</p>
-                      <ul>
-                        {group.links.map((link) => {
-                          const LinkIcon = NAV_ICONS[link.icon];
-                          return (
-                            <li key={link.label}>
-                              <Link
-                                href={link.href}
-                                className="group/item flex items-start gap-3 rounded-2xl px-2.5 py-2 transition-colors hover:bg-surface"
-                              >
-                                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface text-brand-500 ring-1 ring-ink/[0.05] transition-colors group-hover/item:bg-white">
-                                  <LinkIcon size={18} weight="duotone" />
-                                </span>
-                                <span>
-                                  <span className="block text-sm text-ink">{link.label}</span>
-                                  <span className="block text-xs whitespace-nowrap text-muted">
-                                    {link.description}
-                                  </span>
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  ))}
-                  <Link
-                    href="/app/stake"
-                    className="relative isolate flex flex-col overflow-hidden rounded-[1.4rem] bg-surface p-4 text-left"
-                  >
-                    <span className="relative z-10 text-sm text-ink">Try it on testnet</span>
-                    <span className="relative z-10 mt-1 text-xs leading-relaxed text-muted">
-                      Stake test USDC and watch Sunny work.
-                    </span>
-                    <span className="relative z-10 mt-auto flex items-center gap-1 pt-20 text-xs font-medium text-ink">
-                      Launch app <ChevronRightIcon className="size-3" />
-                    </span>
-                    <span
-                      aria-hidden
-                      className="absolute -right-6 -bottom-10 aspect-square w-28 animate-rise rounded-full bg-[radial-gradient(circle_at_50%_30%,#fff3e0_0px,#ffc98f_14px,#ff9a52_34px,#f2682c_60px)] shadow-[0_0_40px_10px_rgb(255_170_90/0.45)]"
-                    />
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <ProductMenu linkTone={linkTone} />
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
