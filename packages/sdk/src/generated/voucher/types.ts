@@ -1,38 +1,39 @@
 // @ts-nocheck
-import type {Address} from '@stellar/stellar-sdk';
+import type { Address } from "@stellar/stellar-sdk";
 
-    /**
+/**
  * Error Enum: Error
  */
 export const Error = {
-  1 : { message: "EarlyWithdrawal" },
-  2 : { message: "InsufficientVouchers" },
-  3 : { message: "CoverageTooLow" },
-  4 : { message: "StalePrice" },
-  5 : { message: "PriceDeviation" },
-  6 : { message: "CircuitBreaker" },
-  7 : { message: "MandateExceeded" },
-  8 : { message: "MandateRevoked" },
-  9 : { message: "BettingClosed" },
-  10 : { message: "AssetNotInMandate" },
-  11 : { message: "MissingRationale" },
-  12 : { message: "AgentNotAllowed" },
-  13 : { message: "MarketNotResolvable" },
-  100 : { message: "Unauthorized" },
-  101 : { message: "InvalidAmount" },
-  102 : { message: "NotFound" },
-  103 : { message: "InvalidTerm" },
-  104 : { message: "NotMatured" },
-  105 : { message: "Paused" },
-  106 : { message: "NoPrice" },
-  107 : { message: "TooEarly" },
-  108 : { message: "NothingToClaim" },
-  109 : { message: "TransferRestricted" },
-  110 : { message: "FaucetCooldown" },
-  111 : { message: "InvalidMandate" },
-  112 : { message: "NotLinked" },
-  113 : { message: "AlreadyClosed" }
-}
+  1: { message: "EarlyWithdrawal" },
+  2: { message: "InsufficientVouchers" },
+  3: { message: "CoverageTooLow" },
+  4: { message: "StalePrice" },
+  5: { message: "PriceDeviation" },
+  6: { message: "CircuitBreaker" },
+  7: { message: "MandateExceeded" },
+  8: { message: "MandateRevoked" },
+  9: { message: "BettingClosed" },
+  10: { message: "AssetNotInMandate" },
+  11: { message: "MissingRationale" },
+  12: { message: "AgentNotAllowed" },
+  13: { message: "MarketNotResolvable" },
+  100: { message: "Unauthorized" },
+  101: { message: "InvalidAmount" },
+  102: { message: "NotFound" },
+  103: { message: "InvalidTerm" },
+  104: { message: "NotMatured" },
+  105: { message: "Paused" },
+  106: { message: "NoPrice" },
+  107: { message: "TooEarly" },
+  108: { message: "NothingToClaim" },
+  109: { message: "TransferRestricted" },
+  110: { message: "FaucetCooldown" },
+  111: { message: "InvalidMandate" },
+  112: { message: "NotLinked" },
+  113: { message: "AlreadyClosed" },
+  114: { message: "InvalidRationale" },
+};
 
 /**
  * Event emitted when tokens are minted.
@@ -104,67 +105,67 @@ export const FungibleTokenError = {
    * Indicates an error related to the current balance of account from which
    * tokens are expected to be transferred.
    */
-  100 : { message: "InsufficientBalance" },
+  100: { message: "InsufficientBalance" },
   /**
    * Indicates a failure with the allowance mechanism when a given spender
    * doesn't have enough allowance.
    */
-  101 : { message: "InsufficientAllowance" },
+  101: { message: "InsufficientAllowance" },
   /**
    * Indicates an invalid value for `live_until_ledger` when setting an
    * allowance.
    */
-  102 : { message: "InvalidLiveUntilLedger" },
+  102: { message: "InvalidLiveUntilLedger" },
   /**
    * Indicates an error when an input that must be >= 0
    */
-  103 : { message: "LessThanZero" },
+  103: { message: "LessThanZero" },
   /**
    * Indicates an overflow or underflow in an arithmetic operation
    */
-  104 : { message: "MathOverflow" },
+  104: { message: "MathOverflow" },
   /**
    * Indicates access to uninitialized metadata
    */
-  105 : { message: "UnsetMetadata" },
+  105: { message: "UnsetMetadata" },
   /**
    * Indicates that the operation would have caused `total_supply` to exceed
    * the `cap`.
    */
-  106 : { message: "ExceededCap" },
+  106: { message: "ExceededCap" },
   /**
    * Indicates the supplied `cap` is not a valid cap value.
    */
-  107 : { message: "InvalidCap" },
+  107: { message: "InvalidCap" },
   /**
    * Indicates the Cap was not set.
    */
-  108 : { message: "CapNotSet" },
+  108: { message: "CapNotSet" },
   /**
    * Indicates the SAC address was not set.
    */
-  109 : { message: "SACNotSet" },
+  109: { message: "SACNotSet" },
   /**
    * Indicates a SAC address different than expected.
    */
-  110 : { message: "SACAddressMismatch" },
+  110: { message: "SACAddressMismatch" },
   /**
    * Indicates a missing function parameter in the SAC contract context.
    */
-  111 : { message: "SACMissingFnParam" },
+  111: { message: "SACMissingFnParam" },
   /**
    * Indicates an invalid function parameter in the SAC contract context.
    */
-  112 : { message: "SACInvalidFnParam" },
+  112: { message: "SACInvalidFnParam" },
   /**
    * The user is not allowed to perform this operation
    */
-  113 : { message: "UserNotAllowed" },
+  113: { message: "UserNotAllowed" },
   /**
    * The user is blocked and cannot perform this operation
    */
-  114 : { message: "UserBlocked" }
-}
+  114: { message: "UserBlocked" },
+};
 
 /**
  * Event emitted when tokens are burned.
@@ -176,5 +177,5 @@ export interface BurnEvent {
     amount?: bigint;
   };
 }
-    export type ContractEvent = MintEvent | ApproveEvent | TransferEvent | MuxedTransferEvent | BurnEvent;
-    
+export type ContractEvent =
+  MintEvent | ApproveEvent | TransferEvent | MuxedTransferEvent | BurnEvent;

@@ -171,9 +171,8 @@ export const createSunnyfi = ({ network = TESTNET, signer }: SunnyfiOptions = {}
       send(await mandate.set({ owner: me(), agent, mandate: limits })),
     revokeMandate: async (agent: string) => send(await mandate.revoke({ owner: me(), agent })),
     commitRationale: async (text: string) => {
-      const digest = rationaleHash(text);
-      const receipt = await send(await rationale.commit({ agent: me(), hash: digest }));
-      return { ...receipt, value: digest };
+      const receipt = await send(await rationale.commit({ agent: me(), text }));
+      return { ...receipt, value: rationaleHash(text) };
     },
     predict: async (marketId: bigint, side: Side, amount: bigint) =>
       send(await market.predict({ from: me(), market_id: marketId, side, amount })),
@@ -195,16 +194,15 @@ export const createSunnyfi = ({ network = TESTNET, signer }: SunnyfiOptions = {}
     claim: async (marketId: bigint, owner?: string) =>
       send(await market.claim({ market_id: marketId, owner: owner ?? me() })),
     pauseNew: async () => send(await market.pause_new({ caller: me() })),
-    setPrice: async (
+    setPrices: async (
       source: "primary" | "backup",
-      asset: string,
-      price: bigint,
+      prices: ReadonlyMap<string, bigint>,
       timestamp: bigint,
     ) =>
       send(
-        await (source === "primary" ? oracle : backupOracle).set_price({
-          asset: { tag: "Other", values: [asset] },
-          price,
+        await (source === "primary" ? oracle : backupOracle).set_prices({
+          assets: [...prices.keys()],
+          prices: [...prices.values()],
           timestamp,
         }),
       ),
