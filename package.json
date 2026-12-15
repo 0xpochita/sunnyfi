@@ -7,6 +7,13 @@
   },
   "scripts": {
     "dev": "turbo run dev",
+    "agents": "pnpm --filter @sunnyfi/agents start",
+    "agents:demo": "pnpm --filter @sunnyfi/agents demo",
+    "oracle": "pnpm --filter @sunnyfi/agents oracle",
+    "mcp": "pnpm --filter @sunnyfi/mcp start",
+    "mcp:demo": "pnpm --filter @sunnyfi/mcp demo",
+    "contracts:test": "cd packages/contracts && cargo test",
+    "contracts:deploy": "packages/contracts/scripts/deploy.sh && packages/contracts/scripts/agent-env.sh && pnpm --filter @sunnyfi/sdk generate",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
